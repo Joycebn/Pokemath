@@ -1,0 +1,3 @@
+/* 4º ano (Mar Profundo) — as fases entram aos poucos, em lotes. Enquanto uma fase não está pronta, ela aparece na trilha como pedra "em breve".
+   Quando o lote de uma fase ficar pronto, o título dela sai desta lista e a fase passa a existir em FASES (mesma ordem do livro A Conquista Matemática 4). */
+EM_BREVE[4]=["Casas dos números","Comparar e ordenar","Somar","Subtrair","Propriedades e inversas","Medidas de comprimento","Perímetro e área","Multiplicar","Propriedades da multiplicação","Dividir","Multiplicar e dividir","Massa e capacidade","Tempo e temperatura","Frações","Fração de uma quantidade","Retas e ângulos","Figuras planas","Sólidos geométricos","Localização e simetria","Decimais e dinheiro","Padrões e múltiplos","Tabelas e gráficos","Acaso e possibilidades"];

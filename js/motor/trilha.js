@@ -68,7 +68,8 @@ function htmlTrilhaLista(){
   for(const a of Object.keys(ANOS).map(Number)){
     const lib=anoLiberado(a),fs=fasesDoAno(a);
     h+=`<h2>${ANOS[a].nome}${lib?"":" 🔒"}</h2>`;
-    if(!fs.length){h+=`<p class="emBreve">${lib?"As fases deste ano chegam nos próximos lotes.":"Libera quando o ano escolar for "+a+"º."}</p>`;continue}
+    if(!fs.length&&!(EM_BREVE[a]||[]).length){h+=`<p class="emBreve">${lib?"As fases deste ano chegam nos próximos lotes.":"Libera quando o ano escolar for "+a+"º."}</p>`;continue}
+    if(!lib)h+=`<p class="emBreve">Libera quando o ano escolar for ${a}º.</p>`;
     h+=`<div class="trilha">`+fs.map(cartaoFase).join("")+(EM_BREVE[a]||[]).map(t=>`<div class="faseCard bl"><div class="fHead"><span class="ic">🔒</span><span class="fTxt"><b>${t}</b><small>Em breve</small></span></div></div>`).join("")+`</div>`;
   }
   return h;

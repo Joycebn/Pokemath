@@ -111,3 +111,24 @@ body.reduzir .circulo,body.reduzir .folha,body.reduzir .folha .laje .nv{animatio
 .zona.ilus .circulo.tabua::after{background:radial-gradient(circle at 1.6cqw 50%,#4a2a14 0 .5cqw,#c9a06a .6cqw .9cqw,transparent 1cqw),radial-gradient(circle at calc(100% - 1.6cqw) 50%,#4a2a14 0 .5cqw,#c9a06a .6cqw .9cqw,transparent 1cqw)}
 body.reduzir .circulo.tabua{animation:none}
 @media (prefers-reduced-motion:reduce){.circulo.tabua{animation:none}}
+
+/* ---- botão de PEDRA (disco de pedra sobre a escada do Mar Profundo): mesma lógica da tábua, outro desenho ---- */
+.circulo.pedra{width:56px;min-width:56px;height:45px;border:0;border-radius:50%;background:url(../img/zonas/pedra.webp) center/100% 100% no-repeat;color:#fff;font-size:1.2rem;box-shadow:none;animation:none;filter:drop-shadow(0 3px 3px rgba(0,0,0,.55))}
+.circulo.pedra::before{content:"";position:absolute;inset:-8px;border-radius:50%}
+.circulo.pedra .ic{position:relative;z-index:1;margin-top:-6%;text-shadow:0 1px 2px rgba(0,0,0,.6)}
+.circulo.pedra.disponivel{background:url(../img/zonas/pedra.webp) center/100% 100% no-repeat;filter:drop-shadow(0 0 7px #56e4ff) drop-shadow(0 0 3px #bff6ff);animation:pm-brilhoAzul 1.5s ease-in-out infinite}
+.circulo.pedra.concluido{background:url(../img/zonas/pedra.webp) center/100% 100% no-repeat;filter:drop-shadow(0 0 7px #4be37d) drop-shadow(0 0 2px #c9ffd8)}
+.circulo.pedra.refazer{background:url(../img/zonas/pedra.webp) center/100% 100% no-repeat;filter:drop-shadow(0 0 7px #ff9a3c) drop-shadow(0 0 2px #ffe0bd)}
+.circulo.pedra.bloqueado{background:url(../img/zonas/pedra.webp) center/100% 100% no-repeat;filter:grayscale(1) brightness(.65) drop-shadow(0 2px 2px rgba(0,0,0,.6))}
+.circulo.pedra.embreve{background:url(../img/zonas/pedra.webp) center/100% 100% no-repeat;filter:grayscale(.85) brightness(.75) drop-shadow(0 2px 2px rgba(0,0,0,.6));opacity:.85}
+.circulo.pedra .selo{position:absolute;left:-4px;top:-6px;width:18px;height:18px;border-radius:50%;background:#2b8a4d;color:#fff;border:2px solid #fff;font-size:.65rem;font-weight:800;display:flex;align-items:center;justify-content:center;z-index:2}
+.circulo.pedra .medalha{right:-6px;bottom:-8px;z-index:2}.circulo.pedra .cad{right:-4px;bottom:-6px;z-index:2}
+.zona.ilus .circulo.pedra{width:11cqw;min-width:11cqw;height:8.94cqw;border:0;font-size:4.4cqw}
+.zona.ilus .circulo.pedra .medalha{font-size:3.6cqw;right:-1.6cqw;bottom:-2cqw}.zona.ilus .circulo.pedra .cad{font-size:3cqw}
+.zona.ilus .circulo.pedra .selo{width:4.2cqw;height:4.2cqw;font-size:2.6cqw;left:-1.2cqw;top:-1.6cqw;border-width:.45cqw}
+@keyframes pm-brilhoAzul{0%,100%{filter:drop-shadow(0 0 4px #56e4ff) drop-shadow(0 0 1px #bff6ff)}50%{filter:drop-shadow(0 0 11px #56e4ff) drop-shadow(0 0 5px #bff6ff)}}
+/* zona com muitas pedras: o nome só aparece na fase atual (nas outras fica no rótulo de acessibilidade e no title) */
+.zona.semrot .circulo:not(.disponivel):not(.refazer)+.tit{display:none}
+.zona.semrot .tit{font-size:3.4cqw;max-width:44cqw}
+body.reduzir .circulo.pedra{animation:none}
+@media (prefers-reduced-motion:reduce){.circulo.pedra{animation:none}}

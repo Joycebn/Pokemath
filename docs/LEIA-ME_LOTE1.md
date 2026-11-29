@@ -146,3 +146,13 @@ Ao tocar numa fase abre, no MEIO da tela, uma laje de pedra com folhagem e as 3 
 - Regras, folha com as 3 medalhas e a aba Tabuada em trilha não mudaram. `sw.js`: `pokemath-v21`.
 - Arquivos alterados: js/ui/trilha_visual.js, css/trilha.css, sw.js, tests/teste_lote1.js, tests/teste_nuvem.js, docs/LEIA-ME_LOTE1.md.
 
+
+## 4º ano — Lote 0: zona Mar Profundo com o cenário e as pedras da Joyce (23 fases "em breve")
+- **Cenário:** `img/zonas/ano4.webp` (768×1376, 110 KB) — a ilustração do Mar Profundo com a escada e a silhueta do Lugia. `ZONAS[4]` (`js/conteudo/zonas.js`) ganhou `fundo`, `aspecto:"768/1376"` (a zona usa essa proporção em vez de 800/1732), `botao:"pedra"` e `pontos` (23 posições em serpentina sobre a escada, de baixo para cima, 3 por degrau).
+- **Botão de pedra:** `img/zonas/pedra.webp` (disco de pedra recortado da imagem da Joyce, com transparência). `button.circulo.pedra` (`css/trilha.css`, fim do arquivo): tamanho em `cqw` (11% × 8,94% da largura), área de toque ampliada (`::before`), estados: disponível (brilho azul pulsando), concluída (brilho verde + ✔ + medalha), para refazer (brilho laranja), bloqueada (cinza + 🔒) e em breve (apagada, desativada). A tábua continua sendo o padrão das outras zonas (`botao` por zona).
+- **Nomes escondidos:** zona com mais de 16 pontos recebe a classe `semrot`: o nome da fase só aparece na fase atual (nas outras fica no `aria-label` e no `title`).
+- **23 fases "Em breve":** `js/conteudo/ano4.js` (`EM_BREVE[4]`, na ordem do livro). A zona do 4º ano aparece com as pedras mesmo sem fases prontas; sem o ano escolar 4 liberado, fica cinza com 🔒 e "Libera quando o ano escolar for 4º". A lista antiga de reserva (`htmlTrilhaLista`) também mostra as 23 "Em breve". Os anos 5 a 9 seguem "As fases deste ano chegam nos próximos lotes."
+- Quando um lote entregar fases, o título sai de `EM_BREVE[4]` e a fase entra em `FASES` — a pedra vira jogável sem mexer em mais nada (a ordem de `pontos` é a ordem das fases).
+- `index.html` carrega `ano4.js` (depois de `ano3.js`); `sw.js`: `pokemath-v22` com `ano4.js`, `ano4.webp` e `pedra.webp` no cache offline. **Depois de publicar, limpar o cache do site.**
+- Testes: teste_lote1 498 (eram 485; 2 testes antigos do 4º ano ajustados para a nova realidade), os outros 4 sem mudança, todos FALHARAM: 0. 20 sabotagens, todas pegas.
+- Arquivos alterados: js/conteudo/ano4.js (novo), js/conteudo/zonas.js, js/ui/trilha_visual.js, js/motor/trilha.js, css/trilha.css, index.html, sw.js, img/zonas/ano4.webp (novo), img/zonas/pedra.webp (novo), tests/teste_lote1.js, tests/teste_nuvem.js, docs/LEIA-ME_LOTE1.md.

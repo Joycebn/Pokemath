@@ -20,13 +20,15 @@ function anoCompleto(a){const fs=fasesDoAno(a);return fs.length>0&&!(EM_BREVE[a]
 /* pos = [x%,y%] quando a zona é ilustrada (círculo sobre a imagem); sem pos, vai no caminho em zigue-zague */
 const classePos=(i,pos)=>pos?(pos[2]==="e"?"esq":pos[2]==="d"?"dir":pos[0]>50?"esq":"dir"):`l${i%4}`;
 const estiloPos=pos=>pos?` style="left:${pos[0]}%;top:${pos[1]}%"`:"";
-function noCirculo(f,i,pos){
+function noCirculo(f,i,pos,tipo){
+  tipo=tipo||"tabua";
   const st=estadoFase(f),m=medalhaFase(f);
-  return `<li class="no ${classePos(i,pos)} ${st==="concluido"?"feito":""}"${estiloPos(pos)}><button class="circulo tabua ${st}" data-fase="${f.id}" data-estado="${st}" aria-label="${f.titulo}, ${ROT_CIRC[st]}" onclick="abrirFolhaFase('${f.id}')"><span class="ic">${f.icone}</span>${st==="bloqueado"?`<span class="cad">🔒</span>`:""}${st==="concluido"?`<span class="selo" aria-hidden="true">✔</span>`:""}${m?`<span class="medalha">${m}</span>`:""}</button><span class="tit">${pos&&f.curto?f.curto:f.titulo}</span></li>`;
+  return `<li class="no ${classePos(i,pos)} ${st==="concluido"?"feito":""}"${estiloPos(pos)}><button class="circulo ${tipo} ${st}" data-fase="${f.id}" data-estado="${st}" aria-label="${f.titulo}, ${ROT_CIRC[st]}" onclick="abrirFolhaFase('${f.id}')"><span class="ic">${f.icone}</span>${st==="bloqueado"?`<span class="cad">🔒</span>`:""}${st==="concluido"?`<span class="selo" aria-hidden="true">✔</span>`:""}${m?`<span class="medalha">${m}</span>`:""}</button><span class="tit">${pos&&f.curto?f.curto:f.titulo}</span></li>`;
 }
-function noEmBreve(t,i,pos){
+function noEmBreve(t,i,pos,tipo){
+  tipo=tipo||"tabua";
   /* na zona ilustrada os "em breve" são só cadeados (o nome fica no rótulo e no title) para não cobrir a trilha da imagem */
-  return `<li class="no ${classePos(i,pos)}"${estiloPos(pos)}><button class="circulo tabua embreve" disabled title="${t} (em breve)" aria-label="${t}, em breve"><span class="ic">🔒</span></button>${pos?"":`<span class="tit">${t} <small>(em breve)</small></span>`}</li>`;
+  return `<li class="no ${classePos(i,pos)}"${estiloPos(pos)}><button class="circulo ${tipo} embreve" disabled title="${t} (em breve)" aria-label="${t}, em breve"><span class="ic">🔒</span></button>${pos?"":`<span class="tit">${t} <small>(em breve)</small></span>`}</li>`;
 }
 function portalZona(a){
   const z=ZONAS[a],ok=anoCompleto(a);
@@ -35,12 +37,12 @@ function portalZona(a){
 }
 function htmlZona(a){
   const z=ZONAS[a],lib=anoLiberado(a),fs=fasesDoAno(a),brev=EM_BREVE[a]||[];
-  const ilus=!!(z.fundo&&z.pontos&&fs.length&&z.pontos.length>=fs.length+brev.length);   // faltou ponto para alguma fase → volta ao degradê (nunca esconde fase)
-  let h=`<section class="zona z${a} ${ilus?"ilus":""} ${lib?"":"bloq"}" data-ano="${a}" style="--z1:${z.cor1};--z2:${z.cor2}${ilus?`;background-image:url(${z.fundo})`:""}"><h2>${z.emoji} ${ANOS[a].nome} · ${z.nome}${lib?"":" 🔒"}</h2>`;
-  if(!fs.length)h+=`<p class="emBreve">${lib?"As fases deste ano chegam nos próximos lotes.":"Libera quando o ano escolar for "+a+"º."}</p>`;
+  const tipo=z.botao||"tabua",ilus=!!(z.fundo&&z.pontos&&(fs.length||brev.length)&&z.pontos.length>=fs.length+brev.length);   // faltou ponto para alguma fase → volta ao degradê (nunca esconde fase)
+  let h=`<section class="zona z${a} ${ilus?"ilus":""} ${ilus&&fs.length+brev.length>16?"semrot":""} ${lib?"":"bloq"}" data-ano="${a}" style="--z1:${z.cor1};--z2:${z.cor2}${ilus?`;background-image:url(${z.fundo})${z.aspecto?`;aspect-ratio:${z.aspecto}`:""}`:""}"><h2>${z.emoji} ${ANOS[a].nome} · ${z.nome}${lib?"":" 🔒"}</h2>`;
+  if(!fs.length&&!brev.length)h+=`<p class="emBreve">${lib?"As fases deste ano chegam nos próximos lotes.":"Libera quando o ano escolar for "+a+"º."}</p>`;
   else{
     if(!lib)h+=`<p class="emBreve">Libera quando o ano escolar for ${a}º.</p>`;
-    h+=ilus?`<ol class="caminho caminhoI">`+fs.map((f,i)=>noCirculo(f,i,z.pontos[i])).join("")+brev.map((t,i)=>noEmBreve(t,fs.length+i,z.pontos[fs.length+i])).join("")+`</ol>`
+    h+=ilus?`<ol class="caminho caminhoI">`+fs.map((f,i)=>noCirculo(f,i,z.pontos[i],tipo)).join("")+brev.map((t,i)=>noEmBreve(t,fs.length+i,z.pontos[fs.length+i],tipo)).join("")+`</ol>`
            :`<ol class="caminho">`+fs.map((f,i)=>noCirculo(f,i)).join("")+brev.map((t,i)=>noEmBreve(t,fs.length+i)).join("")+`</ol>`;
   }
   return h+portalZona(a)+`</section>`;
