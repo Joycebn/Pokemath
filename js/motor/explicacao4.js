@@ -7,7 +7,7 @@
 const NM4=["unidades","dezenas","centenas","unidades de milhar","dezenas de milhar"],AB4=["U","D","C","UM","DM"];
 /* uma linha de cartões (números e sinais) que viajam até o lugar; devolve [elemento, x, y] de cada um */
 function filaCartoes(R,tokens,y){
-  const ehOp=t=>/^[+−=→]$/.test(t),larg=t=>ehOp(t)?32:Math.max(44,String(t).length*21+10),total=tokens.reduce((s,t)=>s+larg(t)+4,-4),f=Math.min(1,288/total);
+  const ehOp=t=>/^[+−×=→]$/.test(t),larg=t=>ehOp(t)?32:Math.max(44,String(t).length*21+10),total=tokens.reduce((s,t)=>s+larg(t)+4,-4),f=Math.min(1,288/total);
   let x=(300-total*f)/2;const lista=[];
   tokens.forEach(t=>{const w=larg(t)*f,e=criar(R.box,String(t),"pm-d "+(ehOp(t)?"pm-op":"cn"),x,-70,w,48);if(f<1)e.style.fontSize=(2.1*f).toFixed(2)+"rem";lista.push([e,x,y]);x+=w+4*f});
   return lista;

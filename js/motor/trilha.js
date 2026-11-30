@@ -243,6 +243,25 @@ function svgDinheiro(itens){
   const el=itens.map((it,i)=>it.k==="moeda"?svgMoeda(it.v,8+i*gap+31):svgCedula(it.v,8+i*gap,6)).join("");
   return `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="${moeda?"moedas":"notas"}" class="${moeda?"svgMoedas":"svgNotas"}">${el}</svg>`;
 }
+/* Lote B (4º ano): régua de 0 a 10 cm com a barrinha, malha quadriculada (área e perímetro) e arranjo retangular de bolinhas */
+function svgRegua(n){
+  const X=i=>15+i*23,tk=Array.from({length:11},(_,i)=>`<line x1="${X(i)}" y1="34" x2="${X(i)}" y2="${i%5?44:50}" stroke="#16224a" stroke-width="2"/><text x="${X(i)}" y="64" text-anchor="middle" font-size="12" font-weight="700" fill="#16224a">${i}</text>`).join("");
+  return `<svg viewBox="0 0 260 70" role="img" aria-label="régua com uma barrinha de ${n} cm"><rect x="8" y="30" width="244" height="22" rx="4" fill="#fff4c7" stroke="#16224a" stroke-width="2"/>${tk}<rect data-n="${n}" x="${X(0)}" y="8" width="${n*23}" height="16" rx="4" fill="#ff7a59" stroke="#16224a" stroke-width="2"/></svg>`;
+}
+function svgMalha(cel){
+  const R=Math.max(...cel.map(c=>c[0]))+1,C=Math.max(...cel.map(c=>c[1]))+1,z=Math.min(34,Math.floor(220/C),Math.floor(170/R)),W=C*z+8,H=R*z+8,set=new Set(cel.map(c=>c.join(",")));
+  const q=cel.map(([r,c])=>`<rect data-cel x="${4+c*z}" y="${4+r*z}" width="${z}" height="${z}" fill="#ffd23f" stroke="#c9a227" stroke-width="1"/>`).join("");
+  let bord="";for(const [r,c] of cel){const x=4+c*z,y=4+r*z;
+    if(!set.has((r-1)+","+c))bord+=`<line x1="${x}" y1="${y}" x2="${x+z}" y2="${y}"/>`;
+    if(!set.has((r+1)+","+c))bord+=`<line x1="${x}" y1="${y+z}" x2="${x+z}" y2="${y+z}"/>`;
+    if(!set.has(r+","+(c-1)))bord+=`<line x1="${x}" y1="${y}" x2="${x}" y2="${y+z}"/>`;
+    if(!set.has(r+","+(c+1)))bord+=`<line x1="${x+z}" y1="${y}" x2="${x+z}" y2="${y+z}"/>`}
+  return `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="malha quadriculada com ${cel.length} quadradinhos">${q}<g data-contorno stroke="#16224a" stroke-width="3" stroke-linecap="round">${bord}</g></svg>`;
+}
+function svgArranjo(f,c){
+  const z=Math.min(30,Math.floor(230/c),Math.floor(150/f)),W=c*z+8,H=f*z+8,b=Array.from({length:f*c},(_,i)=>`<circle cx="${4+(i%c)*z+z/2}" cy="${4+Math.floor(i/c)*z+z/2}" r="${z*.36}" fill="#3aa0ff" stroke="#16224a" stroke-width="2"/>`).join("");
+  return `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="${f} fileiras com ${c} bolinhas">${b}</svg>`;
+}
 function visEstatico(v){
   if(!v)return"";
   if(v.tipo==="figura")return `<div class="visSvg">${svgFigura(v.nome)}</div>`;
@@ -259,6 +278,9 @@ function visEstatico(v){
   if(v.tipo==="conta"){const a=String(v.a),b=String(v.b),w=Math.max(a.length,b.length)+1;
     return `<pre class="contaTxt">${a.padStart(w)}\n${maisTxt(v.op)}${b.padStart(w-1)}\n${"—".repeat(w)}</pre>`}
   if(v.tipo==="iguais")return `<div class="iguais">${Array.from({length:v.grupos},()=>`<div class="cx">${v.emoji.repeat(v.cada)}</div>`).join("")}</div>`;
+  if(v.tipo==="regua")return `<div class="visSvg regua">${svgRegua(v.n)}</div>`;
+  if(v.tipo==="malha")return `<div class="visSvg malha">${svgMalha(v.cel)}</div>`;
+  if(v.tipo==="arranjo")return `<div class="visSvg arranjo">${svgArranjo(v.f,v.c)}</div>`;
   if(v.tipo==="reparte")return `<div class="iguais"><div class="cx">${v.emoji.repeat(v.total)}</div></div><p class="cap">${v.pratos} pratos</p>`;
   return"";
 }
@@ -345,7 +367,7 @@ function htmlExerc(){
   ${s.nivel!=="ouro"?`<button class="lin pm-expl" onclick="voltarExplicacao()">📖 Explicação</button>`:""}
   <div class="barra"><i style="width:${pct}%"></i></div>
   <div class="pkFala" style="display:${s.fala?"flex":"none"}"><img src="${IMG(S.comp)}" alt=""><div class="balao" id="fala-pk">${s.fala||""}</div></div>
-  <div class="tela q"><div class="tipoQ">${ROTULO_Q[ex.tipo]}</div><div class="enun${ex.enunciado.length>30&&/\d{5}/.test(ex.enunciado)?" longo":""}">${enun}</div>${visEstatico(ex.visual)}${dica}${resp}${fb}</div>`;
+  <div class="tela q"><div class="tipoQ">${ROTULO_Q[ex.tipo]}</div><div class="enun${(ex.enunciado.length>30&&/\d{5}/.test(ex.enunciado))||(ex.enunciado.length>60&&s.fase&&s.fase.ano===4)?" longo":""}">${enun}</div>${visEstatico(ex.visual)}${dica}${resp}${fb}</div>`;
 }
 function responderFase(v){
   const s=FS.ses;if(!s||s.estado!=="pergunta"||v===""||v==null)return;

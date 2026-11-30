@@ -163,3 +163,11 @@ nav button{padding:10px 1px;font-size:.7rem}
 
 /* ajustes pós-Lote C: resposta em dinheiro (R$ + campo com vírgula) */
 .dinResp{display:flex;align-items:center;gap:8px;margin:6px 0}.dinResp .dinRs{font-weight:900;font-size:20px;color:var(--tinta)}.dinResp input{flex:1;margin:0;font-size:20px;font-weight:800;text-align:center}
+
+/* Lote B (4º ano): régua, malha e arranjo */
+.visSvg.regua svg{max-width:300px}
+.visSvg.malha svg{max-width:240px}
+.visSvg.arranjo svg{max-width:240px}
+.pm-quad{position:absolute;background:#ffd23f;border:1.5px solid #c9a227;box-sizing:border-box;z-index:1;transition:background .4s,opacity .4s}
+.pm-quad.pm-borda{background:#ff9f43;border:2.5px solid #16224a}
+.pm-quad.pm-dentro{background:#7bd88f}

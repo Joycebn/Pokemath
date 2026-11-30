@@ -10,6 +10,14 @@ FASES.push(
 {id:"a4-subtracao",macete:"subtrair4",ano:4,ordem:4,area:"Números e operações",icone:"➖",titulo:"Subtrair",resumo:"Com empréstimo, até com zeros",gerador:"subtracao4",
  topicos:["Subtração com e sem reagrupamento","Ideias da subtração: tirar, comparar e completar","Verificação pela adição"],roteiro:["subN",5003,1468]},
 {id:"a4-propriedades",macete:"props4",ano:4,ordem:5,area:"Números e operações",icone:"🔁",titulo:"Propriedades e inversas",curto:"Propriedades",resumo:"Operação inversa e valor desconhecido",gerador:"propriedades4",
- topicos:["Operações inversas: adição e subtração","Propriedades comutativa e associativa da adição","Valor desconhecido e expressões com parênteses"],roteiro:["propriedades4",25,38,75]}
+ topicos:["Operações inversas: adição e subtração","Propriedades comutativa e associativa da adição","Valor desconhecido e expressões com parênteses"],roteiro:["propriedades4",25,38,75]},
+{id:"a4-comprimento",macete:"comprimento4",ano:4,ordem:6,area:"Grandezas e Medidas",icone:"📏",titulo:"Medidas de comprimento",curto:"Comprimento",resumo:"km, m, cm e mm: medir e converter",gerador:"comprimento4",
+ topicos:["Unidades de comprimento: metro, centímetro, milímetro e quilômetro","Transformações entre unidades de comprimento","Unidades não padronizadas e resolução de problemas com medidas"],roteiro:["comprimento",3]},
+{id:"a4-perimarea",macete:"perimarea4",ano:4,ordem:7,area:"Grandezas e Medidas",icone:"📐",titulo:"Perímetro e área",curto:"Perím. e área",resumo:"Contorno e quadradinhos",gerador:"perimarea4",
+ topicos:["Perímetro como medida do contorno de uma figura","Área em malha quadriculada e comparação de áreas","Problemas com perímetro e área"],roteiro:["perimarea4",6,4]},
+{id:"a4-multiplicacao",macete:"multiplicar4",ano:4,ordem:8,area:"Números e operações",icone:"✖️",titulo:"Multiplicar",resumo:"Grupos, ×10/100/1000 e por partes",gerador:"multiplicacao4",
+ topicos:["Ideias da multiplicação: grupos iguais e organização retangular","Multiplicação por 10, 100 e 1000","Algoritmo, decomposição e problemas com mais de uma etapa"],roteiro:["multN",236,4]},
+{id:"a4-propmult",macete:"propmult4",ano:4,ordem:9,area:"Números e operações",icone:"🧩",titulo:"Propriedades da multiplicação",curto:"Propriedades ×",resumo:"Comutativa, associativa e distributiva",gerador:"propmult4",
+ topicos:["Propriedades comutativa, associativa e distributiva","Elemento neutro e multiplicação por zero","Expressões numéricas e valor desconhecido"],roteiro:["propmult4",7,12]}
 );
-EM_BREVE[4]=["Medidas de comprimento","Perímetro e área","Multiplicar","Propriedades da multiplicação","Dividir","Multiplicar e dividir","Massa e capacidade","Tempo e temperatura","Frações","Fração de uma quantidade","Retas e ângulos","Figuras planas","Sólidos geométricos","Localização e simetria","Decimais e dinheiro","Padrões e múltiplos","Tabelas e gráficos","Acaso e possibilidades"];
+EM_BREVE[4]=["Dividir","Multiplicar e dividir","Massa e capacidade","Tempo e temperatura","Frações","Fração de uma quantidade","Retas e ângulos","Figuras planas","Sólidos geométricos","Localização e simetria","Decimais e dinheiro","Padrões e múltiplos","Tabelas e gráficos","Acaso e possibilidades"];

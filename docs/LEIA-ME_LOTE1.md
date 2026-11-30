@@ -164,3 +164,11 @@ Fases: Casas dos números, Comparar e ordenar, Somar, Subtrair, Propriedades e i
 - Macetes: 29 no total (+5). Números até 99999, escritos sem separador de milhar.
 - Testar: limpar cache (sw v23); jogar as 5 pedras nos 3 níveis; abrir a 💡 e a explicação animada de cada fase.
 - Testes: lote1 537, nuvem 199, funcoes 106, regras 25, jogo_antigo 80 — FALHARAM: 0. 31 sabotagens, todas pegas (3 escaparam, os testes foram reforçados e repetidos).
+
+## 4º ano — Lote B (fases 6 a 9)
+Fases: Medidas de comprimento, Perímetro e área, Multiplicar, Propriedades da multiplicação (zona Mar Profundo; agora 9 pedras jogáveis e 14 "em breve").
+- Novos: `js/motor/geradores4b.js`, `js/motor/explicacao4b.js`.
+- Alterados: `js/conteudo/ano4.js` (4 fases; "Em breve" com 14), `js/conteudo/macetes4.js` (+4 macetes, total 33), `js/motor/explicacao4.js` (cartões aceitam o sinal ×), `js/motor/trilha.js` (desenhos novos: régua, malha, arranjo; classe `.enun.longo` também para enunciados com mais de 60 letras no 4º ano), `css/novo.css`, `index.html`, `sw.js` (v24), `tests/teste_lote1.js`, `tests/teste_nuvem.js`.
+- A fase 6 reaproveita a explicação do quadro de ordem (km…mm) já usada no 3º ano.
+- Testar: limpar cache (sw v24); jogar as 4 pedras novas nos 3 níveis; ver a régua (Bronze de comprimento), a malha (perímetro e área) e o arranjo (Multiplicar Bronze); abrir a 💡 e a explicação animada de cada fase.
+- Testes: lote1 568, nuvem 199, funcoes 106, regras 25, jogo_antigo 80 — FALHARAM: 0. 52 sabotagens, todas pegas (2 escaparam: uma era defeito equivalente, outra o teste foi reforçado e repetido).
