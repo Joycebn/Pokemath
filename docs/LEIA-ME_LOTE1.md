@@ -156,3 +156,11 @@ Ao tocar numa fase abre, no MEIO da tela, uma laje de pedra com folhagem e as 3 
 - `index.html` carrega `ano4.js` (depois de `ano3.js`); `sw.js`: `pokemath-v22` com `ano4.js`, `ano4.webp` e `pedra.webp` no cache offline. **Depois de publicar, limpar o cache do site.**
 - Testes: teste_lote1 498 (eram 485; 2 testes antigos do 4º ano ajustados para a nova realidade), os outros 4 sem mudança, todos FALHARAM: 0. 20 sabotagens, todas pegas.
 - Arquivos alterados: js/conteudo/ano4.js (novo), js/conteudo/zonas.js, js/ui/trilha_visual.js, js/motor/trilha.js, css/trilha.css, index.html, sw.js, img/zonas/ano4.webp (novo), img/zonas/pedra.webp (novo), tests/teste_lote1.js, tests/teste_nuvem.js, docs/LEIA-ME_LOTE1.md.
+
+## 4º ano — Lote A (fases 1 a 5)
+Fases: Casas dos números, Comparar e ordenar, Somar, Subtrair, Propriedades e inversas (zona Mar Profundo).
+- Novos: `js/motor/geradores4.js`, `js/motor/explicacao4.js`, `js/conteudo/macetes4.js`.
+- Alterados: `js/conteudo/ano4.js` (5 fases; "Em breve" com 18), `js/motor/trilha.js` e `css/novo.css` (classe `.enun.longo` para enunciados com número de 5 algarismos), `index.html`, `sw.js` (v23), `tests/teste_lote1.js`, `tests/teste_nuvem.js`.
+- Macetes: 29 no total (+5). Números até 99999, escritos sem separador de milhar.
+- Testar: limpar cache (sw v23); jogar as 5 pedras nos 3 níveis; abrir a 💡 e a explicação animada de cada fase.
+- Testes: lote1 537, nuvem 199, funcoes 106, regras 25, jogo_antigo 80 — FALHARAM: 0. 31 sabotagens, todas pegas (3 escaparam, os testes foram reforçados e repetidos).

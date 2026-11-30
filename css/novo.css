@@ -25,6 +25,7 @@ nav button{padding:10px 1px;font-size:.7rem}
 .nv.concluido{background:#2b8a4d;color:#fff}.nv.refazer{background:#e8862a;color:#111}
 .emBreve{opacity:.75;font-size:.9rem}
 .enun{font-family:'Baloo 2',sans-serif;font-size:1.6rem;font-weight:800;margin-bottom:8px}
+.enun.longo{font-size:1.25rem;padding-right:34px}
 .pkFala{align-items:center;gap:10px;margin:8px 0}.pkFala img{width:56px;height:56px;object-fit:contain}
 .dicaBox{background:#fff3cd;color:#5a4300;border-radius:10px;padding:8px 10px;margin:8px 0;font-weight:700}
 .fb{margin-top:12px;border-radius:14px;padding:10px 12px;font-weight:700}.fb.ok{background:#d4f5dd;color:#17602e}.fb.err{background:#fde2e0;color:#8a1c1c}

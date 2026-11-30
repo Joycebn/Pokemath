@@ -345,7 +345,7 @@ function htmlExerc(){
   ${s.nivel!=="ouro"?`<button class="lin pm-expl" onclick="voltarExplicacao()">📖 Explicação</button>`:""}
   <div class="barra"><i style="width:${pct}%"></i></div>
   <div class="pkFala" style="display:${s.fala?"flex":"none"}"><img src="${IMG(S.comp)}" alt=""><div class="balao" id="fala-pk">${s.fala||""}</div></div>
-  <div class="tela q"><div class="tipoQ">${ROTULO_Q[ex.tipo]}</div><div class="enun">${enun}</div>${visEstatico(ex.visual)}${dica}${resp}${fb}</div>`;
+  <div class="tela q"><div class="tipoQ">${ROTULO_Q[ex.tipo]}</div><div class="enun${ex.enunciado.length>30&&/\d{5}/.test(ex.enunciado)?" longo":""}">${enun}</div>${visEstatico(ex.visual)}${dica}${resp}${fb}</div>`;
 }
 function responderFase(v){
   const s=FS.ses;if(!s||s.estado!=="pergunta"||v===""||v==null)return;
