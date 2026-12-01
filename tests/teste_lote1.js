@@ -1338,6 +1338,10 @@ T("dica 🪙 funciona nas fases novas sem entregar a resposta (digitar e complet
     const ex=gerar(g,1,tp,"bronze");const x=ev3(`dicaTextoResp(${JSON.stringify(ex)})`);if(!x)return {ok:false,m:g};
     const lim=x.replace(/\d+ algarismos?/,"");if(String(ex.resposta).length>1&&new RegExp("(^|\\D)"+ex.resposta+"(\\D|$)").test(lim))return {ok:false,m:g+" "+tp+" "+x}}return true});
 
+T("Liberar fases (temporário): matriz.js tem LIBERAR_FASES=true e faseLiberada só pula a sequência com ele; os testes montam o jogo com ele desligado (regra normal)",()=>{
+  const m=lerArq("js/conteudo/matriz.js");
+  return /const LIBERAR_FASES=true;/.test(m)&&/if\(!anoLiberado\(f\.ano\)\)return false;\s*if\(LIBERAR_FASES\)return true;/.test(m)&&ev3("LIBERAR_FASES")===false&&/LIBERAR_FASES=false/.test(lerArq("tests/montar.js"))||{ok:false,m:"flag"}});
+
 // ---------- explicações animadas ----------
 ev3("S.fases={};"+OURO(["a3-posicional","a3-adicao","a3-vai-um","a3-subtracao","a3-multiplicacao","a3-divisao","a3-comparar","a3-paresimpares","a3-sequencias","a3-figuras","a3-comprimento","a3-tempo","a3-dinheiro"])+";save()");
 async function rodar(fase,rot,args,extra){

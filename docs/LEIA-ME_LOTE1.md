@@ -172,3 +172,6 @@ Fases: Medidas de comprimento, Perímetro e área, Multiplicar, Propriedades da 
 - A fase 6 reaproveita a explicação do quadro de ordem (km…mm) já usada no 3º ano.
 - Testar: limpar cache (sw v24); jogar as 4 pedras novas nos 3 níveis; ver a régua (Bronze de comprimento), a malha (perímetro e área) e o arranjo (Multiplicar Bronze); abrir a 💡 e a explicação animada de cada fase.
 - Testes: lote1 568, nuvem 199, funcoes 106, regras 25, jogo_antigo 80 — FALHARAM: 0. 52 sabotagens, todas pegas (2 escaparam: uma era defeito equivalente, outra o teste foi reforçado e repetido).
+
+## Temporário — fases liberadas (01/12/2026)
+`LIBERAR_FASES=true` em `js/conteudo/matriz.js`: todas as fases do ano liberado ficam abertas (sem fechar a anterior), para a Joyce revisar. O ano continua dependendo da liberação do responsável. **Voltar para `false` antes de entregar às crianças** (junto com `SEM_LIMITE_TENTATIVAS`). Os testes montam o jogo com a regra normal.
