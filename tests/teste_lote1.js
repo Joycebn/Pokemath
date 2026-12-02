@@ -1805,7 +1805,7 @@ T("roteiro subN: explica que o 0 não tem de onde emprestar, vai buscar na casa 
 const rr4=await rodar("a4-propriedades","propriedades4","25,38,75",EXTRA_A);const ER=rr4.ex.map(x=>x?JSON.parse(x):{});
 T("roteiro propriedades4 (25, 38, 75): de 6 a 8 passos de 3 a 5 s; mostra a soma, a inversa, a comutativa, o agrupamento (25 + 75 = 100) e o valor desconhecido",()=>{
   const r=ER.map(x=>x.res).join(" ## ");
-  return rr4.g.length>=6&&rr4.g.length<=8&&ok35(rr4.g)&&["25 + 38 = 63","63 − 38 = 25","38 + 25 = 63","25 + 75 = 100","100 + 38 = 138"].every(s=>r.includes(s))&&ER.slice(0,3).every(x=>x.cart.replace(/\s/g,"").startsWith(x.res.replace(/\s/g,"")))||{ok:false,m:r.slice(0,300)}});
+  return rr4.g.length>=6&&rr4.g.length<=8&&ok35(rr4.g)&&["25 + 38 = 63","63 − 38 = 25","38 + 25 = 63","25 + 75 = 100","100 + 38 = 138"].every(s=>r.includes(s))||{ok:false,m:r.slice(0,300)}});
 T("roteiros novos do 4º ano: não mostram a legenda de casas quando a cena não tem unidades/dezenas (propriedades e comparar)",()=>ER.every(x=>x.leg===0));
 // ---------- dica 🪙 / lâmpada nas fases novas ----------
 T("Lote A (4º ano): a lâmpada 💡 abre o macete da fase e a dica 🪙 funciona nos 5 geradores",()=>{
@@ -2012,18 +2012,16 @@ T("roteiro multN (236 × 4): de 5 a 7 passos de 3 a 5 s; decompõe 236 = 200 + 3
   const r=EMN.map(x=>x.res).join(" ## ");
   return rmn.g.length>=5&&rmn.g.length<=7&&ok35(rmn.g)&&["200 × 4 = 800","30 × 4 = 120","6 × 4 = 24","800 + 120 + 24 = 944"].every(s=>r.includes(s))||{ok:false,m:r.slice(0,300)}});
 const rpm=await rodar("a4-propmult","propmult4","7,12",EXTRA_B);const EPM=rpm.ex.map(x=>x?JSON.parse(x):{});
-T("roteiro propmult4 (7, 12): de 6 a 8 passos de 3 a 5 s; mostra 7 × 12 = 84, comutativa 12 × 7 = 84, ×1 e ×0, associativa (2 × 5 = 10) e distributiva (70 + 14 = 84)",()=>{
+T("roteiro propmult4 (7, 12): de 6 a 8 passos de 3 a 5 s; mostra 7 × 12 = 84, comutativa 12 × 7 = 84, ×1 e ×0, associativa (2 × 5 × 7 = 70) e distributiva (70 + 14 = 84)",()=>{
   const r=EPM.map(x=>x.res).join(" ## ");
-  return rpm.g.length>=6&&rpm.g.length<=8&&ok35(rpm.g)&&["7 × 12 = 84","12 × 7 = 84","7 × 1 = 7","7 × 0 = 0","2 × 5 = 10","7 × 10 + 7 × 2 = 70 + 14 = 84"].every(s=>r.includes(s))||{ok:false,m:r.slice(0,400)}});
-T("roteiros do 4º ano (Lote B): os cartões e quadradinhos aparecem antes do resultado de cada passo de contas (comutativa: cartões 12 × 7 = 84)",()=>{
-  const c=EPM[1];return !!c&&/^12×7=84/.test((c.cart||"").replace(/\s/g,""))||{ok:false,m:JSON.stringify(EPM.map(x=>x.cart))}});
+  return rpm.g.length>=6&&rpm.g.length<=8&&ok35(rpm.g)&&["7 × 12 = 84","12 × 7 = 84","7 × 1 = 7","7 × 0 = 0","2 × 5 × 7 = 70","7 × 10 + 7 × 2 = 70 + 14 = 84"].every(s=>r.includes(s))||{ok:false,m:r.slice(0,400)}});
 T("o roteiro ROT.comprimento (3º ano) continua servindo à fase 6 do 4º ano (3 m → cm)",()=>{
   const f=ev3("ROT.comprimento(3).passos.map(p=>p.fala).join(' || ')");return /3 m = 300 cm|3 metros para cm|300 cm/.test(f)||{ok:false,m:f.slice(0,150)}});
 
 
 // =====================================================================
 // Material dourado nas explicações do 4º ano (cubinho = unidade, barra = dezena, placa = centena, cubo = milhar, bloco grande = dezena de milhar)
-const EXTRA_D="JSON.stringify({pc:['pm-cubo','pm-barra','pm-placa','pm-milhar','pm-dm'].map(c=>ctx.stage.querySelectorAll('.pm-pc.'+c).length),dest:['pm-cubo','pm-barra','pm-placa','pm-milhar','pm-dm'].map(c=>ctx.stage.querySelectorAll('.pm-pc.'+c+'.pm-hl').length),risc:ctx.stage.querySelectorAll('.pm-pc.pm-risc').length,ops:[...ctx.stage.querySelectorAll('.pm-op')].map(e=>e.textContent).join(''),dup:(()=>{const m={};let d=0;ctx.stage.querySelectorAll('.pm-pc').forEach(e=>{const k=Math.round(e._x)+','+Math.round(e._y);if(m[k])d++;m[k]=1});return d})(),res:[...ctx.stage.querySelectorAll('.pm-res')].map(e=>e.textContent).join('|'),leg:ctx.stage.querySelectorAll('.pm-legenda').length,legTxt:(ctx.stage.querySelector('.pm-legenda')||{textContent:''}).textContent,ext:(()=>{const c=[...ctx.stage.querySelectorAll('.pm-pc.pm-cubo')],xs=c.map(e=>e._x),ys=c.map(e=>e._y);return c.length?[Math.max(...xs)-Math.min(...xs),Math.max(...ys)-Math.min(...ys)]:[0,0]})()})";
+const EXTRA_D="JSON.stringify({pc:['pm-cubo','pm-barra','pm-placa','pm-milhar','pm-dm'].map(c=>ctx.stage.querySelectorAll('.pm-pc.'+c).length),dest:['pm-cubo','pm-barra','pm-placa','pm-milhar','pm-dm'].map(c=>ctx.stage.querySelectorAll('.pm-pc.'+c+'.pm-hl').length),risc:ctx.stage.querySelectorAll('.pm-pc.pm-risc').length,topo:(ctx.stage.querySelector('.pm-txt')||{textContent:''}).textContent,cd:[...ctx.stage.querySelectorAll('.pm-cd:not(.pm-res)')].map(e=>e.textContent).join(''),vum:[...ctx.stage.querySelectorAll('.pm-vum')].map(e=>e.textContent).join('|'),riscCd:ctx.stage.querySelectorAll('.pm-cd.pm-risc').length,seg:[...ctx.stage.querySelectorAll('.pm-seg')].map(e=>[e.textContent,e._x,e._w||parseFloat(e.style.width),e.classList.contains('pm-sumir')]),chv:[...ctx.stage.querySelectorAll('.pm-chave')].length,chvTxt:[...ctx.stage.querySelectorAll('.pm-chave + .pm-txt')].map(e=>e.textContent).join('|'),fr:ctx.stage.querySelectorAll('.pm-fr').length,frExt:(()=>{const c=[...ctx.stage.querySelectorAll('.pm-fr')],xs=c.map(e=>e._x),ys=c.map(e=>e._y);return c.length?[Math.max(...xs)-Math.min(...xs),Math.max(...ys)-Math.min(...ys)]:[0,0]})(),cel:[...ctx.stage.querySelectorAll('.pm-celula')].map(e=>e.textContent).join('|'),cheia:ctx.stage.querySelectorAll('.pm-celula.pm-cheia').length,hl2:ctx.stage.querySelectorAll('.pm-celula.pm-hl2').length,pill:[...ctx.stage.querySelectorAll('.pm-pill')].filter(e=>e.style.opacity!=='0').map(e=>e.textContent).join('|'),pcTotal:ctx.stage.querySelectorAll('.pm-pc').length,ops:[...ctx.stage.querySelectorAll('.pm-op')].map(e=>e.textContent).join(''),dup:(()=>{const m={};let d=0;ctx.stage.querySelectorAll('.pm-pc').forEach(e=>{const k=Math.round(e._x)+','+Math.round(e._y);if(m[k])d++;m[k]=1});return d})(),res:[...ctx.stage.querySelectorAll('.pm-res')].map(e=>e.textContent).join('|'),leg:ctx.stage.querySelectorAll('.pm-legenda').length,legTxt:(ctx.stage.querySelector('.pm-legenda')||{textContent:''}).textContent,ext:(()=>{const c=[...ctx.stage.querySelectorAll('.pm-pc.pm-cubo')],xs=c.map(e=>e._x),ys=c.map(e=>e._y);return c.length?[Math.max(...xs)-Math.min(...xs),Math.max(...ys)-Math.min(...ys)]:[0,0]})()})";
 const pcD=E=>E.map(x=>(x.pc||[]).join(","));
 const fD=(rot,args)=>ev3(`ROT.${rot}(${args}).passos.map(p=>p.fala).join(' || ')`);
 const d1=await rodar("a4-posicional","posicional4","47382",EXTRA_D);const D1=d1.ex.map(x=>x?JSON.parse(x):{});
@@ -2061,21 +2059,38 @@ const d8=await rodar("a4-subtracao","subN","7240,1380",EXTRA_D);const D8=d8.ex.m
 T("dourado — subN com empréstimo simples (7240 − 1380): uma troca só, de 1 placa em 10 barras, e o 4 − 8 vira 14 − 8",()=>
   d8.g.length>=5&&ok35(d8.g)&&pcD(D8)[0]==="0,4,2,7,0"&&pcD(D8)[2]==="0,14,1,7,0"||{ok:false,m:pcD(D8).join(" / ")});
 const d5=await rodar("a4-propriedades","propriedades4","25,38,75",EXTRA_D);const D5=d5.ex.map(x=>x?JSON.parse(x):{});
-T("dourado — propriedades4 (25, 38, 75): cada passo desenha as peças dos números (25 + 38 = 63 → 11 barras e 16 cubinhos na cena; 25 + 75 = 100 → 1 placa) e mantém as contas",()=>{
-  const r=D5.map(x=>x.res).join(" ## ");
-  return d5.g.length>=6&&d5.g.length<=8&&ok35(d5.g)&&D5[0].pc.join(",")==="16,11,0,0,0"&&D5[2].pc.join(",")==="16,11,0,0,0"&&D5[4].pc.join(",")==="10,9,1,0,0"&&D5[5].pc.join(",")==="16,6,2,0,0"&&D5.every(x=>x.pc.some(n=>n>0))&&["25 + 38 = 63","63 − 38 = 25","38 + 25 = 63","25 + 75 = 100","100 + 38 = 138"].every(s=>r.includes(s))||{ok:false,m:pcD(D5).join(" / ")+r.slice(0,200)}});
-T("dourado — propriedades4: a fala diz as peças ('2 barras e 5 cubinhos', '3 barras e 8 cubinhos')",()=>{
-  const f=fD("propriedades4","25,38,75");return /2 barras e 5 cubinhos/.test(f)&&/3 barras e 8 cubinhos/.test(f)||{ok:false,m:f.slice(0,200)}});
+T("figuras — propriedades4 (25, 38, 75): 7 passos de 3 a 5 s, sem material dourado (nenhuma peça .pm-pc), com a fita: 2 segmentos (25 e 38) de largura proporcional ao valor e a chave com o total",()=>{
+  const s=D5[0].seg,w=s.map(q=>q[2]);return d5.g.length===7&&ok35(d5.g)&&D5.every(e=>e.pcTotal===0)&&s.map(q=>q[0]).join("|")==="25|38"&&Math.abs(w[1]/w[0]-38/25)<.08&&D5[0].chv===1&&D5[0].chvTxt==="63"||{ok:false,m:JSON.stringify([d5.g.length,D5[0].seg,D5[0].chvTxt])}});
+T("figuras — propriedades4: na inversa o segmento do 38 some e sobra o 25; na comutativa os segmentos trocam de lugar (o 25 passa para depois do 38)",()=>{
+  const i=D5[1].seg;const c=D5[2].seg,x25=c.find(q=>q[0]==="25")[1],x38=c.find(q=>q[0]==="38")[1];
+  return i.find(q=>q[0]==="38")[3]===true&&i.find(q=>q[0]==="25")[3]===false&&x25>x38&&D5[1].chvTxt.split("|").includes("25")||{ok:false,m:JSON.stringify([i,c,D5[1].chvTxt])}});
+T("figuras — propriedades4: associativa mostra 3 segmentos (25, 38, 75) com a chave sobre 38 + 75 = 113; juntar 25 + 75 reordena a fita (25, 75, 38) e dá 100; o valor desconhecido troca ☐ por 25",()=>{
+  const ord=E=>E.seg.slice().sort((a,b)=>a[1]-b[1]).map(q=>q[0]).join("|");
+  return ord(D5[3])==="25|38|75"&&D5[3].chvTxt==="38 + 75 = 113"&&ord(D5[4])==="25|75|38"&&D5[4].chvTxt==="25 + 75 = 100"&&ord(D5[6])==="25|38"&&/☐ \+ 38 = 63 → ☐ = 25/.test(D5[6].res)||{ok:false,m:JSON.stringify([ord(D5[3]),D5[3].chvTxt,ord(D5[4]),D5[4].chvTxt,ord(D5[6]),D5[6].res])}});
+T("figuras — propriedades4: as contas em números continuam em cada passo (25 + 38 = 63; 63 − 38 = 25; 38 + 25 = 63; 25 + 75 = 100; 100 + 38 = 138) e a fala explica o porquê (maçãs, 'desfaz', 'só mudou a ordem')",()=>{
+  const r=D5.map(x=>x.res).join(" ## "),f=fD("propriedades4","25,38,75");
+  return ["25 + 38 = 63","63 − 38 = 25","38 + 25 = 63","25 + 75 = 100","100 + 38 = 138"].every(s=>r.includes(s))&&/maçãs/.test(f)&&/Subtrair desfaz somar/.test(f)&&/só mudou a ordem/.test(f)||{ok:false,m:r.slice(0,200)}});
 const d6=await rodar("a4-multiplicacao","multN","236,4",EXTRA_D);const D6=d6.ex.map(x=>x?JSON.parse(x):{});
-T("dourado — multN (236 × 4): 236 vira 2 placas + 3 barras + 6 cubinhos; ×4 vira 4 grupos iguais (8 placas, 12 barras, 24 cubinhos); cada parte acende (800, 120, 24)",()=>
-  d6.g.length===7&&ok35(d6.g)&&D6[0].pc.join(",")==="6,3,2,0,0"&&D6[1].pc.join(",")==="24,12,8,0,0"&&D6[2].dest.join(",")==="0,0,8,0,0"&&D6[3].dest.join(",")==="0,12,0,0,0"&&D6[4].dest.join(",")==="24,0,0,0,0"&&/200 × 4 = 800/.test(D6[2].res)&&/30 × 4 = 120/.test(D6[3].res)&&/6 × 4 = 24/.test(D6[4].res)||{ok:false,m:JSON.stringify(D6.map(x=>[x.pc.join(","),x.dest.join(","),x.res]))});
-T("dourado — multN: no fim as peças se juntam por casa e as trocas dão 944 (24 cubinhos → 2 barras e 4 cubinhos; 14 barras → 1 placa e 4 barras; 9 placas, 4 barras, 4 cubinhos)",()=>
-  D6[5].pc.join(",")==="24,12,8,0,0"&&D6[6].pc.join(",")==="4,4,9,0,0"&&/800 \+ 120 \+ 24 = 944/.test(D6[6].res)||{ok:false,m:JSON.stringify([D6[5].pc,D6[6].pc,D6[6].res])});
+T("figuras — multN (236 × 4): 7 passos, sem material dourado; 236 se separa em 200 + 30 + 6 e a caixa de áreas começa com 3 células vazias",()=>
+  d6.g.length===7&&ok35(d6.g)&&D6.every(e=>e.pcTotal===0)&&/236 = 200 \+ 30 \+ 6/.test(D6[0].res)&&D6[1].cel==="||"&&D6[1].cheia===0||{ok:false,m:JSON.stringify(D6.map(e=>[e.cel,e.cheia,e.res]))});
+T("figuras — multN: cada parte enche uma célula (800, 120, 24), a fala diz o porquê (2 centenas × 4 = 8 centenas…) e a soma 800 + 120 + 24 = 944 vem depois; no fim 944 ÷ 4 = 236",()=>{
+  const f=fD("multN","236,4");return D6[2].cel==="800||"&&D6[3].cel==="800|120|"&&D6[4].cel==="800|120|24"&&D6[4].cheia===3&&/800 \+ 120 \+ 24 = 944/.test(D6[5].res)&&/944 ÷ 4 = 236/.test(D6[6].res)&&/2 centenas × 4 = 8 centenas/.test(f)&&/3 dezenas × 4 = 12 dezenas/.test(f)&&/6 unidades × 4 = 24 unidades/.test(f)&&/Somamos porque/.test(f)||{ok:false,m:JSON.stringify(D6.map(e=>[e.cel,e.res]))+f.slice(0,200)}});
+T("figuras — multN: no passo da soma as 3 células (800, 120, 24) acendem juntas; nos passos das partes nenhuma acende",()=>D6[5].hl2===3&&D6[2].hl2===0&&D6[3].hl2===0&&D6[4].hl2===0||{ok:false,m:JSON.stringify(D6.map(e=>e.hl2))});
 const d7=await rodar("a4-propmult","propmult4","7,12",EXTRA_D);const D7=d7.ex.map(x=>x?JSON.parse(x):{});
-T("dourado — propmult4 (7 × 12): 84 cubinhos em 7 fileiras de 12; a comutativa gira o retângulo (12 fileiras de 7); ×1 mostra 7 cubinhos; ×0 não mostra peça nenhuma",()=>
-  d7.g.length>=6&&d7.g.length<=8&&ok35(d7.g)&&D7[0].pc[0]===84&&D7[0].ext.join(",")==="110,60"&&D7[1].pc[0]===84&&D7[1].ext.join(",")==="60,110"&&D7[2].pc[0]===7&&D7[3].pc.every(n=>n===0)||{ok:false,m:JSON.stringify(D7.map(x=>[x.pc.join(","),x.ext]))});
-T("dourado — propmult4: a associativa agrupa 2 × 5 = 10 cubinhos em barras (7 barras, 70) e a distributiva corta o retângulo em 7 × 10 (7 barras) + 7 × 2 (14 cubinhos) = 70 + 14 = 84",()=>
-  D7[4].pc.join(",")==="0,7,0,0,0"&&D7[5].pc.join(",")==="14,7,0,0,0"&&/7 × 10 \+ 7 × 2 = 70 \+ 14 = 84/.test(D7[5].res)&&/2 × 5 = 10/.test(D7[4].res)||{ok:false,m:JSON.stringify(D7.map(x=>[x.pc.join(","),x.res]))});
+T("figuras — propmult4 (7 × 12): sem material dourado; 84 maçãs em 7 fileiras de 12; a comutativa gira (12 fileiras de 7); ×1 mostra 7 maçãs; ×0 não mostra nenhuma",()=>
+  d7.g.length===7&&ok35(d7.g)&&D7.every(e=>e.pcTotal===0)&&D7[0].fr===84&&D7[0].frExt.join(",")==="165,90"&&D7[1].fr===84&&D7[1].frExt.join(",")==="90,165"&&D7[2].fr===7&&D7[3].fr===0||{ok:false,m:JSON.stringify(D7.map(e=>[e.fr,e.frExt]))});
+T("figuras — propmult4: a associativa mostra (2 × 5) × 7 = 10 × 7 = 70 e 2 × (5 × 7) = 2 × 35 = 70; a distributiva corta as maçãs em 7 × 10 e 7 × 2 (a parte da direita se afasta) = 70 + 14 = 84; o fator desconhecido mantém as 84 maçãs",()=>
+  /\(2 × 5\) × 7/.test(D7[4].pill)&&/10 × 7/.test(D7[4].pill)&&/2 × \(5 × 7\)/.test(D7[4].pill)&&/2 × 35/.test(D7[4].pill)&&D7[5].fr===84&&D7[5].frExt.join(",")==="181,90"&&/7 × 10 \+ 7 × 2 = 70 \+ 14 = 84/.test(D7[5].res)&&D7[6].fr===84&&/☐ × 7 = 84 → ☐ = 12/.test(D7[6].res)||{ok:false,m:JSON.stringify(D7.map(e=>[e.pill,e.fr,e.frExt,e.res]))});
+T("figuras — a fala das propriedades da multiplicação explica o porquê (maçãs só contadas de outro jeito, um grupo só não muda, sem grupos não há nada)",()=>{
+  const f=fD("propmult4","7,12");return /só contadas de outro jeito/.test(f)&&/Um grupo só não muda/.test(f)&&/Sem grupos, não há nada/.test(f)||{ok:false,m:f.slice(0,250)}});
+T("dourado — a conta em números aparece junto das peças na soma (4829 e 3476 nas duas linhas, desde o primeiro passo) e o vai-um é escrito em cima, coluna a coluna (1, 1, 1)",()=>
+  D3.every(e=>e.cd==="48293476")&&D3[0].vum===""&&D3[1].vum==="1"&&D3[2].vum==="1|1"&&D3[3].vum==="1|1|1"&&D3[5].vum==="1|1|1"||{ok:false,m:JSON.stringify(D3.map(e=>[e.cd,e.vum]))});
+T("dourado — a conta em números aparece junto das peças na subtração (5003 e 1468) e o empréstimo é escrito em cima (4, 9, 9, 13) com os algarismos riscados (5, 0, 0, 3)",()=>
+  D4.every(e=>e.cd==="50031468")&&D4[0].vum===""&&D4[1].vum==="4|9|9|13"&&D4[1].riscCd===4&&D4[6].riscCd===4||{ok:false,m:JSON.stringify(D4.map(e=>[e.cd,e.vum,e.riscCd]))});
+T("dourado — subtração com um empréstimo só (7240 − 1380): escreve 1 e 14 em cima e risca o 2 e o 4",()=>
+  D8.every(e=>e.cd==="72401380")&&D8[2].vum==="1|14"&&D8[2].riscCd===2||{ok:false,m:JSON.stringify(D8.map(e=>[e.vum,e.riscCd]))});
+T("dourado — comparar4 mostra no alto os dois números (35420 e 35240) junto das peças e dos algarismos de cada casa",()=>
+  /35420/.test(D2[0].topo)&&/35240/.test(D2[0].topo)&&D2[0].cd===""&&D2[0].pc.join(",")==="0,6,6,10,6"||{ok:false,m:D2[0].topo});
 T("dourado — nenhuma peça fica em cima de outra: em todos os passos de todas as explicações as posições são diferentes",()=>{
   const tudo=[["posicional4",D1],["comparar4",D2],["somaN",D3],["subN",D4],["subN2",D8],["propriedades4",D5],["multN",D6],["propmult4",D7]];
   const ruim=tudo.map(([n,E])=>[n,E.map(e=>e.dup)]).filter(([n,a])=>a.some(v=>v!==0));return ruim.length===0||{ok:false,m:JSON.stringify(ruim)}});

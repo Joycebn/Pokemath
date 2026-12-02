@@ -72,3 +72,16 @@ function dFala(n){
   if(c)p.push(dQtd(2,c));if(d)p.push(dQtd(1,d));if(u)p.push(dQtd(0,u));
   return p.length?p.join(", ").replace(/, ([^,]+)$/," e $1"):"nenhuma peça";
 }
+
+/* ---------- conta armada em números, alinhada às colunas das peças (soma e subtração) ---------- */
+const CY={vum:0,a:22,b:54,linha:87,res:93},CASA_Y=130,CASA_H=196,CASA_TOP=136;
+function dContaBase(R,row,a,b,op){
+  const L=row.L,sa=String(a),sb=String(b);R.ca=[];R.cb=[];
+  [[sa,R.ca,CY.a],[sb,R.cb,CY.b]].forEach(([t,arr,y])=>{for(let i=0;i<t.length;i++){const k=t.length-1-i;arr[k]=criar(R.box,t[i],"pm-d pm-cd pm-pop "+DCOR[k],dX(L,k)+3,y,DCW-6,30)}});
+  const sinal=criar(R.box,op,"pm-txt pm-cd-op pm-pop",Math.max(0,dX(L,L-1)-8),CY.b,16,30);
+  const lin=document.createElement("div");lin.className="pm-linha pm-pop";lin.style.cssText=`left:${dX(L,L-1)+4}px;top:${CY.linha}px;width:${L*DCW-8}px`;R.box.append(lin);
+  return sinal;
+}
+const dVum=(R,row,k,txt)=>criar(R.box,String(txt),"pm-vum pm-pop",dX(row.L,k)+3,CY.vum,DCW-6,20);
+const dDigC=(R,row,k,txt)=>criar(R.box,String(txt),"pm-d pm-cd pm-res pm-pop "+DCOR[k],dX(row.L,k)+3,CY.res,DCW-6,32);
+const dContaRealce=(R,k,on)=>[R.ca&&R.ca[k],R.cb&&R.cb[k]].forEach(e=>{if(e)e.classList[on?"add":"remove"]("pm-dest")});

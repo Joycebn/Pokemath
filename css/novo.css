@@ -183,3 +183,20 @@ nav button{padding:10px 1px;font-size:.7rem}
 .pm-leg-d .pm-dm{border-width:1px}
 .pm-corte{position:absolute;width:0;border-left:3px dashed #c0392b;z-index:4}
 .pm-vazio{border:3px dashed #5b6ab3;border-radius:10px;color:#5b6ab3;font-weight:800}
+
+/* ---- conta em números alinhada às peças ---- */
+.pm-d.pm-cd{font-size:1.45rem;line-height:30px;padding:0;background:transparent}
+.pm-cd-op{font-size:1.4rem;line-height:30px}
+.pm-vum{font-size:.95rem;font-weight:800;color:#c0392b;text-align:center;line-height:20px}
+.pm-linha{position:absolute;height:3px;background:#16224a;border-radius:2px}
+
+/* ---- figuras (fita, caixa de áreas, maçãs) ---- */
+.pm-seg{border:2px solid #16224a;border-radius:6px;font-weight:800;font-size:1rem;color:#fff}
+.pm-sga{background:#2e86de}.pm-sgb{background:#27ae60}.pm-sgc{background:#e67e22}.pm-sgm{background:#8e44ad}
+.pm-sgq{background:#fff;color:#5b6ab3;border-style:dashed}
+.pm-chave{position:absolute;height:9px;border:2px solid #16224a;border-top:none;border-radius:0 0 8px 8px}
+.pm-celula{border:3px dashed #5b6ab3;border-radius:8px;font-weight:800;font-size:1.1rem;color:#16224a;background:#fff}
+.pm-celula.pm-cheia{border-style:solid;border-color:#1f9d4a;background:#e3f6e8}
+.pm-celula.pm-hl2{outline:3px solid #ffcb05}
+.pm-fr{font-size:.8rem;line-height:14px;padding:0}
+.pm-pill{background:#fff;border:2px solid #5b6ab3;border-radius:16px;line-height:28px}

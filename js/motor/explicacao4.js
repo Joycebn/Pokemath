@@ -30,12 +30,12 @@ Object.assign(ROT,{
   },
   /* ---------- 35420 × 35240: comparar casa por casa, da maior para a menor, com as peças ---------- */
   comparar4(a,b){
-    const sa=String(a),sb=String(b),L=Math.max(sa.length,sb.length),kk=i=>L-1-i,W=300,H=268,T1=8,T2=140,Y1=74,Y2=206,passos=[];
+    const sa=String(a),sb=String(b),L=Math.max(sa.length,sb.length),kk=i=>L-1-i,W=300,H=296,T1=34,T2=166,Y1=100,Y2=232,passos=[];
     const dg=(s,k)=>+(s[L-1-k]||0);let dif=0;while(dif<L-1&&sa[dif]===sb[dif])dif++;
     const sinal=a>b?">":a<b?"<":"=",maior=Math.max(a,b);
     const col=(R,k)=>[...R.A.pc[k],...R.B.pc[k],R.dA[k],R.dB[k]];
     passos.push(P(`Vamos comparar ${a} e ${b}. Cada número é feito de peças do material dourado.`,4500,async(ctx,R)=>{
-      dCasas(R,R.A,0,262);R.B.casas=R.A.casas;await esperar(ctx,500);
+      criar(R.box,`${a}  e  ${b}`,"pm-txt",0,2,300,24);dCasas(R,R.A,26,262);R.B.casas=R.A.casas;await esperar(ctx,500);
       const l=[...dNasceLista(R,R.A,Array.from({length:L},(_,k)=>dg(sa,k)),null),...dNasceLista(R,R.B,Array.from({length:L},(_,k)=>dg(sb,k)),null)];
       await voarVarios(ctx,l,1200,25);
       for(let k=0;k<L;k++){R.dA[k]=criar(R.box,String(dg(sa,k)),"pm-d pm-mini "+DCOR[k]+" pm-pop",dX(L,k)+(DCW-54)/2,Y1);R.dB[k]=criar(R.box,String(dg(sb,k)),"pm-d pm-mini "+DCOR[k]+" pm-pop",dX(L,k)+(DCW-54)/2,Y2)}
@@ -44,7 +44,7 @@ Object.assign(ROT,{
       passos.push(P(igual?`Casa das ${NM4[k]}: ${dQtd(k,x)} e ${dQtd(k,y)}. São iguais! Riscamos e olhamos a próxima casa.`:`Casa das ${NM4[k]}: ${dQtd(k,x)} e ${dQtd(k,y)}. ${x} é ${x>y?"maior":"menor"} que ${y}. Já descobrimos!`,4500,async(ctx,R)=>{
         dRealce(R.A,k,true);await esperar(ctx,500);
         if(igual)col(R,k).forEach(e=>e.classList.add("pm-risc"));else col(R,k).forEach(e=>e.classList.add(e._k!=null?"pm-hl":"pm-glow"))
-        const m=criar(R.box,s,"pm-op pm-pop",dX(L,k)+(DCW-54)/2,112,54,26);m.style.fontSize="1.6rem";R.sims.push(m);dizer(ctx,`${x} ${s} ${y}`);await esperar(ctx,igual?900:1400);dRealce(R.A,k,false)}))}
+        const m=criar(R.box,s,"pm-op pm-pop",dX(L,k)+(DCW-54)/2,138,54,26);m.style.fontSize="1.6rem";R.sims.push(m);dizer(ctx,`${x} ${s} ${y}`);await esperar(ctx,igual?900:1400);dRealce(R.A,k,false)}))}
     passos.push(P(`Então ${a} ${sinal} ${b}. O maior número é ${maior}!`,4000,async(ctx,R)=>{
       R.box.innerHTML="";criar(R.box,`${a} ${sinal} ${b}`,"pm-d cn pm-res pm-pop",(W-220)/2,100,220,56);glowRes(R);dizer(ctx,`${a} ${sinal} ${b}`);await esperar(ctx,1500)}));
     passos.push(...ROT.comparar(a,b).passos.slice(-3));
@@ -54,75 +54,72 @@ Object.assign(ROT,{
   somaN(a,b){
     const res=a+b,sr=String(res),cols=Math.max(String(a).length,String(b).length,sr.length),info=[];let c=0;
     for(let k=0;k<cols;k++){const da=digitoDe(a,k),db=digitoDe(b,k),t=(da||0)+(db||0)+c;info.push({k,da,db,c,t,w:t%10,nc:t>9?1:0});c=t>9?1:0}
-    const passos=[P(`Vamos somar ${a} + ${b} com o material dourado: juntamos as peças, casa por casa.`,4500,async(ctx,R)=>{
-      criar(R.box,`${a} + ${b}`,"pm-txt",0,2,300,24);dCasas(R,R.row,28,196);await esperar(ctx,500);
+    const passos=[P(`Vamos somar ${a} + ${b}: a conta em números e o material dourado juntos, casa por casa.`,4500,async(ctx,R)=>{
+      dContaBase(R,R.row,a,b,"+");await esperar(ctx,700);dCasas(R,R.row,CASA_Y,CASA_H);await esperar(ctx,400);
       await voarVarios(ctx,dNasceLista(R,R.row,info.map(f=>(f.da||0)+(f.db||0)),null),1200,25);await esperar(ctx,300)},{"vai um":"quando a coluna passa de 9, 10 peças viram 1 da casa da esquerda"})];
     info.forEach(f=>{
       if(f.da==null&&f.db==null&&f.c===0)return;
       const so=f.da==null&&f.db==null,fala=so?`Sobrou 1 ${DN1[f.k]} que veio: ele fica nas ${NM4[f.k]}. Escreve 1.`:`${cap4(NM4[f.k])}: ${f.da||0} + ${f.db||0}${f.c?" + 1 que veio":""} = ${f.t}.${f.nc?` Dez ${DNP[f.k]} formam 1 ${DN1[f.k+1]}: escreve ${f.w} e vai 1.`:` Escreve ${f.w}.`}`;
       passos.push(P(fala,4500,async(ctx,R)=>{
-        dRealce(R.row,f.k,true);await esperar(ctx,500);
-        if(f.nc)await dAgrupa(ctx,R,R.row,f.k,1000,400);
-        dDigito(R,R.row,f.k,f.w,232);dizer(ctx,so?"1":`${f.da||0} + ${f.db||0}${f.c?" + 1":""} = ${f.t}`);await esperar(ctx,700);dRealce(R.row,f.k,false)}));
+        dRealce(R.row,f.k,true);dContaRealce(R,f.k,true);await esperar(ctx,500);
+        if(f.nc){await dAgrupa(ctx,R,R.row,f.k,1000,300);dVum(R,R.row,f.k+1,1)}
+        dDigC(R,R.row,f.k,f.w);dContaRealce(R,f.k,false);dizer(ctx,so?"1":`${f.da||0} + ${f.db||0}${f.c?" + 1":""} = ${f.t}`);await esperar(ctx,700);dRealce(R.row,f.k,false)}));
     });
     passos.push(P(`O resultado é ${res}! Confira: ${res} − ${b} tem que voltar a ${a}.`,4000,async(ctx,R)=>{glowRes(R);dizer(ctx,`${a} + ${b} = ${res}`);await esperar(ctx,2000)}));
-    return{montar:ctx=>{const box=novaCena(ctx,300,292);dLegenda(ctx);return{box,row:dLinha(cols,34)}},passos};
+    return{montar:ctx=>{const box=novaCena(ctx,300,332);dLegenda(ctx);return{box,row:dLinha(cols,CASA_TOP)}},passos};
   },
   /* ---------- 5003 − 1468: 1 peça se parte em 10 (inclusive pelos zeros) ---------- */
   subN(a,b){
     const res=a-b,sr=String(res),cols=Math.max(String(a).length,String(b).length),W=Array.from({length:cols},(_,k)=>digitoDe(a,k)||0),Bd=Array.from({length:cols},(_,k)=>digitoDe(b,k)||0),passos=[],W0=W.slice();
-    passos.push(P(`Vamos calcular ${a} − ${b}. Montamos ${a} com as peças e depois tiramos ${b}.`,4500,async(ctx,R)=>{
-      criar(R.box,`${a} − ${b}`,"pm-txt",0,2,300,24);dCasas(R,R.row,28,196);await esperar(ctx,500);
+    passos.push(P(`Vamos calcular ${a} − ${b}: montamos ${a} com as peças e vamos tirar ${b}, olhando a conta em números.`,4500,async(ctx,R)=>{
+      dContaBase(R,R.row,a,b,"−");await esperar(ctx,700);dCasas(R,R.row,CASA_Y,CASA_H);await esperar(ctx,400);
       await voarVarios(ctx,dNasceLista(R,R.row,W0,null),1200,40);await esperar(ctx,300)},{"empréstimo":"quando falta, 1 peça da casa da esquerda se parte em 10 peças da casa da direita"}));
     for(let k=0;k<cols;k++){
       const w0=W[k],bk=Bd[k];
       if(w0<bk){
         let j=k+1;const meio=[];while(j<cols&&W[j]===0){meio.push(j);j++}
-        W[j]-=1;meio.forEach(m=>{W[m]=9});W[k]=w0+10;
+        W[j]-=1;meio.forEach(m=>{W[m]=9});W[k]=w0+10;const nj=W[j],nk=W[k];
         const fala=meio.length?`${w0} − ${bk}: não dá! O 0 não tem de onde emprestar. Vamos buscar nas ${NM4[j]}: o ${W[j]+1} vira ${W[j]}, os zeros viram 9 e fica ${W[k]}.`:`${w0} − ${bk}: não dá! Empreste 1 das ${NM4[j]}: ela vale 10 aqui e fica ${W[k]}.`;
         passos.push(P(fala,5000,async(ctx,R)=>{
           dRealce(R.row,k,true);await esperar(ctx,300);
-          for(let c=j;c>k;c--)await dParte(ctx,R,R.row,c,j-k>3?450:700);
-          dizer(ctx,`${w0} → ${w0+10}`);await esperar(ctx,j-k>3?100:400);dRealce(R.row,k,false)}));
+          for(let c=j;c>k;c--){R.ca[c].classList.add("pm-risc");dVum(R,R.row,c,c===j?nj:9);await dParte(ctx,R,R.row,c,j-k>3?450:700)}
+          R.ca[k].classList.add("pm-risc");dVum(R,R.row,k,nk);dizer(ctx,`${w0} → ${w0+10}`);await esperar(ctx,j-k>3?100:400);dRealce(R.row,k,false)}));
       }
       const r=W[k]-bk,topo=W[k],somb=k>=sr.length;
       passos.push(P(`${cap4(NM4[k])}: ${topo} − ${bk} = ${r}.${somb?" Zero à esquerda não se escreve.":""}`,4500,async(ctx,R)=>{
-        dRealce(R.row,k,true);await esperar(ctx,400);if(bk>0)await dTira(ctx,R,R.row,k,bk);
-        if(!somb)dDigito(R,R.row,k,r,232);dizer(ctx,`${topo} − ${bk} = ${r}`);await esperar(ctx,700);dRealce(R.row,k,false)}));
+        dRealce(R.row,k,true);dContaRealce(R,k,true);await esperar(ctx,400);if(bk>0)await dTira(ctx,R,R.row,k,bk);
+        if(!somb)dDigC(R,R.row,k,r);dContaRealce(R,k,false);dizer(ctx,`${topo} − ${bk} = ${r}`);await esperar(ctx,700);dRealce(R.row,k,false)}));
     }
     passos.push(P(`O resultado é ${res}! Para conferir: ${res} + ${b} = ${a}.`,4000,async(ctx,R)=>{glowRes(R);dizer(ctx,`${a} − ${b} = ${res}`);await esperar(ctx,2000)}));
-    return{montar:ctx=>{const box=novaCena(ctx,300,292);dLegenda(ctx);return{box,row:dLinha(cols,34)}},passos};
+    return{montar:ctx=>{const box=novaCena(ctx,300,332);dLegenda(ctx);return{box,row:dLinha(cols,CASA_TOP)}},passos};
   },
-  /* ---------- 25, 38, 75: inversa, comutativa, associativa e valor desconhecido, com grupos de peças ---------- */
+  /* ---------- 25, 38, 75: propriedades da adição na fita (barra de partes e todo), com a regra e o porquê ---------- */
   propriedades4(a,b,c){
-    const r=a+b,m=a+c,tot=a+b+c,passos=[],W=300,H=235;
-    /* itens: número (grupo de peças com o número embaixo), sinal, ou "☐"; o último grupo depois do "=" nasce das peças da esquerda */
-    const cena=(itens,txt,fala,dur,termos,extra)=>P(fala,dur,async(ctx,R)=>{
-      R.box.innerHTML="";const ehN=t=>typeof t==="number",gap=8,larg=t=>ehN(t)?Math.max(20,dGrupoLarg(t)):(t==="☐"?44:26),total=itens.reduce((s,t)=>s+larg(t)+gap,-gap);
-      let x=(W-total)/2;const cl=[],pos=[];const y=22;
-      itens.forEach(t=>{pos.push([t,x,larg(t)]);x+=larg(t)+gap});
-      const igual=itens.indexOf("=");
-      for(const [t,x0,w] of pos){
-        if(ehN(t)){const lab=criar(R.box,String(t),"pm-d cn pm-mini pm-pop",x0+w/2-27,y+62,54,34);lab.style.opacity="0";R.lab=R.lab||[];R.lab.push(lab);const g=dGrupoCria(R,t,x0+(w-dGrupoLarg(t))/2,y);cl.push({t,x0,w,g,lab,depois:igual>=0&&pos.findIndex(p=>p[1]===x0)>igual})}
-        else{const e=criar(R.box,t,t==="☐"?"pm-d cn":"pm-d pm-op",x0,y+8,w,t==="☐"?48:40);e.style.opacity="0";e.classList.add("pm-pop");cl.push({e,x0})}
-      }
-      const esq=cl.filter(o=>o.g&&!o.depois),dir=cl.filter(o=>o.g&&o.depois);
-      await voarVarios(ctx,esq.flatMap(o=>o.g.lista),1300,15);
-      cl.forEach(o=>{if(o.e)o.e.style.opacity="";if(o.lab)o.lab.style.opacity=""});
-      if(dir.length){const cxm=esq.length?esq[0].x0+20:150;
-        dir.forEach(o=>{o.g.els.forEach(e=>{e._x=cxm;e._y=y;posEl(e,cxm,y)})});
-        await voarVarios(ctx,dir.flatMap(o=>o.g.lista),1000,15)}
-      if(extra)await extra(ctx,R,cl,y);
-      resSub(R,txt,5,y+104,290);glowRes(R);dizer(ctx,txt);await esperar(ctx,800)},termos);
-    passos.push(cena([a,"+",b,"=",r],`${a} + ${b} = ${r}`,`Vamos juntar ${a} + ${b}: ${dFala(a)} mais ${dFala(b)} dão ${r}.`,4500));
-    passos.push(cena([r,"−",b,"=",a],`${r} − ${b} = ${a}`,`A subtração desfaz a adição: ${r} − ${b} = ${a}. São operações inversas!`,4500,{"operações inversas":"uma desfaz a outra: a + b = c e c − b = a"}));
-    passos.push(cena([b,"+",a,"=",r],`${b} + ${a} = ${r}`,`A ordem das parcelas não muda a soma: ${b} + ${a} = ${r}.`,4500,{"propriedade comutativa":"trocar a ordem das parcelas não muda o resultado"}));
-    passos.push(cena([a,"+",b,"+",c],`${a} + ${b} + ${c}`,`Com três parcelas, podemos agrupar como quisermos: ${a} + ${b} + ${c}.`,4500,{"propriedade associativa":"o agrupamento das parcelas não muda o total"}));
-    passos.push(cena([a,"+",c,"=",m],`${a} + ${c} = ${m}`,`Juntando ${a} + ${c} dá ${m}, um número redondo e fácil de somar!`,4500,null,async(ctx,R,cl,y)=>{
-      const o=cl.filter(q=>q.g);const x0=o[0].x0-4,x1=o[1].x0+o[1].w+4;const cx=caixaG(R,x0,y-6,x1-x0,98);cx.classList.add("pm-pop");await esperar(ctx,500)}));
-    passos.push(cena([m,"+",b,"=",tot],`${m} + ${b} = ${tot}`,`Agora ${m} + ${b} = ${tot}. O total é o mesmo!`,4500));
-    passos.push(cena(["☐","+",b,"=",r],`☐ + ${b} = ${r} → ☐ = ${a}`,`E se faltar um número? ☐ + ${b} = ${r}. Use a inversa: ☐ = ${r} − ${b} = ${a}.`,4500,{"valor desconhecido":"o número que falta, que descobrimos com a operação inversa"},async(ctx,R,cl,y)=>{
-      const q=cl.find(o=>o.e&&o.e.textContent==="☐"),res=cl.filter(o=>o.g).pop(),g=dGrupoCria(R,a,q.x0,y,{x:res.x0+20,y});await voarVarios(ctx,g.lista,1000,15);q.e.remove()}));
+    const r=a+b,m=a+c,tot=a+b+c,passos=[],W=300,H=200,Y=44;
+    const mostrar=(R,txt)=>{resSub(R,txt,5,Y+112,290);glowRes(R)};
+    passos.push(P(`${a} maçãs mais ${b} maçãs: juntando, ficam ${r}. Isso é adicionar: ${a} + ${b} = ${r}.`,4500,async(ctx,R)=>{
+      R.box.innerHTML="";const f=fita(R,[{n:a,c:"a"},{n:b,c:"b"}],r,Y);await esperar(ctx,700);
+      const ch=chaveFita(R,f,0,1,String(r),Y+46);mostrar(R,`${a} + ${b} = ${r}`);dizer(ctx,`${a} + ${b} = ${r}`);await esperar(ctx,1500)},{"adicionar":"juntar quantidades: o resultado é a soma"}));
+    passos.push(P(`Se das ${r} maçãs eu tirar as ${b} que juntei, voltam as ${a}: ${r} − ${b} = ${a}. Subtrair desfaz somar!`,4500,async(ctx,R)=>{
+      R.box.innerHTML="";const f=fita(R,[{n:a,c:"a"},{n:b,c:"b"}],r,Y,true);chaveFita(R,f,0,1,String(r),Y+46);
+      const t=criar(R.box,`tira ${b}`,"pm-txt pm-pop",f.xs[1],Y-30,f.ws[1],22);await esperar(ctx,900);
+      f.els[1].classList.add("pm-sumir");await esperar(ctx,700);chaveFita(R,f,0,0,String(a),Y+80);mostrar(R,`${r} − ${b} = ${a}`);dizer(ctx,`${r} − ${b} = ${a}`);await esperar(ctx,1400)},{"operações inversas":"uma desfaz a outra: a + b = c e c − b = a"}));
+    passos.push(P(`Juntar ${b} com ${a} dá as mesmas ${r} maçãs: só mudou a ordem. Por isso a ordem das parcelas não importa.`,4500,async(ctx,R)=>{
+      R.box.innerHTML="";const f=fita(R,[{n:a,c:"a"},{n:b,c:"b"}],r,Y,true);chaveFita(R,f,0,1,String(r),Y+46);await esperar(ctx,700);
+      await voarVarios(ctx,[[f.els[0],f.xs[0]+f.ws[1],Y],[f.els[1],f.xs[0],Y]],1300,0);mostrar(R,`${b} + ${a} = ${r}`);dizer(ctx,`${b} + ${a} = ${r}`);await esperar(ctx,1200)},{"propriedade comutativa":"trocar a ordem das parcelas não muda o resultado"}));
+    passos.push(P(`Com três parcelas, escolhemos quais juntar primeiro. As maçãs são as mesmas, então o total ${tot} não muda.`,4500,async(ctx,R)=>{
+      R.box.innerHTML="";const f=fita(R,[{n:a,c:"a"},{n:b,c:"b"},{n:c,c:"c"}],tot,Y,true);await esperar(ctx,500);
+      const c1=chaveFita(R,f,0,1,`${a} + ${b} = ${r}`,Y+46);await esperar(ctx,1200);c1.forEach(e=>e.remove());
+      chaveFita(R,f,1,2,`${b} + ${c} = ${b+c}`,Y+46);mostrar(R,`(${a} + ${b}) + ${c} = ${a} + (${b} + ${c}) = ${tot}`);dizer(ctx,`${tot}`);await esperar(ctx,1300)},{"propriedade associativa":"o agrupamento das parcelas não muda o total"}));
+    passos.push(P(`Juntando ${a} + ${c} dá ${m}, um número redondo e fácil de somar! A ordem não muda o total.`,4500,async(ctx,R)=>{
+      R.box.innerHTML="";const f=fita(R,[{n:a,c:"a"},{n:b,c:"b"},{n:c,c:"c"}],tot,Y,true);await esperar(ctx,600);
+      await voarVarios(ctx,[[f.els[1],f.xs[0]+f.ws[0]+f.ws[2],Y],[f.els[2],f.xs[0]+f.ws[0],Y]],1300,0);
+      chaveFita(R,{xs:[f.xs[0],f.xs[0]+f.ws[0]],ws:[f.ws[0],f.ws[2]]},0,1,`${a} + ${c} = ${m}`,Y+46);mostrar(R,`${a} + ${c} = ${m}`);dizer(ctx,`${a} + ${c} = ${m}`);await esperar(ctx,1300)}));
+    passos.push(P(`Agora ${m} + ${b} = ${tot}. O total é o mesmo, qualquer que seja a ordem em que somamos!`,4500,async(ctx,R)=>{
+      R.box.innerHTML="";const f=fita(R,[{n:m,c:"m"},{n:b,c:"b"}],tot,Y);await esperar(ctx,700);chaveFita(R,f,0,1,String(tot),Y+46);mostrar(R,`${m} + ${b} = ${tot}`);dizer(ctx,`${m} + ${b} = ${tot}`);await esperar(ctx,1500)}));
+    passos.push(P(`E se faltar um número? ☐ + ${b} = ${r}. Use a inversa: ☐ = ${r} − ${b} = ${a}.`,4500,async(ctx,R)=>{
+      R.box.innerHTML="";const f=fita(R,[{n:a,c:"q",t:"☐"},{n:b,c:"b"}],r,Y);await esperar(ctx,700);chaveFita(R,f,0,1,String(r),Y+46);await esperar(ctx,600);
+      f.els[0].textContent=String(a);f.els[0].classList.remove("pm-sgq");f.els[0].classList.add("pm-sga","pm-pop");mostrar(R,`☐ + ${b} = ${r} → ☐ = ${a}`);dizer(ctx,`☐ = ${r} − ${b} = ${a}`);await esperar(ctx,1300)},{"valor desconhecido":"o número que falta, que descobrimos com a operação inversa"}));
     return{montar:ctx=>{const box=novaCena(ctx,W,H);semLegenda(ctx);return{box}},passos};
   }
 });
