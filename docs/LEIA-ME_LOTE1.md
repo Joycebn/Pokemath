@@ -175,3 +175,17 @@ Fases: Medidas de comprimento, Perímetro e área, Multiplicar, Propriedades da 
 
 ## Temporário — fases liberadas (01/12/2026)
 `LIBERAR_FASES=true` em `js/conteudo/matriz.js`: todas as fases do ano liberado ficam abertas (sem fechar a anterior), para a Joyce revisar. O ano continua dependendo da liberação do responsável. **Voltar para `false` antes de entregar às crianças** (junto com `SEM_LIMITE_TENTATIVAS`). Os testes montam o jogo com a regra normal.
+
+## 4º ano — explicações com material dourado (01/12/2026)
+Pedido da Joyce: as explicações animadas das fases do 4º ano não mostravam o **material dourado**; agora as peças aparecem **antes** dos números. cubinho = unidade (azul), barra = dezena (verde), placa = centena (laranja), cubo = milhar (roxo), **bloco grande "10 cubos" = dezena de milhar** (vermelho). Os números e as contas continuam aparecendo em cada passo.
+- **Novo:** `js/motor/dourado4.js` (ajudantes: colunas de peças por casa, trocas 10 → 1 e 1 → 10, grupos soltos de peças, legenda das peças). Carregado no `index.html` antes de `explicacao4.js`; entra no cache do `sw.js` (**pokemath-v25**).
+- **Alterados:** `js/motor/explicacao4.js` (Casas dos números, Comparar, Somar, Subtrair, Propriedades), `js/motor/explicacao4b.js` (Multiplicar, Propriedades da multiplicação), `js/conteudo/ano4.js` (a fase Comparar passa a usar `comparar4`), `css/novo.css` (peças, bloco grande, corte, legenda), `sw.js`, `tests/teste_lote1.js`, `tests/teste_nuvem.js`.
+- **Fase 1 Casas dos números:** 8 passos. Cada algarismo vira as peças da sua casa (47382 → 4 blocos grandes, 7 cubos, 3 placas, 8 barras, 2 cubinhos); um passo mostra 10 cubinhos virando 1 barra.
+- **Fase 2 Comparar e ordenar:** novo `ROT.comparar4`. Os dois números em peças, um embaixo do outro; da maior casa para a menor, as casas iguais são riscadas e o sinal (= ou > ou <) aparece entre as linhas até achar a diferente.
+- **Fases 3 e 4 Somar e Subtrair:** as peças dos dois números se juntam por casa e 10 peças viram 1 da casa seguinte (vai um); na subtração, 1 peça se parte em 10 (empréstimo), inclusive pelos zeros (5003 − 1468: 1 cubo vira 10 placas, 1 placa vira 10 barras, 1 barra vira 10 cubinhos).
+- **Fase 5 Propriedades e inversas:** cada conta aparece em grupos de peças (25 = 2 barras e 5 cubinhos…), com o número embaixo.
+- **Fase 8 Multiplicar:** 236 vira 2 placas, 3 barras e 6 cubinhos; × 4 vira 4 grupos iguais; cada parte acende (800, 120, 24); as peças se juntam por casa e as trocas dão 944.
+- **Fase 9 Propriedades da multiplicação:** retângulo de cubinhos (7 fileiras de 12); a comutativa gira o retângulo; ×1, ×0; a associativa junta 10 cubinhos em barras; a distributiva corta o retângulo em 7 × 10 e 7 × 2.
+- **Sem mudança:** Fase 6 (quadro de ordem e régua), Fase 7 (já era visual) e as 15 fases do 3º ano (o botão 🧊/🍎 continua só nelas).
+- Testar (limpar o cache): abrir a 💡 ▸ explicação animada de cada fase do 4º ano e conferir as peças, as trocas e a legenda; ver no celular se as peças cabem nas casas.
+- Testes: lote1 589 (eram 568; 21 novos do material dourado, 6 antigos reescritos), nuvem 199, funcoes 106, regras 25, jogo_antigo 80 — FALHARAM: 0. Antes da mudança, os 19 testes novos falhavam (teste escrito primeiro). 32 sabotagens, uma por vez: 3 escaparam (sinal trocado no Comparar, troca 10 → 1 da fase 1 sem aparecer, resultado das propriedades sem voar); os testes foram reforçados (sinais entre as linhas, 1 barra no fim da demonstração, nenhuma peça em cima de outra) e as 3 foram repetidas e pegas.

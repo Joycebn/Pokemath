@@ -4,7 +4,7 @@ FASES.push(
 {id:"a4-posicional",macete:"casas4",ano:4,ordem:1,area:"Números e operações",icone:"🔢",titulo:"Casas dos números",curto:"Casas",resumo:"Até 99999: do U à dezena de milhar",gerador:"posicional4",
  topicos:["Sistema de numeração decimal até a dezena de milhar","Valor absoluto e valor posicional dos algarismos","Composição e decomposição de números"],roteiro:["posicional4",47382]},
 {id:"a4-comparar",macete:"comparar4",ano:4,ordem:2,area:"Números e operações",icone:"⚖️",titulo:"Comparar e ordenar",curto:"Comparar",resumo:"Maior, menor, em ordem e ordinais",gerador:"comparar4",
- topicos:["Comparação e ordenação de números até 99999","Antecessor e sucessor","Números ordinais (1º a 20º e 100º)"],roteiro:["comparar",35420,35240]},
+ topicos:["Comparação e ordenação de números até 99999","Antecessor e sucessor","Números ordinais (1º a 20º e 100º)"],roteiro:["comparar4",35420,35240]},
 {id:"a4-adicao",macete:"somar4",ano:4,ordem:3,area:"Números e operações",icone:"➕",titulo:"Somar",resumo:"Com “vai um”, até 5 algarismos",gerador:"adicao4",
  topicos:["Adição com e sem reagrupamento","Ideias da adição: juntar e acrescentar","Problemas com mais de uma etapa"],roteiro:["somaN",4829,3476]},
 {id:"a4-subtracao",macete:"subtrair4",ano:4,ordem:4,area:"Números e operações",icone:"➖",titulo:"Subtrair",resumo:"Com empréstimo, até com zeros",gerador:"subtracao4",

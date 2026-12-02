@@ -171,3 +171,15 @@ nav button{padding:10px 1px;font-size:.7rem}
 .pm-quad{position:absolute;background:#ffd23f;border:1.5px solid #c9a227;box-sizing:border-box;z-index:1;transition:background .4s,opacity .4s}
 .pm-quad.pm-borda{background:#ff9f43;border:2.5px solid #16224a}
 .pm-quad.pm-dentro{background:#7bd88f}
+
+/* ---- material dourado nas explicações do 4º ano ---- */
+.pm-pc{padding:0;font-size:0;pointer-events:none}
+.pm-dm{background:#c0392b;border:2px solid #7b1d14;border-radius:4px;box-shadow:inset -3px -3px 0 rgba(0,0,0,.3)}
+.pm-pc.pm-dm::after{content:"10";font-size:.55rem;color:#fff;font-weight:800;line-height:1}
+.pm-pc.pm-hl{outline:3px solid #ffcb05;outline-offset:1px;z-index:3}
+.pm-pc.pm-risc{opacity:.3;text-decoration:none}
+.pm-d.cdm{color:#c0392b}.pm-casa.cdm{border-color:#c0392b}
+.pm-leg-d i{border-radius:2px;width:12px;height:12px;vertical-align:-1px}
+.pm-leg-d .pm-dm{border-width:1px}
+.pm-corte{position:absolute;width:0;border-left:3px dashed #c0392b;z-index:4}
+.pm-vazio{border:3px dashed #5b6ab3;border-radius:10px;color:#5b6ab3;font-weight:800}
