@@ -23,12 +23,12 @@ const estiloPos=pos=>pos?` style="left:${pos[0]}%;top:${pos[1]}%"`:"";
 function noCirculo(f,i,pos,tipo){
   tipo=tipo||"tabua";
   const st=estadoFase(f),m=medalhaFase(f);
-  return `<li class="no ${classePos(i,pos)} ${st==="concluido"?"feito":""}"${estiloPos(pos)}><button class="circulo ${tipo} ${st}" data-fase="${f.id}" data-estado="${st}" aria-label="${f.titulo}, ${ROT_CIRC[st]}" onclick="abrirFolhaFase('${f.id}')"><span class="ic">${f.icone}</span>${st==="bloqueado"?`<span class="cad">🔒</span>`:""}${st==="concluido"?`<span class="selo" aria-hidden="true">✔</span>`:""}${m?`<span class="medalha">${m}</span>`:""}${pos?`<span class="nm">${f.curto||f.titulo}</span>`:""}</button>${pos?"":`<span class="tit">${f.titulo}</span>`}</li>`;
+  return `<li class="no ${classePos(i,pos)} ${st==="concluido"?"feito":""}"${estiloPos(pos)}><button class="circulo ${tipo} ${st}" data-fase="${f.id}" data-estado="${st}" aria-label="${f.titulo}, ${ROT_CIRC[st]}" onclick="abrirFolhaFase('${f.id}')"><span class="ic">${f.icone}</span>${st==="bloqueado"?`<span class="cad">🔒</span>`:""}${st==="concluido"?`<span class="selo" aria-hidden="true">✔</span>`:""}${m?`<span class="medalha">${m}</span>`:""}</button>${pos?"":`<span class="tit">${f.titulo}</span>`}</li>`;
 }
 function noEmBreve(t,i,pos,tipo){
   tipo=tipo||"tabua";
   /* na zona ilustrada os "em breve" são só cadeados (o nome fica no rótulo e no title) para não cobrir a trilha da imagem */
-  return `<li class="no ${classePos(i,pos)}"${estiloPos(pos)}><button class="circulo ${tipo} embreve" disabled title="${t} (em breve)" aria-label="${t}, em breve"><span class="ic">🔒</span>${pos?`<span class="nm">${t}</span>`:""}</button>${pos?"":`<span class="tit">${t} <small>(em breve)</small></span>`}</li>`;
+  return `<li class="no ${classePos(i,pos)}"${estiloPos(pos)}><button class="circulo ${tipo} embreve" disabled title="${t} (em breve)" aria-label="${t}, em breve"><span class="ic">🔒</span></button>${pos?"":`<span class="tit">${t} <small>(em breve)</small></span>`}</li>`;
 }
 function portalZona(a){
   const z=ZONAS[a],ok=anoCompleto(a);

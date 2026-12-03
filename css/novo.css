@@ -232,3 +232,10 @@ nav button{padding:10px 1px;font-size:.7rem}
 .pm-regra{background:#16224a;color:#fff;border-radius:10px;font-size:.92rem;line-height:1.15;display:flex;align-items:center;justify-content:center;padding:4px 8px;box-sizing:border-box}
 .pm-cap{font-size:.74rem;font-weight:700;color:#5b6ab3;line-height:18px}
 .pm-colch{border:3px solid #e8821c;border-top:0;border-radius:0 0 8px 8px;box-sizing:border-box}
+
+/* ---- perímetro e área: o Pyri anda ---- */
+.pm-pyri{background:none!important;border:0!important;box-shadow:none!important;z-index:6;padding:0}
+.pm-pyri img{width:100%;height:100%;object-fit:contain;filter:drop-shadow(0 2px 2px rgba(0,0,0,.4));display:block}
+.pm-lado{position:absolute;background:#e8821c;border-radius:3px;z-index:3}
+.pm-lbl{font-weight:800;color:#16224a;font-size:1rem;text-align:center}
+.fTxt b{font-size:1.25rem;line-height:1.15}
