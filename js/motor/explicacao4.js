@@ -7,26 +7,51 @@
    Os números e as contas continuam aparecendo em cada passo. Cada passo dura de 3 a 5 s, com uma ação por vez. */
 const NM4=["unidades","dezenas","centenas","unidades de milhar","dezenas de milhar"],AB4=["U","D","C","UM","DM"];
 const cap4=s=>s[0].toUpperCase()+s.slice(1);
+const regra4=(R,t)=>{R.box.querySelectorAll(".pm-regra").forEach(e=>e.remove());return criar(R.box,t,"pm-txt pm-regra pm-pop",0,0,300,36)};
 Object.assign(ROT,{
-  /* ---------- 47382: cada algarismo vira peças do material dourado ---------- */
+  /* ---------- 47382: casas, valor da posição e decomposição — o Pyri anda de casa em casa, devagar ---------- */
   posicional4(n){
-    const s=String(n),L=s.length,W=300,H=296,kk=i=>L-1-i,cx=i=>dX(L,kk(i))+(DCW-54)/2,vals=[...s].map((d,i)=>String(+d*Math.pow(10,kk(i))));
+    const s=String(n),L=s.length,W=300,H=356,CTOP=100,PYY=254,VY=284,RESY=318,DY=40,PS=28;
+    const kk=i=>L-1-i,cx=i=>dX(L,kk(i))+(DCW-54)/2,gx=k=>dX(L,k)+DCW/2,vals=[...s].map((d,i)=>String(+d*Math.pow(10,kk(i))));
+    const ir=(ctx,R,k,t)=>{R.py.dataset.n=String((+R.py.dataset.n||0)+1);R.py.dataset.t=String(t);return voarVarios(ctx,[[R.py,gx(k)-PS/2,PYY]],t,0)};
+    const termos=vals.filter(v=>+v>0),ka=L-1,kb=Math.max(0,L-2);
     const passos=[P(`Cada algarismo mora numa casa: ${NM4.slice(0,L).join(", ").replace(/, ([^,]+)$/," e $1")}.`,5000,async(ctx,R)=>{
-      dCasas(R,R.row,62,150);await esperar(ctx,600);await voarVarios(ctx,R.dig.map((e,i)=>[e,cx(i),0]),1500,200)},
+      regra4(R,"Cada algarismo vale pela casa onde está");dCasas(R,R.row,CTOP,150);await esperar(ctx,600);
+      await voarVarios(ctx,R.dig.map((e,i)=>[e,cx(i),DY]),1500,200);
+      R.py=criar(R.box,"","pm-pyri pm-pop",gx(0)-PS/2,PYY,PS,PS);R.py.innerHTML=`<img src="${IMG(PYRI_ID)}" alt="">`;await esperar(ctx,500)},
       {"unidade de milhar":"mil unidades (1000)","dezena de milhar":"dez milhares (10000)"})];
-    passos.push(P("Dez cubinhos formam 1 barra. Dez barras formam 1 placa. Cada casa vale 10 vezes a da direita.",5000,async(ctx,R)=>{
-      const l=dNasceLista(R,R.row,[10],{x:dX(L,0)+DCW/2-6,y:-30});await voarVarios(ctx,l,1000,30);await esperar(ctx,300);
-      await dAgrupa(ctx,R,R.row,0,1000,300);dizer(ctx,"10 cubinhos = 1 barra");await esperar(ctx,900)},
-      {"cubinho":"a peça de 1: a unidade","barra":"10 cubinhos juntos: a dezena","placa":"10 barras juntas: a centena"}));
-    [...s].forEach((d,i)=>{const k=kk(i),q=+d;passos.push(P(`O ${d} está na casa das ${NM4[k]}: ${q?dQtd(k,q):"nenhuma peça"}. Ele vale ${vals[i]}${q===0?": não há "+NM4[k]:""}.`,4500,async(ctx,R)=>{
-      if(i===0){const t=R.row.pc.flat();t.forEach(x=>x.classList.add("pm-sumir"));await esperar(ctx,500);t.forEach(x=>x.remove());R.row.pc.forEach(a=>a.length=0)}
-      const e=R.dig[i];e.classList.add("pm-dest");await esperar(ctx,400);
-      const l=dNasceLista(R,R.row,Array.from({length:k+1},(_,j)=>j===k?q:0),{x:dX(L,k)+DCW/2-6,y:50});await voarVarios(ctx,l,1100,120);
-      e.classList.remove("pm-dest");criar(R.box,vals[i],"pm-txt pm-res pm-pop",dX(L,k)+1,216,DCW-2,30);dizer(ctx,`${d} ${NM4[k]} = ${vals[i]}`);await esperar(ctx,600)}))});
-    const termos=vals.filter(v=>+v>0);
-    passos.push(P(`Então ${n} = ${termos.join(" + ")}! Quanto mais à esquerda, maior o valor.`,4500,async(ctx,R)=>{
-      criar(R.box,`${n} = ${termos.join(" + ")}`,"pm-txt pm-res pm-pop",5,252,290,40);glowRes(R);dizer(ctx,`${n} = ${termos.join(" + ")}`);await esperar(ctx,2000)}));
-    return{montar:ctx=>{const box=novaCena(ctx,W,H),R={box,dig:[],row:dLinha(L,68)};dLegenda(ctx);[...s].forEach((d,i)=>R.dig.push(criar(box,d,"pm-d "+DCOR[kk(i)],cx(i),-70)));return R},passos};
+    for(let k=0;k<L;k++){const i=L-1-k,d=s[i],q=+d;passos.push(P(`Casa das ${NM4[k]}: o ${d} mora aqui, ${q?dQtd(k,q):"nenhuma peça"}. Ele vale ${vals[i]}${q===0?": não há "+NM4[k]:""}.`,4500,async(ctx,R)=>{
+      regra4(R,k===0?"Comece pela casa das unidades":"Cada casa vale 10 vezes a da direita");
+      R.row.casas.forEach((c,j)=>dRealce(R.row,j,j===k));await ir(ctx,R,k,550);
+      const e=R.dig[i];e.classList.add("pm-dest");await esperar(ctx,300);
+      const l=dNasceLista(R,R.row,Array.from({length:k+1},(_,j)=>j===k?q:0),{x:gx(k)-6,y:DY+40});await voarVarios(ctx,l,1100,120);
+      e.classList.remove("pm-dest");criar(R.box,vals[i],"pm-txt pm-val pm-pop",dX(L,k)+1,VY,DCW-2,28);dizer(ctx,`${d} ${NM4[k]} = ${vals[i]}`);await esperar(ctx,500)},
+      k===0?{"cubinho":"a peça de 1: a unidade","barra":"10 cubinhos juntos: a dezena","placa":"10 barras juntas: a centena"}:undefined))}
+    passos.push(P(`O algarismo vale mais quanto mais à esquerda: o ${s[0]} vale ${vals[0]}, mas o ${s[L-2>=0?1:0]} vale só ${vals[L-2>=0?1:0]}.`,4500,async(ctx,R)=>{
+      regra4(R,"Mais à esquerda, maior o valor");R.row.casas.forEach((c,j)=>dRealce(R.row,j,j===ka));await esperar(ctx,500);
+      criar(R.box,`${s[0]} × ${Math.pow(10,ka)} = ${vals[0]}`,"pm-txt pm-res pm-pop",5,RESY,290,30);await esperar(ctx,1200);
+      R.row.casas.forEach((c,j)=>dRealce(R.row,j,j===kb));await ir(ctx,R,kb,600);
+      R.box.querySelectorAll(".pm-res").forEach(e=>e.remove());criar(R.box,`${s[0]} × ${Math.pow(10,ka)} = ${vals[0]}  ·  ${s[L-2>=0?1:0]} × ${Math.pow(10,kb)} = ${vals[L-2>=0?1:0]}`,"pm-txt pm-res pm-pop",5,RESY,290,30);glowRes(R);dizer(ctx,"cada casa tem o seu valor");await esperar(ctx,800)}));
+    passos.push(P(`Juntando os valores de cada casa: ${n} = ${termos.join(" + ")}.`,5000,async(ctx,R)=>{
+      regra4(R,"O número é a soma dos valores das casas");R.box.querySelectorAll(".pm-res").forEach(e=>e.remove());R.row.casas.forEach((c,j)=>dRealce(R.row,j,false));
+      const ord=[...R.box.querySelectorAll(".pm-val")].filter(e=>+e.textContent>0).sort((u,v)=>u._x-v._x),tw=t=>t.length*11+10,GP=24,tot=ord.reduce((a,e)=>a+tw(e.textContent),0)+(ord.length-1)*GP;let xx=(W-tot)/2;const alvo=ord.map(e=>{const a=xx;xx+=tw(e.textContent)+GP;return a});
+      R.box.querySelectorAll(".pm-val").forEach(e=>{if(!(+e.textContent>0))e.remove()});
+      ord.forEach(e=>{e.style.width=tw(e.textContent)+"px"});dizer(ctx,"somando os valores");
+      await voarVarios(ctx,ord.map((e,j)=>[e,alvo[j],RESY-30]),1500,150);
+      ord.forEach((e,j)=>{if(j<ord.length-1)criar(R.box,"+","pm-txt pm-pop",alvo[j]+tw(e.textContent)+(GP-14)/2,RESY-30,14,28)});await esperar(ctx,500);
+      criar(R.box,`${n} = ${termos.join(" + ")}`,"pm-txt pm-res pm-pop",5,RESY+6,290,30);glowRes(R);await esperar(ctx,1000)}));
+    passos.push(P("Dez cubinhos formam 1 barra. Dez barras formam 1 placa. Dez de uma casa viram 1 da casa seguinte.",5000,async(ctx,R)=>{
+      regra4(R,"10 de uma casa = 1 da casa seguinte");
+      const t=R.row.pc.flat();t.forEach(x=>x.classList.add("pm-sumir"));R.box.querySelectorAll(".pm-val,.pm-res,.pm-txt:not(.pm-regra)").forEach(e=>e.classList.add("pm-sumir"));await esperar(ctx,500);
+      t.forEach(x=>x.remove());R.box.querySelectorAll(".pm-val,.pm-res,.pm-txt:not(.pm-regra)").forEach(e=>e.remove());R.row.pc.forEach(a=>a.length=0);
+      await ir(ctx,R,0,500);
+      const l=dNasceLista(R,R.row,[10],{x:gx(0)-6,y:DY+40});await voarVarios(ctx,l,900,30);await esperar(ctx,200);
+      await dAgrupa(ctx,R,R.row,0,900,200);dizer(ctx,"10 cubinhos = 1 barra");await esperar(ctx,500)}));
+    passos.push(P("Guarde: a casa dá o nome, o valor muda com a posição e o número é a soma dos valores.",4500,async(ctx,R)=>{
+      regra4(R,"As 3 ideias para guardar");R.box.querySelectorAll(".pm-pc,.pm-casa,.pm-d,.pm-pyri").forEach(e=>e.remove());R.row.pc.forEach(a=>a.length=0);
+      [`Casa: onde o algarismo mora`,`Valor da posição: ${s[0]} × ${Math.pow(10,ka)} = ${vals[0]}`,`Soma: ${n} = ${termos.join(" + ")}`].forEach((t,i)=>{const e=criar(R.box,t,"pm-txt pm-pill pm-pop",5,64+i*54,290,40);e.style.fontSize=t.length>40?".74rem":".86rem"});
+      dizer(ctx,"Guarde as 3 ideias!");await esperar(ctx,2500)}));
+    return{montar:ctx=>{const box=novaCena(ctx,W,H),R={box,dig:[],row:dLinha(L,CTOP+4)};dLegenda(ctx);[...s].forEach((d,i)=>R.dig.push(criar(box,d,"pm-d "+DCOR[kk(i)],cx(i),-70)));return R},passos};
   },
   /* ---------- 35420 × 35240: comparar casa por casa, da maior para a menor, com as peças ---------- */
   comparar4(a,b){

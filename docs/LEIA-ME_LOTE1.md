@@ -210,3 +210,9 @@ Pedido da Joyce (3 pontos) e como ficou:
 - Arquivos: `js/motor/explicacao4b.js`, `tests/teste_lote1.js`, `docs/LEIA-ME_LOTE1.md` (sw sobe para v28).
 - Testar: 4º ano ▸ Perímetro e área (12 passos; o Pyri devagar; a fala diz o tamanho de cada lado e de cada fileira).
 - Testes: lote1 611 (6 novos falhavam antes), nuvem 199, funcoes 106, regras 25, jogo_antigo 80 — FALHARAM: 0. 9 sabotagens (3 escaparam: velocidade e fala da fileira); teste reforçado e repetidas, pegas.
+
+## Casas dos números refeita: Pyri anda de casa em casa (03/12/2026, sw v29)
+- **`ROT.posicional4` (47382), 10 passos**, com a regra escrita no alto de cada passo e o material dourado **junto com os números**: (1) as casas e os algarismos entram; (2–6) **o Pyri anda devagar da casa das unidades para a esquerda**, uma casa por passo: o algarismo é destacado, as peças entram na casa (2 cubinhos, 8 barras, 3 placas, 7 cubos, 4 blocos grandes) e o valor aparece embaixo (2, 80, 300, 7000, 40000); (7) valor da posição: 4 × 10000 = 40000 e 7 × 1000 = 7000 (mais à esquerda, maior o valor); (8) os valores voam para uma linha e somam: 47382 = 40000 + 7000 + 300 + 80 + 2; (9) troca 10 → 1 (10 cubinhos viram 1 barra); (10) resumo com 3 etiquetas.
+- Arquivos: `js/motor/explicacao4.js`, `sw.js` (v29), `tests/teste_lote1.js`, `tests/teste_nuvem.js`, `docs/LEIA-ME_LOTE1.md`.
+- Testar (limpar o cache): 4º ano ▸ Casas dos números (10 passos; Pyri devagar, valor embaixo de cada casa, soma no fim), no celular e no computador.
+- Testes: lote1 615 (7 novos falhavam antes), nuvem 199, funcoes 106, regras 25, jogo_antigo 80 — FALHARAM: 0. 14 sabotagens: 2 escaparam (valores voando até a linha e a regra da troca); testes reforçados e repetidas, pegas.
