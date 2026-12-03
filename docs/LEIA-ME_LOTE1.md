@@ -216,3 +216,9 @@ Pedido da Joyce (3 pontos) e como ficou:
 - Arquivos: `js/motor/explicacao4.js`, `sw.js` (v29), `tests/teste_lote1.js`, `tests/teste_nuvem.js`, `docs/LEIA-ME_LOTE1.md`.
 - Testar (limpar o cache): 4º ano ▸ Casas dos números (10 passos; Pyri devagar, valor embaixo de cada casa, soma no fim), no celular e no computador.
 - Testes: lote1 615 (7 novos falhavam antes), nuvem 199, funcoes 106, regras 25, jogo_antigo 80 — FALHARAM: 0. 14 sabotagens: 2 escaparam (valores voando até a linha e a regra da troca); testes reforçados e repetidas, pegas.
+
+## Comparar e ordenar refeita: Pyri compara casa por casa (03/12/2026, sw v30)
+- **`ROT.comparar4` (35420 × 35240), 8 passos**, regra escrita no alto de cada passo e dourado **junto com os números**: (1) os dois números em peças e algarismos, um embaixo do outro; (2–4) **o Pyri anda devagar da esquerda para a direita**, uma casa por passo: casas iguais são riscadas ("passamos para a próxima casa", "ainda não dá para decidir") até a **primeira casa diferente** (centenas, 4 > 2), que é circulada; (5) o sinal voa entre os números: 35420 > 35240 ("a primeira casa diferente decide"); (6) segundo exemplo só com números, 4087 < 4807; (7) ordenar três números (35420, 34980, 35240) que voam para 34980 < 35240 < 35420 com as etiquetas menor, do meio e maior; (8) resumo com 3 etiquetas.
+- Arquivos: `js/motor/explicacao4.js`, `sw.js` (v30), `tests/teste_lote1.js`, `tests/teste_nuvem.js`, `docs/LEIA-ME_LOTE1.md`.
+- Testar (limpar o cache): 4º ano ▸ Comparar e ordenar (8 passos), no celular e no computador.
+- Testes: lote1 621 (8 novos falhavam antes), nuvem 199, funcoes 106, regras 25, jogo_antigo 80 — FALHARAM: 0. 12 sabotagens (uma por vez): todas pegas de primeira.

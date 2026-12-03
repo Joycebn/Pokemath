@@ -55,24 +55,53 @@ Object.assign(ROT,{
   },
   /* ---------- 35420 × 35240: comparar casa por casa, da maior para a menor, com as peças ---------- */
   comparar4(a,b){
-    const sa=String(a),sb=String(b),L=Math.max(sa.length,sb.length),kk=i=>L-1-i,W=300,H=296,T1=34,T2=166,Y1=100,Y2=232,passos=[];
-    const dg=(s,k)=>+(s[L-1-k]||0);let dif=0;while(dif<L-1&&sa[dif]===sb[dif])dif++;
-    const sinal=a>b?">":a<b?"<":"=",maior=Math.max(a,b);
+    const sa=String(a),sb=String(b),L=Math.max(sa.length,sb.length),kk=i=>L-1-i,W=300,H=360,T1=74,T2=206,Y1=140,Y2=272,YS=178,PYY=34,PS=30,passos=[];
+    const dg=(s,k)=>+(s[s.length-1-k]||0);let dif=0;while(dif<L-1&&sa[dif]===sb[dif])dif++;
+    const sinal=a>b?">":a<b?"<":"=",maior=Math.max(a,b),c3=Math.min(a,b)-260;
     const col=(R,k)=>[...R.A.pc[k],...R.B.pc[k],R.dA[k],R.dB[k]];
+    const gx=(l,k)=>dX(l,k)+DCW/2;
+    const ir=(ctx,R,l,k,t)=>{R.py.dataset.n=String((+R.py.dataset.n||0)+1);R.py.dataset.t=String(t);return voarVarios(ctx,[[R.py,gx(l,k)-PS/2,PYY]],t,0)};
+    const limpar=R=>[...R.box.children].filter(e=>!e.classList.contains("pm-pyri")).forEach(e=>e.remove());
     passos.push(P(`Vamos comparar ${a} e ${b}. Cada número é feito de peças do material dourado.`,4500,async(ctx,R)=>{
-      criar(R.box,`${a}  e  ${b}`,"pm-txt",0,2,300,24);dCasas(R,R.A,26,262);R.B.casas=R.A.casas;await esperar(ctx,500);
+      regra4(R,"Compare da esquerda para a direita");dCasas(R,R.A,66,262);R.B.casas=R.A.casas;await esperar(ctx,500);
       const l=[...dNasceLista(R,R.A,Array.from({length:L},(_,k)=>dg(sa,k)),null),...dNasceLista(R,R.B,Array.from({length:L},(_,k)=>dg(sb,k)),null)];
       await voarVarios(ctx,l,1200,25);
       for(let k=0;k<L;k++){R.dA[k]=criar(R.box,String(dg(sa,k)),"pm-d pm-mini "+DCOR[k]+" pm-pop",dX(L,k)+(DCW-54)/2,Y1);R.dB[k]=criar(R.box,String(dg(sb,k)),"pm-d pm-mini "+DCOR[k]+" pm-pop",dX(L,k)+(DCW-54)/2,Y2)}
+      R.py=criar(R.box,"","pm-pyri pm-pop",gx(L,kk(0))-PS/2,PYY,PS,PS);R.py.innerHTML=`<img src="${IMG(PYRI_ID)}" alt="">`;
       await esperar(ctx,500)},{comparar:"descobrir qual número é maior ou menor"}));
-    for(let i=0;i<=dif;i++){const k=kk(i),x=dg(sa,k),y=dg(sb,k),igual=x===y,s=igual?"=":(x>y?">":"<");
-      passos.push(P(igual?`Casa das ${NM4[k]}: ${dQtd(k,x)} e ${dQtd(k,y)}. São iguais! Riscamos e olhamos a próxima casa.`:`Casa das ${NM4[k]}: ${dQtd(k,x)} e ${dQtd(k,y)}. ${x} é ${x>y?"maior":"menor"} que ${y}. Já descobrimos!`,4500,async(ctx,R)=>{
-        dRealce(R.A,k,true);await esperar(ctx,500);
+    for(let i=0;i<=dif;i++){const k=kk(i),x0=dg(sa,k),y0=dg(sb,k),igual=x0===y0,s=igual?"=":(x0>y0?">":"<");
+      passos.push(P(igual?`Casa das ${NM4[k]}: ${dQtd(k,x0)} e ${dQtd(k,y0)}. ${i===0?"São iguais, então passamos para a próxima casa.":"Iguais de novo: ainda não dá para decidir."}`:`Casa das ${NM4[k]}: ${dQtd(k,x0)} e ${dQtd(k,y0)}. Achamos a primeira casa diferente! ${x0} é ${x0>y0?"maior":"menor"} que ${y0}.`,4500,async(ctx,R)=>{
+        regra4(R,igual?"Casas iguais: passe para a próxima":"A primeira casa diferente decide");
+        R.A.casas.forEach((c,j)=>dRealce(R.A,j,j===k));await ir(ctx,R,L,k,550);
         if(igual)col(R,k).forEach(e=>e.classList.add("pm-risc"));else col(R,k).forEach(e=>e.classList.add(e._k!=null?"pm-hl":"pm-glow"))
-        const m=criar(R.box,s,"pm-op pm-pop",dX(L,k)+(DCW-54)/2,138,54,26);m.style.fontSize="1.6rem";R.sims.push(m);dizer(ctx,`${x} ${s} ${y}`);await esperar(ctx,igual?900:1400);dRealce(R.A,k,false)}))}
-    passos.push(P(`Então ${a} ${sinal} ${b}. O maior número é ${maior}!`,4000,async(ctx,R)=>{
-      R.box.innerHTML="";criar(R.box,`${a} ${sinal} ${b}`,"pm-d cn pm-res pm-pop",(W-220)/2,100,220,56);glowRes(R);dizer(ctx,`${a} ${sinal} ${b}`);await esperar(ctx,1500)}));
-    passos.push(...ROT.comparar(a,b).passos.slice(-3));
+        const m=criar(R.box,s,"pm-op pm-pop",dX(L,k)+(DCW-54)/2,YS,54,26);m.style.fontSize="1.6rem";R.sims.push(m);dizer(ctx,`${x0} ${s} ${y0}`);await esperar(ctx,igual?900:1400)}))}
+    passos.push(P(`Então ${a} ${sinal} ${b}: a primeira casa diferente decide. O maior número é ${maior}!`,4500,async(ctx,R)=>{
+      limpar(R);regra4(R,"A primeira casa diferente decide");
+      criar(R.box,String(a),"pm-d cn pm-pop",8,100,120,52);criar(R.box,String(b),"pm-d cn pm-pop",172,100,120,52);await esperar(ctx,600);
+      const sg=criar(R.box,sinal,"pm-d cn pm-op pm-sinal",125,-50,50,52);await voarVarios(ctx,[[sg,125,100]],1100,0);
+      criar(R.box,`${a} ${sinal} ${b}`,"pm-txt pm-res pm-pop",5,176,290,34);glowRes(R);dizer(ctx,"o maior vence");
+      criar(R.box,"a boca do sinal abre para o número maior","pm-txt pm-cap pm-pop",5,222,290,22);await esperar(ctx,1400)}));
+    passos.push(P("Outro exemplo: 4087 e 4807. Casas iguais passam; nas centenas, 0 é menor que 8. Então 4087 < 4807.",5000,async(ctx,R)=>{
+      limpar(R);regra4(R,"Mesma ideia, casa por casa");
+      const rw=dLinha(4,0);dCasas(R,rw,66,150);const U1=84,U2=160;
+      const dd=[...("4087")].map((d,i)=>criar(R.box,d,"pm-d pm-mini "+DCOR[3-i]+" pm-pop",dX(4,3-i)+(DCW-54)/2,U1)),ee=[...("4807")].map((d,i)=>criar(R.box,d,"pm-d pm-mini "+DCOR[3-i]+" pm-pop",dX(4,3-i)+(DCW-54)/2,U2));
+      await ir(ctx,R,4,3,600);rw.casas.forEach((c,j)=>dRealce(rw,j,j===3));dd[0].classList.add("pm-risc");ee[0].classList.add("pm-risc");
+      const m1=criar(R.box,"=","pm-op pm-pop",dX(4,3)+(DCW-54)/2,122,54,26);m1.style.fontSize="1.6rem";await esperar(ctx,300);
+      await ir(ctx,R,4,2,600);rw.casas.forEach((c,j)=>dRealce(rw,j,j===2));dd[1].classList.add("pm-glow");ee[1].classList.add("pm-glow");
+      const m2=criar(R.box,"<","pm-op pm-pop",dX(4,2)+(DCW-54)/2,122,54,26);m2.style.fontSize="1.6rem";
+      criar(R.box,"4087 < 4807","pm-txt pm-res pm-pop",5,228,290,34);glowRes(R);dizer(ctx,"0 < 8");await esperar(ctx,500)}));
+    passos.push(P(`Para ordenar, comparamos dois a dois e colocamos do menor para o maior: ${c3} < ${Math.min(a,b)} < ${maior}.`,5000,async(ctx,R)=>{
+      limpar(R);regra4(R,"Ordenar: do menor para o maior");
+      const lista=[a,c3,b],ys=[56,112,168],tk=lista.map((v,i)=>criar(R.box,String(v),"pm-d cn pm-ord pm-pop",95,ys[i],110,44));
+      await esperar(ctx,300);await voarVarios(ctx,[[R.py,30,98]],600,0);R.py.dataset.n=String((+R.py.dataset.n||0)+1);R.py.dataset.t="600";
+      await voarVarios(ctx,[[R.py,30,154]],600,0);R.py.dataset.n=String((+R.py.dataset.n||0)+1);
+      const ord=[...lista].sort((u,v)=>u-v);await voarVarios(ctx,tk.map((e,i)=>[e,95,ys[ord.indexOf(lista[i])]]),1100,100);
+      ["menor","do meio","maior"].forEach((t,i)=>criar(R.box,t,"pm-txt pm-cap pm-pop",212,ys[i]+12,80,20));
+      criar(R.box,`${ord.join(" < ")}`,"pm-txt pm-res pm-pop",5,226,290,34);glowRes(R);dizer(ctx,"do menor para o maior");await esperar(ctx,400)}));
+    passos.push(P("Guarde: comece pela esquerda, as casas iguais passam e a primeira diferente decide.",4500,async(ctx,R)=>{
+      limpar(R);R.py.remove();regra4(R,"As 3 ideias para guardar");
+      ["Comece pela casa da esquerda","Casas iguais: passe para a próxima","A primeira diferente decide quem é maior"].forEach((t,i)=>criar(R.box,t,"pm-txt pm-pill pm-pop",5,64+i*54,290,40).style.fontSize=".86rem");
+      dizer(ctx,"Guarde as 3 ideias!");await esperar(ctx,2500)}));
     return{montar:ctx=>{const box=novaCena(ctx,W,H);dLegenda(ctx);return{box,A:dLinha(L,T1,true),B:dLinha(L,T2,true),dA:[],dB:[],sims:[]}},passos};
   },
   /* ---------- 4829 + 3476: as peças se juntam e 10 viram 1 ---------- */
