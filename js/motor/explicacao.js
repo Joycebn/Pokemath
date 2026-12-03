@@ -772,16 +772,24 @@ function htmlExplica(){
   const f=FS.fase;
   return `<div class="faseTop"><button class="lin" onclick="voltarTrilha()">← Trilha</button><b>${f.icone} ${f.titulo}</b></div>
   <div class="dots" id="exp-dots"></div>
-  <div class="pyriBox"><div class="pyriAv foto" aria-label="Pyri"><img src="${IMG(PYRI_ID)}" alt="Pyri"></div><div class="balao" id="exp-fala"></div></div>
-  <div class="termos" id="exp-termos"></div>
+  <div class="expGrid">
+  <div class="expStage">
   <div class="pm-repr" id="exp-repr" style="display:none"><span>Imagens:</span><button data-r="dourado" onclick="trocarRepr('dourado')">🧊 Material dourado</button><button data-r="macas" onclick="trocarRepr('macas')">🍎 Maçãs</button></div>
   <div class="palcoExp" id="exp-stage"></div>
   <div class="pm-passo" id="exp-passo"></div>
+  </div>
+  <div class="expLado">
+  <div class="pyriBox"><div class="pyriAv foto" aria-label="Pyri"><img src="${IMG(PYRI_ID)}" alt="Pyri"></div><div class="balao" id="exp-fala"></div></div>
+  <div class="termos" id="exp-termos"></div>
+  </div>
+  <div class="expCtl">
   <div class="pm-ctrl">
     <button class="pm-bt" id="exp-rep" onclick="repetirPasso()">↻ Repetir</button>
     <button class="pm-bt" id="exp-pausa" onclick="pausar()">⏸ Pausar</button>
     <button class="pm-bt" id="exp-ant" onclick="passoMenos()">◀ Anterior</button>
     <button class="pm-bt pm-bt-prox" id="exp-prox" onclick="passoMais()">Próximo ▶</button>
+  </div>
+  </div>
   </div>
   <button class="lin pm-pular" onclick="irExercicios()">${typeof sessaoRetomavel==="function"&&sessaoRetomavel()?"Voltar aos exercícios":"Já sei! Ir para os exercícios"}</button>`;
 }
@@ -790,7 +798,7 @@ async function mostrarPasso(){
   const f=FS.fase;if(!f||!$("#exp-stage"))return;garantirEstilos();
   FS.anims.forEach(a=>{try{a.cancel()}catch(_){}});FS.anims=[];FS.tok++;const tok=FS.tok;
   const rot=FS.rot||(FS.rot=roteiroDaFase(f)),i=FS.passo,n=rot.passos.length,p=rot.passos[i];
-  $("#exp-fala").textContent=p.fala;
+  $("#exp-fala").textContent=p.fala;{const bl=$("#exp-fala");bl.classList.remove("fala-nova");void bl.offsetWidth;bl.classList.add("fala-nova")}
   $("#exp-termos").innerHTML=Object.entries(p.termos||{}).map(([k,v])=>`<span>📘 <b>${k}</b>: ${v}</span>`).join("");
   $("#exp-dots").innerHTML=rot.passos.map((_,k)=>`<i class="${k<=i?"on":""}"></i>`).join("");
   $("#exp-passo").textContent=`Passo ${i+1} de ${n}`;

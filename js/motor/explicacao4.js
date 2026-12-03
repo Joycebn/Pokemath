@@ -93,33 +93,61 @@ Object.assign(ROT,{
     passos.push(P(`O resultado é ${res}! Para conferir: ${res} + ${b} = ${a}.`,4000,async(ctx,R)=>{glowRes(R);dizer(ctx,`${a} − ${b} = ${res}`);await esperar(ctx,2000)}));
     return{montar:ctx=>{const box=novaCena(ctx,300,332);dLegenda(ctx);return{box,row:dLinha(cols,CASA_TOP)}},passos};
   },
-  /* ---------- 25, 38, 75: propriedades da adição na fita (barra de partes e todo), com a regra e o porquê ---------- */
+  /* ---------- 25, 38, 75: propriedades da adição só com números: cada número voa para o seu lugar, com a regra no alto e o porquê na fala ---------- */
   propriedades4(a,b,c){
-    const r=a+b,m=a+c,tot=a+b+c,passos=[],W=300,H=200,Y=44;
-    const mostrar=(R,txt)=>{resSub(R,txt,5,Y+112,290);glowRes(R)};
-    passos.push(P(`${a} maçãs mais ${b} maçãs: juntando, ficam ${r}. Isso é adicionar: ${a} + ${b} = ${r}.`,4500,async(ctx,R)=>{
-      R.box.innerHTML="";const f=fita(R,[{n:a,c:"a"},{n:b,c:"b"}],r,Y);await esperar(ctx,700);
-      const ch=chaveFita(R,f,0,1,String(r),Y+46);mostrar(R,`${a} + ${b} = ${r}`);dizer(ctx,`${a} + ${b} = ${r}`);await esperar(ctx,1500)},{"adicionar":"juntar quantidades: o resultado é a soma"}));
-    passos.push(P(`Se das ${r} maçãs eu tirar as ${b} que juntei, voltam as ${a}: ${r} − ${b} = ${a}. Subtrair desfaz somar!`,4500,async(ctx,R)=>{
-      R.box.innerHTML="";const f=fita(R,[{n:a,c:"a"},{n:b,c:"b"}],r,Y,true);chaveFita(R,f,0,1,String(r),Y+46);
-      const t=criar(R.box,`tira ${b}`,"pm-txt pm-pop",f.xs[1],Y-30,f.ws[1],22);await esperar(ctx,900);
-      f.els[1].classList.add("pm-sumir");await esperar(ctx,700);chaveFita(R,f,0,0,String(a),Y+80);mostrar(R,`${r} − ${b} = ${a}`);dizer(ctx,`${r} − ${b} = ${a}`);await esperar(ctx,1400)},{"operações inversas":"uma desfaz a outra: a + b = c e c − b = a"}));
-    passos.push(P(`Juntar ${b} com ${a} dá as mesmas ${r} maçãs: só mudou a ordem. Por isso a ordem das parcelas não importa.`,4500,async(ctx,R)=>{
-      R.box.innerHTML="";const f=fita(R,[{n:a,c:"a"},{n:b,c:"b"}],r,Y,true);chaveFita(R,f,0,1,String(r),Y+46);await esperar(ctx,700);
-      await voarVarios(ctx,[[f.els[0],f.xs[0]+f.ws[1],Y],[f.els[1],f.xs[0],Y]],1300,0);mostrar(R,`${b} + ${a} = ${r}`);dizer(ctx,`${b} + ${a} = ${r}`);await esperar(ctx,1200)},{"propriedade comutativa":"trocar a ordem das parcelas não muda o resultado"}));
-    passos.push(P(`Com três parcelas, escolhemos quais juntar primeiro. As maçãs são as mesmas, então o total ${tot} não muda.`,4500,async(ctx,R)=>{
-      R.box.innerHTML="";const f=fita(R,[{n:a,c:"a"},{n:b,c:"b"},{n:c,c:"c"}],tot,Y,true);await esperar(ctx,500);
-      const c1=chaveFita(R,f,0,1,`${a} + ${b} = ${r}`,Y+46);await esperar(ctx,1200);c1.forEach(e=>e.remove());
-      chaveFita(R,f,1,2,`${b} + ${c} = ${b+c}`,Y+46);mostrar(R,`(${a} + ${b}) + ${c} = ${a} + (${b} + ${c}) = ${tot}`);dizer(ctx,`${tot}`);await esperar(ctx,1300)},{"propriedade associativa":"o agrupamento das parcelas não muda o total"}));
-    passos.push(P(`Juntando ${a} + ${c} dá ${m}, um número redondo e fácil de somar! A ordem não muda o total.`,4500,async(ctx,R)=>{
-      R.box.innerHTML="";const f=fita(R,[{n:a,c:"a"},{n:b,c:"b"},{n:c,c:"c"}],tot,Y,true);await esperar(ctx,600);
-      await voarVarios(ctx,[[f.els[1],f.xs[0]+f.ws[0]+f.ws[2],Y],[f.els[2],f.xs[0]+f.ws[0],Y]],1300,0);
-      chaveFita(R,{xs:[f.xs[0],f.xs[0]+f.ws[0]],ws:[f.ws[0],f.ws[2]]},0,1,`${a} + ${c} = ${m}`,Y+46);mostrar(R,`${a} + ${c} = ${m}`);dizer(ctx,`${a} + ${c} = ${m}`);await esperar(ctx,1300)}));
-    passos.push(P(`Agora ${m} + ${b} = ${tot}. O total é o mesmo, qualquer que seja a ordem em que somamos!`,4500,async(ctx,R)=>{
-      R.box.innerHTML="";const f=fita(R,[{n:m,c:"m"},{n:b,c:"b"}],tot,Y);await esperar(ctx,700);chaveFita(R,f,0,1,String(tot),Y+46);mostrar(R,`${m} + ${b} = ${tot}`);dizer(ctx,`${m} + ${b} = ${tot}`);await esperar(ctx,1500)}));
-    passos.push(P(`E se faltar um número? ☐ + ${b} = ${r}. Use a inversa: ☐ = ${r} − ${b} = ${a}.`,4500,async(ctx,R)=>{
-      R.box.innerHTML="";const f=fita(R,[{n:a,c:"q",t:"☐"},{n:b,c:"b"}],r,Y);await esperar(ctx,700);chaveFita(R,f,0,1,String(r),Y+46);await esperar(ctx,600);
-      f.els[0].textContent=String(a);f.els[0].classList.remove("pm-sgq");f.els[0].classList.add("pm-sga","pm-pop");mostrar(R,`☐ + ${b} = ${r} → ☐ = ${a}`);dizer(ctx,`☐ = ${r} − ${b} = ${a}`);await esperar(ctx,1300)},{"valor desconhecido":"o número que falta, que descobrimos com a operação inversa"}));
+    const r=a+b,tot=a+b+c,bc=b+c,ac=a+c,W=300,H=262,passos=[];
+    const tw=t=>/^[+−=]$/.test(t)?24:Math.max(2,String(t).length)*17+16;
+    const lay=l=>{const g=6,t=l.reduce((s,q)=>s+tw(q),0)+g*(l.length-1);let x=(W-t)/2;return l.map(q=>{const r0=x;x+=tw(q)+g;return r0})};
+    const tk=(R,t,x,y,cl)=>{const e=criar(R.box,String(t),"pm-txt pm-tk pm-pop"+(cl?" pm-t"+cl:""),x,y,tw(t),34);return e};
+    const linha=(R,l,y,cls)=>{const xs=lay(l);return l.map((t,i)=>tk(R,t,xs[i],y,(cls||[])[i]))};
+    const regra=(R,t)=>criar(R.box,t,"pm-txt pm-regra pm-pop",0,0,W,40);
+    const cap=(R,t,x,y,w)=>criar(R.box,t,"pm-txt pm-cap pm-pop",x,y,w||70,18);
+    const colch=(R,xa,xb,y,t)=>{const e=criar(R.box,"","pm-colch pm-pop",xa,y,xb-xa,8);const l=criar(R.box,t,"pm-txt pm-cap pm-pop",xa-10,y+10,xb-xa+20,18);return[e,l]};
+    const res=(R,t,y)=>{R.box.querySelectorAll(".pm-res").forEach(e=>e.remove());const e=criar(R.box,t,"pm-txt pm-res pm-pop",5,y,290,36);e.style.fontSize=t.length>34?".82rem":".95rem";glowRes(R);return e};
+    const fim=(e)=>e.forEach(q=>q.remove());
+    passos.push(P(`Somar é juntar: as parcelas ${a} e ${b} formam a soma ${r}. Escrevemos ${a} + ${b} = ${r}.`,4500,async(ctx,R)=>{
+      R.box.innerHTML="";regra(R,"Adição: parcela + parcela = soma");const t=linha(R,[a,"+",b,"=",r],96,["a","","b","","r"]);
+      await esperar(ctx,600);cap(R,"parcela",t[0]._x-8,134,tw(a)+16);cap(R,"parcela",t[2]._x-8,134,tw(b)+16);cap(R,"soma",t[4]._x-8,134,tw(r)+16);
+      res(R,`${a} + ${b} = ${r}`,180);dizer(ctx,`${a} + ${b} = ${r}`);await esperar(ctx,2400)},{"parcelas":"os números que somamos","soma":"o resultado de juntar as parcelas"}));
+    passos.push(P(`Inversa: o ${b} passa para o outro lado do = e o sinal troca, + vira −. Subtrair desfaz somar: ${r} − ${b} = ${a}.`,5000,async(ctx,R)=>{
+      R.box.innerHTML="";regra(R,"Inversa: subtrair desfaz somar");const t=linha(R,[a,"+",b,"=",r],96,["a","","b","","r"]);await esperar(ctx,700);
+      const fin=lay([a,"=",r,"−",b]);
+      await voarVarios(ctx,[[t[3],fin[1],96],[t[4],fin[2],96],[t[1],fin[3],96],[t[2],fin[4],96]],1500,120);
+      t[1].textContent="−";t[1].classList.add("pm-pop");cap(R,"o sinal troca",fin[3]-24,134,tw("−")+48);await esperar(ctx,500);
+      res(R,`${r} − ${b} = ${a}`,180);dizer(ctx,`${a} = ${r} − ${b}`);await esperar(ctx,1500)},{"operação inversa":"a que desfaz a outra: a subtração desfaz a adição"}));
+    passos.push(P(`Trocar a ordem das parcelas não muda a soma: ${a} + ${b} e ${b} + ${a} dão ${r}. É a propriedade comutativa.`,4500,async(ctx,R)=>{
+      R.box.innerHTML="";regra(R,"Comutativa: a ordem não muda a soma");linha(R,[a,"+",b,"=",r],70,["a","","b","","r"]);const t=linha(R,[a,"+",b,"=",r],140,["a","","b","","r"]);await esperar(ctx,700);
+      const fin=lay([b,"+",a,"=",r]);await voarVarios(ctx,[[t[0],fin[2],140],[t[2],fin[0],140]],1500,0);
+      res(R,`${a} + ${b} = ${b} + ${a} = ${r}`,196);dizer(ctx,`${b} + ${a} = ${r}`);await esperar(ctx,1300)},{"propriedade comutativa":"trocar a ordem das parcelas não muda a soma"}));
+    passos.push(P(`Associativa: juntar ${a} + ${b} primeiro ou ${b} + ${c} primeiro, o total não muda: dá ${tot} nos dois jeitos.`,5000,async(ctx,R)=>{
+      R.box.innerHTML="";regra(R,"Associativa: o agrupamento não muda o total");
+      const t1=linha(R,[a,"+",b,"+",c],64,["a","","b","","c"]),t2=linha(R,[a,"+",b,"+",c],132,["a","","b","","c"]);await esperar(ctx,500);
+      const x1=lay([a,"+",b,"+",c]),b1=colch(R,x1[0],x1[2]+tw(b),100,"junta primeiro"),b2=colch(R,x1[2],x1[4]+tw(c),168,"junta primeiro");await esperar(ctx,800);
+      const f1=lay([r,"+",c,"=",tot]),f2=lay([a,"+",bc,"=",tot]);
+      await voarVarios(ctx,[[t1[0],f1[0],64],[t1[2],f1[0],64],[t1[3],f1[1],64],[t1[4],f1[2],64],[t2[0],f2[0],132],[t2[1],f2[1],132],[t2[2],f2[2],132],[t2[4],f2[2],132]],1300,0);
+      fim([t1[0],t1[2],t1[1],t2[2],t2[4],t2[3]]);fim(b1);fim(b2);
+      tk(R,r,f1[0],64,"r");tk(R,bc,f2[2],132,"r");
+      tk(R,"=",f1[3],64);tk(R,tot,f1[4],64,"r");tk(R,"=",f2[3],132);tk(R,tot,f2[4],132,"r");
+      res(R,`(${a} + ${b}) + ${c} = ${a} + (${b} + ${c}) = ${tot}`,196);dizer(ctx,`${tot}`);await esperar(ctx,900)},{"propriedade associativa":"o agrupamento das parcelas não muda o total"}));
+    passos.push(P(`Dá para escolher a ordem mais fácil: ${a} + ${c} = ${ac}, e ${ac} + ${b} = ${tot}. O total é o mesmo!`,5000,async(ctx,R)=>{
+      R.box.innerHTML="";regra(R,"Agrupar fácil: some os números redondos primeiro");
+      const t=linha(R,[a,"+",b,"+",c],96,["a","","b","","c"]);await esperar(ctx,600);
+      const o=lay([a,"+",c,"+",b]);await voarVarios(ctx,[[t[2],o[4],96],[t[4],o[2],96]],1200,0);
+      const bk=colch(R,o[0],o[2]+tw(c),132,"vira "+ac);await esperar(ctx,500);
+      const f=lay([ac,"+",b,"=",tot]);await voarVarios(ctx,[[t[0],f[0],96],[t[4],f[0],96],[t[3],f[1],96],[t[2],f[2],96]],1200,0);
+      fim([t[0],t[4],t[1]]);fim(bk);tk(R,ac,f[0],96,"r");tk(R,"=",f[3],96);tk(R,tot,f[4],96,"r");
+      res(R,`${a} + ${c} = ${ac} → ${ac} + ${b} = ${tot}`,196);dizer(ctx,`${ac} + ${b} = ${tot}`);await esperar(ctx,800)},{"número redondo":"termina em zero (10, 100…) e é fácil de somar"}));
+    passos.push(P(`Valor desconhecido: ☐ + ${b} = ${r}. O ${b} passa para o outro lado, o sinal troca e ☐ = ${r} − ${b} = ${a}.`,5000,async(ctx,R)=>{
+      R.box.innerHTML="";regra(R,"Valor desconhecido: use a inversa");const t=linha(R,["☐","+",b,"=",r],96,["q","","b","","r"]);await esperar(ctx,700);
+      const fin=lay(["☐","=",r,"−",b]);
+      await voarVarios(ctx,[[t[3],fin[1],96],[t[4],fin[2],96],[t[1],fin[3],96],[t[2],fin[4],96]],1400,120);
+      t[1].textContent="−";t[1].classList.add("pm-pop");await esperar(ctx,500);
+      t[0].textContent=String(a);t[0].classList.remove("pm-tq");t[0].classList.add("pm-ta","pm-pop");
+      res(R,`☐ + ${b} = ${r} → ☐ = ${a}`,180);dizer(ctx,`☐ = ${r} − ${b} = ${a}`);await esperar(ctx,1500)},{"valor desconhecido":"o número que falta; a inversa ajuda a descobrir"}));
+    passos.push(P(`Resumo: somar junta, subtrair desfaz, a ordem e o agrupamento não mudam o total, e a inversa acha o número que falta.`,4500,async(ctx,R)=>{
+      R.box.innerHTML="";regra(R,"As 4 ideias para guardar");
+      [`Inversa: ${r} − ${b} = ${a}`,`Comutativa: ${a} + ${b} = ${b} + ${a}`,`Associativa: (${a} + ${b}) + ${c} = ${a} + (${b} + ${c})`,`Desconhecido: ☐ + ${b} = ${r} → ☐ = ${a}`].forEach((s,i)=>{const e=criar(R.box,s,"pm-txt pm-pill pm-pop",5,54+i*48,290,34);e.style.fontSize=s.length>38?".78rem":".9rem"});
+      dizer(ctx,"Guarde as 4 ideias!");await esperar(ctx,2500)}));
     return{montar:ctx=>{const box=novaCena(ctx,W,H);semLegenda(ctx);return{box}},passos};
   }
 });

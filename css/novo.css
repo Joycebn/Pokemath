@@ -200,3 +200,35 @@ nav button{padding:10px 1px;font-size:.7rem}
 .pm-celula.pm-hl2{outline:3px solid #ffcb05}
 .pm-fr{font-size:.8rem;line-height:14px;padding:0}
 .pm-pill{background:#fff;border:2px solid #5b6ab3;border-radius:16px;line-height:28px}
+
+/* ---- explicação: Pyri e balão ao lado da animação ---- */
+.expGrid{display:grid;gap:10px;grid-template-columns:minmax(190px,270px) minmax(0,1fr);grid-template-areas:"lado stage" "lado ctl";align-items:start}
+.expStage{grid-area:stage;min-width:0}.expLado{grid-area:lado;min-width:0}.expCtl{grid-area:ctl}
+.expGrid .palcoExp{min-height:380px}
+.expLado{display:flex;flex-direction:column;gap:8px;position:sticky;top:8px;align-self:start}
+.expLado .pyriBox{flex-direction:column;align-items:center;margin:0;gap:12px}
+.expLado .balao{position:relative;order:-1;width:100%;box-sizing:border-box;font-size:1.05rem;line-height:1.35;border:3px solid #ffb347;box-shadow:0 3px 0 rgba(0,0,0,.18)}
+.balao::before{content:"";position:absolute;left:50%;bottom:-14px;margin-left:-11px;border:11px solid transparent;border-top-color:#ffb347;border-bottom:0}
+.balao::after{content:"";position:absolute;left:50%;bottom:-9px;margin-left:-8px;border:8px solid transparent;border-top-color:#fff;border-bottom:0}
+.fala-nova{animation:falaPop .35s ease-out}
+@keyframes falaPop{0%{transform:scale(.88);opacity:.2}70%{transform:scale(1.03);opacity:1}100%{transform:scale(1)}}
+.expLado .termos{margin:0}
+@media (max-width:760px){
+ .expGrid{grid-template-columns:minmax(0,1fr);grid-template-areas:"stage" "lado" "ctl"}
+ .expGrid .palcoExp{min-height:300px}
+ .expLado{position:static}
+ .expLado .pyriBox{flex-direction:row;align-items:center;gap:8px}
+ .expLado .pyriAv.foto{width:56px;height:66px}
+ .expLado .balao{order:0;font-size:.95rem;padding:8px 10px}
+ .balao::before{left:-14px;bottom:auto;top:50%;margin:-11px 0 0;border:11px solid transparent;border-right-color:#ffb347;border-left:0}
+ .balao::after{left:-9px;bottom:auto;top:50%;margin:-8px 0 0;border:8px solid transparent;border-right-color:#fff;border-left:0}
+}
+@media (prefers-reduced-motion:reduce){.fala-nova{animation:none}}
+
+/* ---- propriedades e inversas (4º ano): números que voam ---- */
+.pm-tk{height:34px;font-size:1.5rem;border-radius:9px;line-height:34px;background:transparent;color:#16224a;box-shadow:none;border:0}
+.pm-tk.pm-ta,.pm-tk.pm-tb,.pm-tk.pm-tc,.pm-tk.pm-tr,.pm-tk.pm-tq{border:2px solid rgba(0,0,0,.25)}
+.pm-ta{background:#cfe3ff;color:#16347a}.pm-tb{background:#ffe0b3;color:#7a3a00}.pm-tc{background:#d3f3d6;color:#1c5a2a}.pm-tr{background:#fff3a8;color:#5a4a00}.pm-tq{background:#fff;border-style:dashed!important;color:#16224a}
+.pm-regra{background:#16224a;color:#fff;border-radius:10px;font-size:.92rem;line-height:1.15;display:flex;align-items:center;justify-content:center;padding:4px 8px;box-sizing:border-box}
+.pm-cap{font-size:.74rem;font-weight:700;color:#5b6ab3;line-height:18px}
+.pm-colch{border:3px solid #e8821c;border-top:0;border-radius:0 0 8px 8px;box-sizing:border-box}

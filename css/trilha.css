@@ -132,3 +132,14 @@ body.reduzir .circulo.tabua{animation:none}
 .zona.semrot .tit{font-size:3.4cqw;max-width:44cqw}
 body.reduzir .circulo.pedra{animation:none}
 @media (prefers-reduced-motion:reduce){.circulo.pedra{animation:none}}
+
+/* ---- nome da fase DENTRO da tábua/pedra nas zonas ilustradas ---- */
+.zona.ilus .no .tit{display:none}
+.zona.ilus .circulo .nm{position:relative;z-index:1;display:block;font-weight:800;line-height:1.05;text-align:center;overflow-wrap:anywhere;hyphens:auto}
+.zona.ilus .circulo.tabua{width:26cqw;min-width:26cqw;height:9.4cqw;flex-direction:row;gap:1.2cqw;padding:0 2.6cqw}
+.zona.ilus .circulo.tabua .ic{font-size:4.2cqw;flex:none}
+.zona.ilus .circulo.tabua .nm{font-size:2.5cqw;color:#3a1c08;text-shadow:0 1px 0 rgba(255,255,255,.45);max-width:15cqw}
+.zona.ilus .circulo.tabua.bloqueado .nm,.zona.ilus .circulo.tabua.embreve .nm{color:#fff;text-shadow:0 1px 1px rgba(0,0,0,.5)}
+.zona.ilus .circulo.pedra{width:16cqw;min-width:16cqw;height:12.6cqw;flex-direction:column;justify-content:center;gap:.2cqw;padding:0 1.6cqw}
+.zona.ilus .circulo.pedra .ic{font-size:4cqw;margin-top:-3%}
+.zona.ilus .circulo.pedra .nm{font-size:2.2cqw;color:#fff;text-shadow:0 1px 2px rgba(0,0,0,.85);max-width:12.5cqw}
