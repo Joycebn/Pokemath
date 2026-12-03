@@ -222,3 +222,9 @@ Pedido da Joyce (3 pontos) e como ficou:
 - Arquivos: `js/motor/explicacao4.js`, `sw.js` (v30), `tests/teste_lote1.js`, `tests/teste_nuvem.js`, `docs/LEIA-ME_LOTE1.md`.
 - Testar (limpar o cache): 4º ano ▸ Comparar e ordenar (8 passos), no celular e no computador.
 - Testes: lote1 621 (8 novos falhavam antes), nuvem 199, funcoes 106, regras 25, jogo_antigo 80 — FALHARAM: 0. 12 sabotagens (uma por vez): todas pegas de primeira.
+
+## v31 — Somar (fase 3) no formato didático
+- `ROT.somaN` (js/motor/explicacao4.js) refeito com 4 829 + 3 476 em 9 passos: regra escrita no alto (“Some da direita para a esquerda”), Pyri andando devagar da direita para a esquerda (unidades → dezenas → centenas → unidades de milhar), uma coluna por passo; nas unidades a soma (9 + 6 = 15, “não cabe numa casa só”) e a troca (10 cubinhos = 1 barra, escreve 5 e vai 1) são passos separados; o vai-um aparece em cima; resultado lido da esquerda para a direita; conta inversa (8305 − 3476 = 4829, “subtrair desfaz somar”) e resumo com 3 etiquetas.
+- Cena com faixa superior (regra + Pyri) e a conta/casas numa caixa interna deslocada 70 px.
+- css/novo.css: `.pm-inv`. sw.js → pokemath-v31.
+- Testes: teste_lote1 624, teste_nuvem 199 (teste do sw atualizado), demais iguais. Sabotagens: 14, todas pegas.

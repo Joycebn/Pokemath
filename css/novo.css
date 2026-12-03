@@ -230,6 +230,7 @@ nav button{padding:10px 1px;font-size:.7rem}
 .pm-tk.pm-ta,.pm-tk.pm-tb,.pm-tk.pm-tc,.pm-tk.pm-tr,.pm-tk.pm-tq{border:2px solid rgba(0,0,0,.25)}
 .pm-ta{background:#cfe3ff;color:#16347a}.pm-tb{background:#ffe0b3;color:#7a3a00}.pm-tc{background:#d3f3d6;color:#1c5a2a}.pm-tr{background:#fff3a8;color:#5a4a00}.pm-tq{background:#fff;border-style:dashed!important;color:#16224a}
 .pm-regra{background:#16224a;color:#fff;border-radius:10px;font-size:.92rem;line-height:1.15;display:flex;align-items:center;justify-content:center;padding:4px 8px;box-sizing:border-box}
+.pm-inv{color:#16224a;font-weight:800;text-align:center;display:flex;align-items:center;justify-content:center;background:#fff7d6;border:2px dashed #e0a800;border-radius:12px}
 .pm-cap{font-size:.74rem;font-weight:700;color:#5b6ab3;line-height:18px}
 .pm-colch{border:3px solid #e8821c;border-top:0;border-radius:0 0 8px 8px;box-sizing:border-box}
 
