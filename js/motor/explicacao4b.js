@@ -33,25 +33,28 @@ Object.assign(ROT,{
     const vert=k=>{k=((k%per)+per)%per;if(k<w)return[X0+k*z,Y0];if(k<w+h)return[X0+w*z,Y0+(k-w)*z];if(k<2*w+h)return[X0+w*z-(k-w-h)*z,Y0+h*z];return[X0,Y0+h*z-(k-2*w-h)*z]};
     /* célula vizinha do trecho k (do vértice k ao k+1) */
     const cel=k=>{if(k<w)return k;if(k<w+h)return(k-w)*w+w-1;if(k<2*w+h)return(h-1)*w+(w-1-(k-w-h));return(h-1-(k-2*w-h))*w};
-    const irPara=(ctx,py,cx,cy)=>{py.dataset.n=String((+py.dataset.n||0)+1);return voarVarios(ctx,[[py,cx-PS/2,cy-PS/2]],110,0)};
+    const irPara=(ctx,py,cx,cy,t)=>{py.dataset.n=String((+py.dataset.n||0)+1);py.dataset.t=String(t||110);return voarVarios(ctx,[[py,cx-PS/2,cy-PS/2]],t||110,0)};
     passos.push(P(`Esta figura é um retângulo de ${w} por ${h}. Cada quadradinho mede 1 cm de lado. O Pyri vai nos ajudar!`,4500,async(ctx,R)=>{
       R.cel=Array.from({length:w*h},(_,i)=>criar(R.box,"","pm-quad",pos(i).x,-70,z,z));
       await voarVarios(ctx,R.cel.map((e,i)=>[e,pos(i).x,pos(i).y]),1100,40);
       R.py=criar(R.box,"","pm-pyri pm-pop",X0-PS/2,Y0-PS/2,PS,PS);R.py.innerHTML=`<img src="${IMG(PYRI_ID)}" alt="">`;
       dizer(ctx,`${w} × ${h} quadradinhos`);await esperar(ctx,800)}));
-    passos.push(P("O perímetro é o contorno. O Pyri vai andar em volta da figura: cada passo dele mede 1 cm.",5000,async(ctx,R)=>{
-      for(let k=0;k<per;k++){const [x1,y1]=vert(k+1),[x0,y0]=vert(k),hor=y0===y1;
-        const s=criar(R.box,"","pm-lado",Math.min(x0,x1)-(hor?0:3),Math.min(y0,y1)-(hor?3:0),hor?z:6,hor?6:z);
-        R.cel[cel(k)].classList.add("pm-borda");await irPara(ctx,R.py,x1,y1);dizer(ctx,`${k+1} cm`)}
-      await esperar(ctx,500)},{"perímetro":"o contorno da figura: a soma de todos os lados"}));
+    /* um lado por passo: o Pyri anda devagar, 1 cm de cada vez, e depois o lado ganha o seu número */
+    const lados=[[0,w,"Primeiro lado, em cima: o Pyri anda devagar e conta.",X0+w*z/2-10,Y0-26],[w,h,"Segundo lado, à direita: de novo bem devagar.",X0+w*z+10,Y0+h*z/2-9],[w+h,w,"Terceiro lado, embaixo: segue contando.",X0+w*z/2-10,Y0+h*z+8],[2*w+h,h,"Quarto lado, à esquerda: falta só este.",X0-30,Y0+h*z/2-9]];
+    lados.forEach(([k0,len,intro,lx,ly],si)=>passos.push(P(`${intro} Esse lado tem ${len} cm.`,5000,async(ctx,R)=>{
+      const t=Math.min(450,Math.floor(3300/len));
+      for(let k=k0;k<k0+len;k++){const [x1,y1]=vert(k+1),[x0,y0]=vert(k),hor=y0===y1;
+        criar(R.box,"","pm-lado",Math.min(x0,x1)-(hor?0:3),Math.min(y0,y1)-(hor?3:0),hor?z:6,hor?6:z);
+        R.cel[cel(k)].classList.add("pm-borda");await irPara(ctx,R.py,x1,y1,t);dizer(ctx,`${k-k0+1} cm`)}
+      criar(R.box,`${len}`,"pm-txt pm-lbl pm-pop",lx,ly,20,18);dizer(ctx,`esse lado tem ${len} cm`);await esperar(ctx,600)},si===0?{"perímetro":"o contorno da figura: a soma de todos os lados"}:undefined)));
     passos.push(P(`Somando os lados: ${w} + ${h} + ${w} + ${h} = ${per}. O perímetro é ${per} cm.`,4500,async(ctx,R)=>{
-      [[`${w}`,X0+w*z/2-10,Y0-26],[`${h}`,X0+w*z+10,Y0+h*z/2-9],[`${w}`,X0+w*z/2-10,Y0+h*z+8],[`${h}`,X0-30,Y0+h*z/2-9]].forEach(([t,lx,ly])=>criar(R.box,t,"pm-txt pm-lbl pm-pop",lx,ly,20,18));
-      await esperar(ctx,700);resSub(R,`${w} + ${h} + ${w} + ${h} = ${per} cm`,5,yres,290);glowRes(R);dizer(ctx,`${w} + ${h} + ${w} + ${h} = ${per} cm`);await esperar(ctx,2000)}));
-    passos.push(P(`Agora a área: o Pyri anda por dentro, fileira por fileira, enchendo cada quadradinho. São ${h} fileiras de ${w}.`,5000,async(ctx,R)=>{
-      R.box.querySelectorAll(".pm-res,.pm-lado,.pm-lbl").forEach(e=>e.remove());R.cel.forEach(e=>e.classList.remove("pm-borda"));
-      let n=0;for(let r=0;r<h;r++){for(let q=0;q<w;q++){const c=r%2?w-1-q:q,i=r*w+c,p=pos(i);
-        await irPara(ctx,R.py,p.x+z/2,p.y+z/2);R.cel[i].classList.add("pm-dentro");n++;dizer(ctx,`${n}`)}}
-      await esperar(ctx,300)},{"área":"o espaço de dentro da figura: quantos quadradinhos cabem nela"}));
+      await esperar(ctx,500);resSub(R,`${w} + ${h} + ${w} + ${h} = ${per} cm`,5,yres,290);glowRes(R);dizer(ctx,`${w} + ${h} + ${w} + ${h} = ${per} cm`);await esperar(ctx,2400)}));
+    for(let r=0;r<h;r++)passos.push(P(r===0?`Agora a área: o Pyri anda por dentro, devagar. Fileira 1: ${w} quadradinhos. São ${h} fileiras de ${w}.`:`Fileira ${r+1}: mais ${w} quadradinhos, já são ${w*(r+1)}.`,5000,async(ctx,R)=>{
+      if(r===0){R.box.querySelectorAll(".pm-res,.pm-lado,.pm-lbl").forEach(e=>e.remove());R.cel.forEach(e=>e.classList.remove("pm-borda"))}
+      const t=Math.min(450,Math.floor(3300/w));
+      for(let q=0;q<w;q++){const c=r%2?w-1-q:q,i=r*w+c,p=pos(i);
+        await irPara(ctx,R.py,p.x+z/2,p.y+z/2,t);R.cel[i].classList.add("pm-dentro");dizer(ctx,`${r*w+q+1}`)}
+      dizer(ctx,`${w*(r+1)} quadradinhos`);await esperar(ctx,500)},r===0?{"área":"o espaço de dentro da figura: quantos quadradinhos cabem nela"}:undefined));
     passos.push(P(`${h} × ${w} = ${area}. A área é ${area} quadradinhos!`,4000,async(ctx,R)=>{
       resSub(R,`${h} × ${w} = ${area}: área = ${area} quadradinhos`,5,yres,290);glowRes(R);dizer(ctx,`área = ${area} quadradinhos`);await esperar(ctx,2200)}));
     passos.push(P("Perímetro mede o contorno, em centímetros. Área conta os quadradinhos de dentro. Não confunda!",4500,async(ctx,R)=>{

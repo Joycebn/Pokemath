@@ -199,8 +199,14 @@ Pedido da Joyce (3 pontos) e como ficou:
 - **Ainda não revisadas neste formato:** Casas, Comparar, Somar, Subtrair, Multiplicar, Propriedades da multiplicação e Perímetro — próximo passo, uma de cada vez.
 - Testes: lote1 604 (antes do código, 12 testes novos falhavam), nuvem 199, funcoes 106, regras 25, jogo_antigo 80 — FALHARAM: 0. 19 sabotagens (uma por vez): 2 escaparam (setinha do balão e fala sem o porquê) e os testes foram reforçados; repetidas, foram pegas.
 
-## Trilha só com o símbolo + Pyri anda no Perímetro e área (02/12/2026 à noite, sw v27)
+## Trilha só com o símbolo + Pyri anda no Perímetro e área (02/12/2026 à noite, sw v27 → v28)
 - **Trilha (3º e 4º ano):** a tábua/pedra mostra só o símbolo (maior) e a medalha; nenhum nome por fora nem por dentro. O nome da fase aparece, grande, no alto da **folha das medalhas** (🥉🥈🥇) que abre ao tocar na fase. O nome inteiro continua no `aria-label`. Arquivos: `js/ui/trilha_visual.js`, `css/trilha.css`, `css/novo.css`.
 - **Perímetro e área (`ROT.perimarea4`, `js/motor/explicacao4b.js`):** o Pyri aparece na figura, **anda o contorno** (20 passos de 1 cm, cada um acende o trecho e conta "1 cm … 20 cm"), mostra os 4 lados (6 + 4 + 6 + 4 = 20), depois **anda por dentro, fileira por fileira em zigue-zague**, enchendo os 24 quadradinhos (contagem 1…24) e fecha com 4 × 6 = 24 e o contraste contorno × dentro.
 - Testar (limpar o cache): trilha do 3º e 4º ano (só símbolos); tocar numa fase (nome no alto da folha); 4º ano ▸ Perímetro e área (Pyri andando, celular e computador).
 - Testes: lote1 610 (12 novos falhavam antes), nuvem 199, funcoes 106, regras 25, jogo_antigo 80 — FALHARAM: 0. 14 sabotagens: 2 escaparam (Pyri parado; mutação mal feita da trilha), teste reforçado (contagem de passos) e repetidas, pegas.
+
+## Pyri anda devagar, um lado por vez (03/12/2026, mesmo sw v27 → v28)
+- **Perímetro e área (`ROT.perimarea4`, 12 passos):** início; **um passo por lado** — o Pyri anda devagar (cerca de 0,45 s por centímetro), conta 1, 2, 3… e a fala termina com "Esse lado tem 6 cm" (depois 4, 6 e 4), com o número escrito ao lado da figura; a soma 6 + 4 + 6 + 4 = 20; **um passo por fileira** na área ("Fileira 1: 6 quadradinhos", "mais 6, já são 12", 18, 24); resultado 4 × 6 = 24 e o contraste.
+- Arquivos: `js/motor/explicacao4b.js`, `tests/teste_lote1.js`, `docs/LEIA-ME_LOTE1.md` (sw sobe para v28).
+- Testar: 4º ano ▸ Perímetro e área (12 passos; o Pyri devagar; a fala diz o tamanho de cada lado e de cada fileira).
+- Testes: lote1 611 (6 novos falhavam antes), nuvem 199, funcoes 106, regras 25, jogo_antigo 80 — FALHARAM: 0. 9 sabotagens (3 escaparam: velocidade e fala da fileira); teste reforçado e repetidas, pegas.
