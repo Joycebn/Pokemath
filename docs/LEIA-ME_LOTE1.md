@@ -228,3 +228,8 @@ Pedido da Joyce (3 pontos) e como ficou:
 - Cena com faixa superior (regra + Pyri) e a conta/casas numa caixa interna deslocada 70 px.
 - css/novo.css: `.pm-inv`. sw.js → pokemath-v31.
 - Testes: teste_lote1 624, teste_nuvem 199 (teste do sw atualizado), demais iguais. Sabotagens: 14, todas pegas.
+
+## v32 — Subtrair (fase 4) no formato didático
+- `ROT.subN` (js/motor/explicacao4.js) refeito com 5 003 − 1 468 em 12 passos: regra no alto ("Subtraia da direita para a esquerda"); Pyri anda devagar da direita para a esquerda; unidades "3 − 8: não dá", um passo para cada zero que não tem de onde emprestar (dezenas, centenas), empréstimo nas unidades de milhar (5 vira 4, zeros viram 9, unidades ficam com 13), depois 13 − 8 = 5, 9 − 6 = 3, 9 − 4 = 5, 4 − 1 = 3; resultado 3535 lido da esquerda para a direita; conferência 3535 + 1468 = 5003 ("somar desfaz subtrair"); resumo com 3 etiquetas.
+- sw.js → pokemath-v32. Os testes de versão do sw (9 verificações antigas em teste_lote1) foram atualizados para v32; os testes novos do Somar/Subtrair agora também exigem a figura do Pyri, a posição inicial e a fala "não cabe numa casa só".
+- Testes: teste_lote1 630, demais iguais. Sabotagens: 16 (subtração) + 4 reforçadas (soma/subtração), todas pegas.

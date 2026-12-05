@@ -142,30 +142,49 @@ Object.assign(ROT,{
       dizer(ctx,"Guarde as 3 ideias!");await esperar(ctx,2500)}));
     return{montar:ctx=>{const top=novaCena(ctx,300,402),box=document.createElement("div");box.style.cssText="position:absolute;left:0;top:70px;width:300px;height:332px";top.append(box);dLegenda(ctx);return{top,box,row:dLinha(cols,CASA_TOP)}},passos};
   },
-  /* ---------- 5003 − 1468: 1 peça se parte em 10 (inclusive pelos zeros) ---------- */
+  /* ---------- 5003 − 1468: 1 peça se parte em 10 (inclusive pelos zeros) — o Pyri anda da direita para a esquerda ---------- */
   subN(a,b){
-    const res=a-b,sr=String(res),cols=Math.max(String(a).length,String(b).length),W=Array.from({length:cols},(_,k)=>digitoDe(a,k)||0),Bd=Array.from({length:cols},(_,k)=>digitoDe(b,k)||0),passos=[],W0=W.slice();
+    const res=a-b,sr=String(res),cols=Math.max(String(a).length,String(b).length),W=Array.from({length:cols},(_,k)=>digitoDe(a,k)||0),Bd=Array.from({length:cols},(_,k)=>digitoDe(b,k)||0),passos=[],W0=W.slice(),PS=30,PYY=38;
+    const regraS=(R,t)=>{R.top.querySelectorAll(".pm-regra").forEach(e=>e.remove());return criar(R.top,t,"pm-txt pm-regra pm-pop",0,0,300,36)};
+    const ir=(ctx,R,k,t)=>{R.py.dataset.n=String((+R.py.dataset.n||0)+1);R.py.dataset.t=String(t);return voarVarios(ctx,[[R.py,dX(cols,k)+DCW/2-PS/2,PYY]],t,0)};
     passos.push(P(`Vamos calcular ${a} − ${b}: montamos ${a} com as peças e vamos tirar ${b}, olhando a conta em números.`,4500,async(ctx,R)=>{
-      dContaBase(R,R.row,a,b,"−");await esperar(ctx,700);dCasas(R,R.row,CASA_Y,CASA_H);await esperar(ctx,400);
-      await voarVarios(ctx,dNasceLista(R,R.row,W0,null),1200,40);await esperar(ctx,300)},{"empréstimo":"quando falta, 1 peça da casa da esquerda se parte em 10 peças da casa da direita"}));
+      regraS(R,"Subtraia da direita para a esquerda");
+      dContaBase(R,R.row,a,b,"−");await esperar(ctx,600);dCasas(R,R.row,CASA_Y,CASA_H);await esperar(ctx,300);
+      await voarVarios(ctx,dNasceLista(R,R.row,W0,null),1200,40);
+      R.py=criar(R.top,"","pm-pyri pm-pop",dX(cols,0)+DCW/2-PS/2,PYY,PS,PS);R.py.innerHTML=`<img src="${IMG(PYRI_ID)}" alt="">`;await esperar(ctx,500)},{"empréstimo":"quando falta, 1 peça da casa da esquerda se parte em 10 peças da casa da direita"}));
     for(let k=0;k<cols;k++){
       const w0=W[k],bk=Bd[k];
       if(w0<bk){
         let j=k+1;const meio=[];while(j<cols&&W[j]===0){meio.push(j);j++}
         W[j]-=1;meio.forEach(m=>{W[m]=9});W[k]=w0+10;const nj=W[j],nk=W[k];
-        const fala=meio.length?`${w0} − ${bk}: não dá! O 0 não tem de onde emprestar. Vamos buscar nas ${NM4[j]}: o ${W[j]+1} vira ${W[j]}, os zeros viram 9 e fica ${W[k]}.`:`${w0} − ${bk}: não dá! Empreste 1 das ${NM4[j]}: ela vale 10 aqui e fica ${W[k]}.`;
+        passos.push(P(`${cap4(NM4[k])}: ${w0} − ${bk}: não dá! Tenho só ${w0} e preciso tirar ${bk}.`,4000,async(ctx,R)=>{
+          regraS(R,"Se faltar, peça emprestado à casa da esquerda");dRealce(R.row,k,true);dContaRealce(R,k,true);await ir(ctx,R,k,650);dizer(ctx,`${w0} − ${bk}: não dá`);await esperar(ctx,900)}));
+        meio.forEach(m=>passos.push(P(`${cap4(NM4[m])}: o 0 não tem de onde emprestar. Vamos olhar a casa ao lado.`,4000,async(ctx,R)=>{
+          regraS(R,"Não dá para emprestar de um zero");dRealce(R.row,k,false);dRealce(R.row,m,true);await ir(ctx,R,m,650);dizer(ctx,"0: não tem para emprestar");await esperar(ctx,900);dRealce(R.row,m,false)})));
+        const fala=meio.length?`Nas ${NM4[j]} tem ${nj+1}: empresta 1, vira ${nj}. Os zeros viram 9 e as ${NM4[k]} ficam com ${nk}.`:`Empreste 1 das ${NM4[j]} (de ${nj+1} vira ${nj}): ela vale 10 aqui e fica ${nk}.`;
         passos.push(P(fala,5000,async(ctx,R)=>{
-          dRealce(R.row,k,true);await esperar(ctx,300);
+          regraS(R,"1 peça da esquerda vale 10 peças daqui");dRealce(R.row,k,false);await ir(ctx,R,j,650);dRealce(R.row,j,true);await esperar(ctx,300);
           for(let c=j;c>k;c--){R.ca[c].classList.add("pm-risc");dVum(R,R.row,c,c===j?nj:9);await dParte(ctx,R,R.row,c,j-k>3?450:700)}
-          R.ca[k].classList.add("pm-risc");dVum(R,R.row,k,nk);dizer(ctx,`${w0} → ${w0+10}`);await esperar(ctx,j-k>3?100:400);dRealce(R.row,k,false)}));
+          R.ca[k].classList.add("pm-risc");dVum(R,R.row,k,nk);dizer(ctx,`${w0} → ${w0+10}`);await esperar(ctx,j-k>3?100:400);dRealce(R.row,j,false)}));
       }
       const r=W[k]-bk,topo=W[k],somb=k>=sr.length;
       passos.push(P(`${cap4(NM4[k])}: ${topo} − ${bk} = ${r}.${somb?" Zero à esquerda não se escreve.":""}`,4500,async(ctx,R)=>{
-        dRealce(R.row,k,true);dContaRealce(R,k,true);await esperar(ctx,400);if(bk>0)await dTira(ctx,R,R.row,k,bk);
-        if(!somb)dDigC(R,R.row,k,r);dContaRealce(R,k,false);dizer(ctx,`${topo} − ${bk} = ${r}`);await esperar(ctx,700);dRealce(R.row,k,false)}));
+        regraS(R,"Tire as peças e escreva o que sobrou");dRealce(R.row,k,true);dContaRealce(R,k,true);await ir(ctx,R,k,650);await esperar(ctx,300);if(bk>0)await dTira(ctx,R,R.row,k,bk);
+        R.rd=R.rd||[];if(!somb)R.rd[k]=dDigC(R,R.row,k,r);dContaRealce(R,k,false);dizer(ctx,`${topo} − ${bk} = ${r}`);await esperar(ctx,500);dRealce(R.row,k,false)}));
     }
-    passos.push(P(`O resultado é ${res}! Para conferir: ${res} + ${b} = ${a}.`,4000,async(ctx,R)=>{glowRes(R);dizer(ctx,`${a} − ${b} = ${res}`);await esperar(ctx,2000)}));
-    return{montar:ctx=>{const box=novaCena(ctx,300,332);dLegenda(ctx);return{box,row:dLinha(cols,CASA_TOP)}},passos};
+    passos.push(P(`O resultado é ${res}: ${[...sr].map((d,i)=>`${d} ${NM4[sr.length-1-i]}`).join(", ").replace(/, ([^,]+)$/," e $1")}.`,4500,async(ctx,R)=>{
+      regraS(R,"Leia o resultado da esquerda para a direita");glowRes(R);
+      for(let k=sr.length-1;k>=0;k--){await ir(ctx,R,k,500);const e=R.rd&&R.rd[k];if(e)e.classList.add("pm-dest");await esperar(ctx,250);if(e)e.classList.remove("pm-dest")}
+      dizer(ctx,`${a} − ${b} = ${res}`);await esperar(ctx,300)}));
+    passos.push(P(`Para conferir: ${res} + ${b} tem que dar ${a}. Somar desfaz subtrair.`,4500,async(ctx,R)=>{
+      regraS(R,"Somar desfaz subtrair");R.box.querySelectorAll(".pm-pc,.pm-casa,.pm-vum").forEach(e=>e.classList.add("pm-sumir"));await esperar(ctx,500);
+      R.box.querySelectorAll(".pm-pc,.pm-casa,.pm-vum,.pm-legenda").forEach(e=>e.remove());R.row.pc.forEach(q=>q.length=0);
+      criar(R.box,`${res} + ${b} = ${a}`,"pm-txt pm-inv pm-pop",5,150,290,44).style.fontSize="1.4rem";dizer(ctx,`${res} + ${b} = ${a}`);await esperar(ctx,1500)}));
+    passos.push(P("Guarde: subtraia da direita para a esquerda, se faltar empreste 1 da casa ao lado e confira somando.",4500,async(ctx,R)=>{
+      regraS(R,"As 3 ideias para guardar");R.py.remove();[...R.box.children].forEach(e=>e.remove());
+      ["Subtraia da direita para a esquerda","Se faltar, empreste 1 da casa da esquerda: ela vale 10","Para conferir: somar desfaz subtrair"].forEach((t,i)=>criar(R.box,t,"pm-txt pm-pill pm-pop",5,30+i*68,290,54).style.fontSize=".86rem");
+      dizer(ctx,"Guarde as 3 ideias!");await esperar(ctx,2500)}));
+    return{montar:ctx=>{const top=novaCena(ctx,300,402),box=document.createElement("div");box.style.cssText="position:absolute;left:0;top:70px;width:300px;height:332px";top.append(box);dLegenda(ctx);return{top,box,row:dLinha(cols,CASA_TOP)}},passos};
   },
   /* ---------- 25, 38, 75: propriedades da adição só com números: cada número voa para o seu lugar, com a regra no alto e o porquê na fala ---------- */
   propriedades4(a,b,c){
