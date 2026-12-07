@@ -64,30 +64,55 @@ Object.assign(ROT,{
   },
   /* ---------- 236 × 4: caixa de áreas — cada parte vezes 4 e depois a soma ---------- */
   multN(a,b){
-    const s=String(a),n=s.length,partes=[...s].map((d,i)=>({p:+d*Math.pow(10,n-1-i),k:n-1-i})).filter(q=>q.p>0),prod=partes.map(q=>q.p*b),tot=a*b,passos=[],W=300;
-    const nomes=["unidades","dezenas","centenas","unidades de milhar"],cores=["cu","cd","cc","cm"];
+    const s=String(a),n=s.length,partes=[...s].map((d,i)=>({p:+d*Math.pow(10,n-1-i),k:n-1-i})).filter(q=>q.p>0),prod=partes.map(q=>q.p*b),tot=a*b,passos=[],W=300,PS=30,PYY=38,G=3;
+    const nomes=["unidades","dezenas","centenas","unidades de milhar"],cores=["cu","cd","cc","cm"],nomesR=["unidades","dezenas","centenas","unidades de milhar","dezenas de milhar","centenas de milhar"];
     const LW=[110,80,56,50],CX=[],cw=partes.map((q,i)=>LW[Math.min(i,3)]);let xx=44;cw.forEach(w=>{CX.push(xx);xx+=w});
-    const caixa=(R,ate)=>{R.hd=[];R.cel=[];
+    const cc=i=>CX[i]+Math.round(cw[i]/2),gw=Math.min(60,Math.floor(290/b)-6),gx0=Math.round((W-b*(gw+6))/2),gc=i=>gx0+i*(gw+6)+Math.round(gw/2),st=String(tot),dx0=Math.round((W-st.length*56)/2),dc=i=>dx0+i*56+28;
+    const regraS=(R,t)=>{R.top.querySelectorAll(".pm-regra").forEach(e=>e.remove());return criar(R.top,t,"pm-txt pm-regra pm-pop",0,0,300,36)};
+    const ir=(ctx,R,cx,t)=>{R.py.dataset.n=String((+R.py.dataset.n||0)+1);R.py.dataset.t=String(t);return voarVarios(ctx,[[R.py,cx-PS/2,PYY]],t,0)};
+    const caixa=(R,ate,ordem)=>{R.hd=[];R.cel=[];
       criar(R.box,`× ${b}`,"pm-d cn pm-mini pm-pop",0,56,42,36);
       partes.forEach((q,i)=>{R.hd.push(criar(R.box,String(q.p),"pm-d pm-mini "+cores[q.k]+" pm-pop",CX[i]+2,8,cw[i]-4,36));
-        const c=criar(R.box,i<ate?String(prod[i]):"","pm-celula pm-pop",CX[i]+2,50,cw[i]-4,48);if(i<ate)c.classList.add("pm-cheia");R.cel.push(c)})};
-    passos.push(P(`Para calcular ${a} × ${b}, separamos ${a} em ${partes.map(q=>q.p).join(" + ").replace(/ \+ ([^+]+)$/," + $1")}: é mais fácil multiplicar partes pequenas.`,4500,async(ctx,R)=>{
+        const c=criar(R.box,ordem(i)<ate?String(prod[i]):"","pm-celula pm-pop",CX[i]+2,50,cw[i]-4,48);if(ordem(i)<ate)c.classList.add("pm-cheia");R.cel.push(c)})};
+    const dir=i=>partes.length-1-i;   /* 0 = unidades (coluna mais à direita) */
+    passos.push(P(`Multiplicar é somar grupos iguais: ${b} grupos de ${G} são ${Array(b).fill(G).join(" + ")} = ${G*b}, ou seja, ${G} × ${b} = ${G*b}.`,4500,async(ctx,R)=>{
+      regraS(R,"Multiplicar é somar grupos iguais");
+      for(let i=0;i<b;i++)criar(R.box,"●".repeat(G),"pm-txt pm-grp pm-pop",gx0+i*(gw+6),20,gw,44);
+      R.py=criar(R.top,"","pm-pyri pm-pop",gc(0)-PS/2,PYY,PS,PS);R.py.innerHTML=`<img src="${IMG(PYRI_ID)}" alt="">`;await esperar(ctx,600);
+      for(let i=1;i<b;i++){await ir(ctx,R,gc(i),600);await esperar(ctx,100)}
+      resSub(R,`${Array(b).fill(G).join(" + ")} = ${G*b}`,5,90,290);glowRes(R);dizer(ctx,`${G} × ${b} = ${G*b}`);await esperar(ctx,500)},{"grupos iguais":"cada grupo tem a mesma quantidade"}));
+    passos.push(P(`Para calcular ${a} × ${b}, separamos ${a} em ${partes.map(q=>q.p).join(" + ")}: parte pequena é mais fácil de multiplicar.`,4500,async(ctx,R)=>{
+      regraS(R,"Quebre o número em partes fáceis");
       R.box.innerHTML="";const g=criar(R.box,String(a),"pm-d cn pm-pop",(W-110)/2,14,110,56);await esperar(ctx,900);
       const cs=partes.map(q=>criar(R.box,String(q.p),"pm-d "+cores[q.k]+" pm-pop",(W-110)/2+27,14,56,56));g.classList.add("pm-sumir");
       const n2=partes.length,ww=Math.min(90,(W-20)/n2);await voarVarios(ctx,cs.map((e,i)=>[e,(W-n2*ww)/2+i*ww+(ww-56)/2,100]),1300,150);
-      resSub(R,`${a} = ${partes.map(q=>q.p).join(" + ")}`,5,170,290);glowRes(R);dizer(ctx,`${a} = ${partes.map(q=>q.p).join(" + ")}`);await esperar(ctx,900)},{"decompor":"separar o número em partes: centenas, dezenas e unidades"}));
+      resSub(R,`${a} = ${partes.map(q=>q.p).join(" + ")}`,5,170,290);glowRes(R);dizer(ctx,`${a} = ${partes.map(q=>q.p).join(" + ")}`);await esperar(ctx,700)},{"decompor":"separar o número em partes: centenas, dezenas e unidades"}));
     passos.push(P(`Montamos uma caixa: cada parte de ${a} fica numa coluna e será multiplicada por ${b}.`,4500,async(ctx,R)=>{
-      R.box.innerHTML="";caixa(R,0);await esperar(ctx,1200);resSub(R,`${a} × ${b}`,5,128,290);dizer(ctx,`${a} × ${b}`);await esperar(ctx,1500)}));
-    partes.forEach((q,i)=>{passos.push(P(`${q.p/Math.pow(10,q.k)} ${nomes[q.k]} × ${b} = ${q.p/Math.pow(10,q.k)*b} ${nomes[q.k]}, ou seja, ${q.p} × ${b} = ${q.p*b}.`,4500,async(ctx,R)=>{
-      R.box.innerHTML="";caixa(R,i);await esperar(ctx,500);const c=R.cel[i];c.textContent=String(prod[i]);c.classList.add("pm-cheia","pm-pop");
-      resSub(R,`${q.p} × ${b} = ${q.p*b}`,5,128,290);glowRes(R);dizer(ctx,`${q.p} × ${b} = ${q.p*b}`);await esperar(ctx,2200)}))});
+      regraS(R,"Cada parte vai numa coluna");
+      R.box.innerHTML="";caixa(R,0,dir);await esperar(ctx,800);await ir(ctx,R,cc(partes.length-1),650);resSub(R,`${a} × ${b}`,5,128,290);dizer(ctx,`${a} × ${b}`);await esperar(ctx,800)}));
+    for(let m=0;m<partes.length;m++){const i=partes.length-1-m,q=partes[i],u=q.p/Math.pow(10,q.k);
+      passos.push(P(`${u} ${nomes[q.k]} × ${b} = ${u*b} ${nomes[q.k]}, ou seja, ${q.p} × ${b} = ${q.p*b}.${m===0?` São ${b} grupos de ${u}.`:""}`,4500,async(ctx,R)=>{
+        regraS(R,m===0?"Comece pelas unidades":"Multiplique a parte pelo número");
+        R.box.innerHTML="";caixa(R,m,dir);await ir(ctx,R,cc(i),650);await esperar(ctx,400);const c=R.cel[i];c.textContent=String(prod[i]);c.classList.add("pm-cheia","pm-pop");
+        resSub(R,`${q.p} × ${b} = ${q.p*b}`,5,128,290);glowRes(R);dizer(ctx,`${q.p} × ${b} = ${q.p*b}`);await esperar(ctx,1600)}))}
     passos.push(P(`Agora juntamos os resultados das partes: ${prod.join(" + ")} = ${tot}. Somamos porque ${a} é a soma das partes.`,4500,async(ctx,R)=>{
-      R.box.innerHTML="";caixa(R,partes.length);await esperar(ctx,500);R.cel.forEach(e=>e.classList.add("pm-hl2"));await esperar(ctx,900);
-      resSub(R,`${prod.join(" + ")} = ${tot}`,5,128,290);glowRes(R);dizer(ctx,`${prod.join(" + ")} = ${tot}`);await esperar(ctx,1800)}));
+      regraS(R,"Some os resultados das partes");
+      R.box.innerHTML="";caixa(R,partes.length,dir);await esperar(ctx,500);R.cel.forEach(e=>e.classList.add("pm-hl2"));await esperar(ctx,900);
+      resSub(R,`${prod.join(" + ")} = ${tot}`,5,128,290);glowRes(R);dizer(ctx,`${prod.join(" + ")} = ${tot}`);await esperar(ctx,1500)}));
+    passos.push(P(`O resultado é ${tot}: ${[...st].map((d,i)=>`${d} ${nomesR[st.length-1-i]}`).join(", ").replace(/, ([^,]+)$/," e $1")}.`,4500,async(ctx,R)=>{
+      regraS(R,"Leia o resultado da esquerda para a direita");
+      R.box.innerHTML="";const ds=[...st].map((d,i)=>criar(R.box,d,"pm-d pm-dgr "+cores[Math.min(st.length-1-i,3)]+" pm-pop",dc(i)-27,60,54,56));await esperar(ctx,500);
+      for(let i=0;i<st.length;i++){await ir(ctx,R,dc(i),500);ds[i].classList.add("pm-dest");await esperar(ctx,250);ds[i].classList.remove("pm-dest")}
+      dizer(ctx,`${a} × ${b} = ${tot}`);await esperar(ctx,300)}));
     passos.push(P(`Conferindo: ${tot} ÷ ${b} = ${a}. Voltamos ao número de partida: dividir desfaz multiplicar!`,4500,async(ctx,R)=>{
+      regraS(R,"Dividir desfaz multiplicar");
       R.box.innerHTML="";criar(R.box,`${a} × ${b} = ${tot}`,"pm-d cn pm-mini pm-pop",5,20,290,40);await esperar(ctx,900);
-      resSub(R,`${tot} ÷ ${b} = ${a}`,5,90,290);glowRes(R);dizer(ctx,`${tot} ÷ ${b} = ${a}`);await esperar(ctx,2000)}));
-    return{montar:ctx=>{const box=novaCena(ctx,W,200);semLegenda(ctx);return{box}},passos};
+      resSub(R,`${tot} ÷ ${b} = ${a}`,5,90,290);glowRes(R);dizer(ctx,`${tot} ÷ ${b} = ${a}`);await esperar(ctx,1800)}));
+    passos.push(P("Guarde: multiplicar é somar grupos iguais; quebre em partes; some as partes e confira dividindo.",4500,async(ctx,R)=>{
+      regraS(R,"As 3 ideias para guardar");R.py.remove();R.box.innerHTML="";
+      ["Multiplicar é somar grupos iguais","Quebre em partes e multiplique cada uma","Some as partes e confira: dividir desfaz multiplicar"].forEach((t,i)=>criar(R.box,t,"pm-txt pm-pill pm-pop",5,4+i*58,290,50).style.fontSize=".86rem");
+      dizer(ctx,"Guarde as 3 ideias!");await esperar(ctx,2500)}));
+    return{montar:ctx=>{const top=novaCena(ctx,W,270),box=document.createElement("div");box.style.cssText="position:absolute;left:0;top:70px;width:300px;height:200px";top.append(box);semLegenda(ctx);return{top,box}},passos};
   },
   /* ---------- 7 × 12: fileiras de maçãs; comutativa gira, distributiva corta ---------- */
   propmult4(a,b){

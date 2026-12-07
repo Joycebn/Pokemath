@@ -200,6 +200,7 @@ nav button{padding:10px 1px;font-size:.7rem}
 .pm-celula.pm-hl2{outline:3px solid #ffcb05}
 .pm-fr{font-size:.8rem;line-height:14px;padding:0}
 .pm-pill{background:#fff;border:2px solid #5b6ab3;border-radius:16px;line-height:28px}
+.pm-grp{background:#fff7d6;border:2px solid #e0a800;border-radius:12px;color:#d35400;font-size:1.1rem;letter-spacing:2px;display:flex;align-items:center;justify-content:center}
 
 /* ---- explicação: Pyri e balão ao lado da animação ---- */
 .expGrid{display:grid;gap:10px;grid-template-columns:minmax(190px,270px) minmax(0,1fr);grid-template-areas:"lado stage" "lado ctl";align-items:start}
