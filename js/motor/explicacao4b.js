@@ -116,33 +116,68 @@ Object.assign(ROT,{
   },
   /* ---------- 7 × 12: fileiras de maçãs; comutativa gira, distributiva corta ---------- */
   propmult4(a,b){
-    const r=a*b,t=10,u=b-10,passos=[],W=300,Y0=14;
+    const r=a*b,t=10,u=b-10,passos=[],W=300,Y0=14,PS=30,PYY=38,H=Y0+b*MAP+60;
     const fim=(R,txt,y)=>{resSub(R,txt,5,y,290);glowRes(R)};
-    passos.push(P(`Em ${a} fileiras de ${b} maçãs, há ${a} × ${b} = ${r} maçãs.`,4500,async(ctx,R)=>{
-      R.box.innerHTML="";const g=macas(R,a,b,true);await voarVarios(ctx,g.lista,1300,10);fim(R,`${a} × ${b} = ${r}`,Y0+a*MAP+14);dizer(ctx,`${a} × ${b} = ${r}`);await esperar(ctx,900)}));
+    const regraS=(R,tx)=>{R.top.querySelectorAll(".pm-regra").forEach(e=>e.remove());return criar(R.top,tx,"pm-txt pm-regra pm-pop",0,0,300,36)};
+    const ir=(ctx,R,cx,tt)=>{R.py.dataset.n=String((+R.py.dataset.n||0)+1);R.py.dataset.t=String(tt);return voarVarios(ctx,[[R.py,Math.round(cx)-PS/2,PYY]],tt,0)};
+    const x0b=apX(b),x0a=apX(a),cxA=(x0,n,k)=>Math.round(x0+k*MAP+7);
+    const corta=(R,anim)=>{R.box.innerHTML="";const g=macas(R,a,b,false);
+      const corte=document.createElement("i");corte.className="pm-corte pm-pop";corte.style.cssText=`left:${x0b+t*MAP-1}px;top:${Y0-6}px;height:${a*MAP+8}px`;R.box.append(corte);
+      const dir=[];for(let i=0;i<a;i++)for(let j=t;j<b;j++)dir.push([g.els[i*b+j],x0b+j*MAP+16,Y0+i*MAP]);
+      return{g,corte,dir,mover:d=>voarVarios(ctx0,[...dir,[corte,x0b+t*MAP+6,Y0-6]],d,0)}};
+    let ctx0=null;
+    const parte=(R,g,lado)=>{g.els.forEach((e,k)=>{const j=k%b;const on=lado===0?j<t:j>=t;e.classList.toggle("pm-hl2",on);e.classList.toggle("pm-dim",!on)})};
+    passos.push(P(`Em ${a} fileiras de ${b} maçãs, há ${a} × ${b} = ${r} maçãs. Contamos uma fileira: ${b} maçãs.`,4500,async(ctx,R)=>{
+      regraS(R,"Multiplicar é contar fileiras iguais");
+      R.box.innerHTML="";R.py=criar(R.top,"","pm-pyri pm-pop",cxA(x0b,b,0)-PS/2,PYY,PS,PS);R.py.innerHTML=`<img src="${IMG(PYRI_ID)}" alt="">`;
+      const g=macas(R,a,b,true);await voarVarios(ctx,g.lista,1000,10);await ir(ctx,R,cxA(x0b,b,b-1),1500);fim(R,`${a} × ${b} = ${r}`,Y0+a*MAP+14);dizer(ctx,`${a} × ${b} = ${r}`);await esperar(ctx,500)}));
     passos.push(P(`Girando as maçãs, são ${b} fileiras de ${a}: ${b} × ${a} = ${r}. São as mesmas maçãs, só contadas de outro jeito.`,4500,async(ctx,R)=>{
-      R.box.innerHTML="";const g=macas(R,a,b,false);await esperar(ctx,600);
+      regraS(R,"A ordem dos fatores não muda o produto");
+      R.box.innerHTML="";const g=macas(R,a,b,false);await esperar(ctx,500);
       const novos=[];for(let i=0;i<a;i++)for(let j=0;j<b;j++)novos.push([g.els[i*b+j],apX(a)+i*MAP,Y0+j*MAP]);
-      await voarVarios(ctx,novos,1500,6);fim(R,`${b} × ${a} = ${r}`,Y0+b*MAP+14);dizer(ctx,`${b} × ${a} = ${r}`);await esperar(ctx,800)},{"propriedade comutativa":"trocar a ordem dos fatores não muda o produto"}));
+      await voarVarios(ctx,novos,1100,6);await ir(ctx,R,cxA(x0a,a,a-1),1100);fim(R,`${b} × ${a} = ${r}`,Y0+b*MAP+14);dizer(ctx,`${b} × ${a} = ${r}`);await esperar(ctx,400)},{"propriedade comutativa":"trocar a ordem dos fatores não muda o produto"}));
     passos.push(P(`Uma fileira só de ${a} maçãs: ${a} × 1 = ${a}. Um grupo só não muda a quantidade.`,4500,async(ctx,R)=>{
-      R.box.innerHTML="";const g=macas(R,1,a,true);await voarVarios(ctx,g.lista,1200,60);fim(R,`${a} × 1 = ${a}`,Y0+MAP+30);dizer(ctx,`${a} × 1 = ${a}`);await esperar(ctx,1000)},{"elemento neutro":"o número que não muda o resultado: na multiplicação é o 1"}));
+      regraS(R,"Vezes 1 não muda o número");
+      R.box.innerHTML="";const g=macas(R,1,a,true);await voarVarios(ctx,g.lista,900,60);await ir(ctx,R,cxA(x0a,a,a-1),1100);fim(R,`${a} × 1 = ${a}`,Y0+MAP+30);dizer(ctx,`${a} × 1 = ${a}`);await esperar(ctx,500)},{"elemento neutro":"o número que não muda o resultado: na multiplicação é o 1"}));
     passos.push(P(`Nenhuma fileira de maçãs: ${a} × 0 = 0. Sem grupos, não há nada para contar.`,4500,async(ctx,R)=>{
-      R.box.innerHTML="";criar(R.box,"nenhuma fileira","pm-txt pm-pop pm-vazio",apX(8),Y0,120,50);fim(R,`${a} × 0 = 0`,Y0+70);dizer(ctx,`${a} × 0 = 0`);await esperar(ctx,1200)}));
-    passos.push(P(`Com três fatores, agrupamos como quisermos: (2 × 5) × ${a} = 10 × ${a} = ${10*a}. Agrupar 2 × 5 = 10 facilita!`,4500,async(ctx,R)=>{
-      R.box.innerHTML="";const lin=(y,A,B,C,tx)=>{const e=[criar(R.box,A,"pm-txt pm-pill pm-pop",8,y,104,32),criar(R.box,B,"pm-txt pm-pill pm-pop",126,y,84,32),criar(R.box,C,"pm-txt pm-pill pm-pop cn2",224,y,68,32)];return e};
-      const l1=lin(14,`(2 × 5) × ${a}`,`10 × ${a}`,String(10*a));l1[1].style.opacity="0";l1[2].style.opacity="0";await esperar(ctx,900);l1[1].style.opacity="";await esperar(ctx,700);l1[2].style.opacity="";
-      await esperar(ctx,500);const l2=lin(60,`2 × (5 × ${a})`,`2 × ${5*a}`,String(10*a));await esperar(ctx,1000);
-      fim(R,`2 × 5 × ${a} = ${10*a}`,106);dizer(ctx,`2 × 5 × ${a} = ${10*a}`);await esperar(ctx,700)},{"propriedade associativa":"o agrupamento dos fatores não muda o produto"}));
-    passos.push(P(`Distributiva: ${b} = ${t} + ${u}, então ${a} × ${b} = ${a} × ${t} + ${a} × ${u} = ${a*t} + ${a*u} = ${r}.`,5000,async(ctx,R)=>{
-      R.box.innerHTML="";const g=macas(R,a,b,false);await esperar(ctx,600);const x0=apX(b);
-      const corte=document.createElement("i");corte.className="pm-corte pm-pop";corte.style.cssText=`left:${x0+t*MAP-1}px;top:${Y0-6}px;height:${a*MAP+8}px`;R.box.append(corte);await esperar(ctx,600);
-      const dir=[];for(let i=0;i<a;i++)for(let j=t;j<b;j++)dir.push([g.els[i*b+j],x0+j*MAP+16,Y0+i*MAP]);await voarVarios(ctx,[...dir,[corte,x0+t*MAP+6,Y0-6]],800,0);
-      criar(R.box,`${a} × ${t} = ${a*t}`,"pm-txt pm-pop",x0-6,Y0+a*MAP+4,t*MAP+12,24);criar(R.box,`${a} × ${u} = ${a*u}`,"pm-txt pm-pop",x0+t*MAP+8,Y0+a*MAP+4,76,24);
-      fim(R,`${a} × ${t} + ${a} × ${u} = ${a*t} + ${a*u} = ${r}`,Y0+a*MAP+36);dizer(ctx,`${a*t} + ${a*u} = ${r}`);await esperar(ctx,700)},{"propriedade distributiva":"multiplicar uma soma é multiplicar cada parcela e somar os resultados"}));
+      regraS(R,"Vezes 0 dá zero");
+      R.box.innerHTML="";criar(R.box,"nenhuma fileira","pm-txt pm-pop pm-vazio",apX(8),Y0,120,50);await ir(ctx,R,150,1000);fim(R,`${a} × 0 = 0`,Y0+70);dizer(ctx,`${a} × 0 = 0`);await esperar(ctx,900)}));
+    const lin=(R,y,A,B,C)=>[criar(R.box,A,"pm-txt pm-pill pm-pop",8,y,104,32),criar(R.box,B,"pm-txt pm-pill pm-pop",126,y,84,32),criar(R.box,C,"pm-txt pm-pill pm-pop cn2",224,y,68,32)];
+    passos.push(P(`Primeiro jeito: (2 × 5) × ${a} = 10 × ${a} = ${10*a}. Agrupar 2 × 5 = 10 facilita a conta!`,4500,async(ctx,R)=>{
+      regraS(R,"Você escolhe quem multiplicar primeiro");
+      R.box.innerHTML="";const l1=lin(R,14,`(2 × 5) × ${a}`,`10 × ${a}`,String(10*a));l1[1].style.opacity="0";l1[2].style.opacity="0";
+      await ir(ctx,R,60,650);await esperar(ctx,400);l1[1].style.opacity="";await ir(ctx,R,168,650);await esperar(ctx,400);l1[2].style.opacity="";
+      fim(R,`(2 × 5) × ${a} = ${10*a}`,66);dizer(ctx,`10 × ${a} = ${10*a}`);await esperar(ctx,600)},{"propriedade associativa":"o agrupamento dos fatores não muda o produto"}));
+    passos.push(P(`Outro jeito: 2 × (5 × ${a}) = 2 × ${5*a} = ${10*a}. Mudou o agrupamento, o resultado é o mesmo!`,4500,async(ctx,R)=>{
+      regraS(R,"Outro agrupamento, o mesmo produto");
+      R.box.innerHTML="";lin(R,14,`(2 × 5) × ${a}`,`10 × ${a}`,String(10*a));await esperar(ctx,500);
+      const l2=lin(R,60,`2 × (5 × ${a})`,`2 × ${5*a}`,String(10*a));l2[1].style.opacity="0";l2[2].style.opacity="0";
+      await ir(ctx,R,60,650);await esperar(ctx,400);l2[1].style.opacity="";await ir(ctx,R,168,650);await esperar(ctx,400);l2[2].style.opacity="";
+      fim(R,`2 × 5 × ${a} = ${10*a}`,106);dizer(ctx,`2 × 5 × ${a} = ${10*a}`);await esperar(ctx,500)}));
+    passos.push(P(`Para multiplicar por ${b}, quebramos ${b} = ${t} + ${u}: um corte separa as maçãs em duas partes fáceis.`,5000,async(ctx,R)=>{
+      regraS(R,"Quebre um fator em partes fáceis");ctx0=ctx;
+      const c=corta(R,true);await esperar(ctx,500);await ir(ctx,R,x0b+t*MAP,900);await c.mover(800);dizer(ctx,`${b} = ${t} + ${u}`);fim(R,`${b} = ${t} + ${u}`,Y0+a*MAP+14);await esperar(ctx,500)},{"propriedade distributiva":"multiplicar uma soma é multiplicar cada parcela e somar os resultados"}));
+    const separada=(ctx,R)=>{ctx0=ctx;const c=corta(R,false);c.dir.forEach(([e,xx,yy])=>posEl(e,xx,yy));c.corte.style.left="0px";posEl(c.corte,x0b+t*MAP+6,Y0-6);return c};
+    passos.push(P(`Parte da esquerda: ${a} × ${t} = ${a*t}. Multiplicar por ${t} é fácil!`,4500,async(ctx,R)=>{
+      regraS(R,"Multiplique cada parte");const c=separada(ctx,R);parte(R,c.g,0);await ir(ctx,R,x0b+t*MAP/2,900);
+      criar(R.box,`${a} × ${t} = ${a*t}`,"pm-txt pm-pop",x0b-6,Y0+a*MAP+4,t*MAP+12,24);fim(R,`${a} × ${t} = ${a*t}`,Y0+a*MAP+36);dizer(ctx,`${a} × ${t} = ${a*t}`);await esperar(ctx,900)}));
+    passos.push(P(`Parte da direita: ${a} × ${u} = ${a*u}. Também é uma conta pequena.`,4500,async(ctx,R)=>{
+      regraS(R,"Multiplique cada parte");const c=separada(ctx,R);parte(R,c.g,1);await ir(ctx,R,x0b+t*MAP+16+u*MAP/2,900);
+      criar(R.box,`${a} × ${t} = ${a*t}`,"pm-txt pm-pop",x0b-6,Y0+a*MAP+4,t*MAP+12,24);criar(R.box,`${a} × ${u} = ${a*u}`,"pm-txt pm-pop",x0b+t*MAP+8,Y0+a*MAP+4,76,24);
+      fim(R,`${a} × ${u} = ${a*u}`,Y0+a*MAP+36);dizer(ctx,`${a} × ${u} = ${a*u}`);await esperar(ctx,900)}));
+    passos.push(P(`Juntamos as partes: ${a*t} + ${a*u} = ${r}, o mesmo resultado de ${a} × ${b}. Por isso a distributiva funciona.`,4500,async(ctx,R)=>{
+      regraS(R,"Some as partes: o resultado é o mesmo");separada(ctx,R);await ir(ctx,R,150,900);
+      criar(R.box,`${a} × ${t} = ${a*t}`,"pm-txt pm-pop",x0b-6,Y0+a*MAP+4,t*MAP+12,24);criar(R.box,`${a} × ${u} = ${a*u}`,"pm-txt pm-pop",x0b+t*MAP+8,Y0+a*MAP+4,76,24);
+      fim(R,`${a} × ${t} + ${a} × ${u} = ${a*t} + ${a*u} = ${r}`,Y0+a*MAP+36);dizer(ctx,`${a*t} + ${a*u} = ${r}`);await esperar(ctx,900)}));
     passos.push(P(`E se faltar um fator? ☐ × ${a} = ${r}: ${r} maçãs em ${a} fileiras iguais. Dividir: ${r} ÷ ${a} = ${b}.`,4500,async(ctx,R)=>{
-      R.box.innerHTML="";const g=macas(R,a,b,true);await voarVarios(ctx,g.lista,1300,10);
-      criar(R.box,"☐ = "+b,"pm-txt pm-pop",apX(b)+b*MAP+2,Y0+a*MAP/2-12,62,24);
-      fim(R,`☐ × ${a} = ${r} → ☐ = ${b}`,Y0+a*MAP+14);dizer(ctx,`☐ = ${r} ÷ ${a} = ${b}`);await esperar(ctx,900)},{"valor desconhecido":"o número que falta, descoberto com a operação inversa"}));
-    return{montar:ctx=>{const box=novaCena(ctx,W,Y0+b*MAP+60);semLegenda(ctx);return{box}},passos};
+      regraS(R,"Dividir descobre o fator que falta");
+      R.box.innerHTML="";const g=macas(R,a,b,true);await voarVarios(ctx,g.lista,1000,10);
+      criar(R.box,"☐ = "+b,"pm-txt pm-pop",x0b+b*MAP+2,Y0+a*MAP/2-12,62,24);await ir(ctx,R,x0b+b*MAP+33,900);
+      fim(R,`☐ × ${a} = ${r} → ☐ = ${b}`,Y0+a*MAP+14);dizer(ctx,`☐ = ${r} ÷ ${a} = ${b}`);await esperar(ctx,700)},{"valor desconhecido":"o número que falta, descoberto com a operação inversa"}));
+    passos.push(P("Guarde: a ordem não muda e vezes 1 não muda; agrupe como quiser; quebre em partes e some.",4500,async(ctx,R)=>{
+      regraS(R,"As 3 ideias para guardar");R.py.remove();R.box.innerHTML="";
+      ["A ordem não muda; × 1 não muda; × 0 dá zero","Agrupe como quiser: o produto é o mesmo","Quebre em partes e some os resultados"].forEach((tx,i)=>{const e=criar(R.box,tx,"pm-txt pm-pill pm-pop",5,10+i*58,290,50);e.style.fontSize=".8rem";e.style.lineHeight="1.2"});
+      dizer(ctx,"Guarde as 3 ideias!");await esperar(ctx,2500)}));
+    return{montar:ctx=>{const top=novaCena(ctx,W,70+H),box=document.createElement("div");box.style.cssText=`position:absolute;left:0;top:70px;width:300px;height:${H}px`;top.append(box);semLegenda(ctx);return{top,box}},passos};
   }
 });
