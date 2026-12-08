@@ -262,6 +262,27 @@ function svgArranjo(f,c){
   const z=Math.min(30,Math.floor(230/c),Math.floor(150/f)),W=c*z+8,H=f*z+8,b=Array.from({length:f*c},(_,i)=>`<circle cx="${4+(i%c)*z+z/2}" cy="${4+Math.floor(i/c)*z+z/2}" r="${z*.36}" fill="#3aa0ff" stroke="#16224a" stroke-width="2"/>`).join("");
   return `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="${f} fileiras com ${c} bolinhas">${b}</svg>`;
 }
+/* Lote C (4º ano): calculadora (com tecla quebrada), termômetro, frasco graduado e balança */
+function svgCalc(v){
+  const teclas=[["7","8","9","÷"],["4","5","6","×"],["1","2","3","−"],["0",",","=","+"]],q=v.quebrada;
+  const ks=teclas.map((l,r)=>l.map((k,c)=>{const x=14+c*38,y=70+r*34,qb=q&&k===q;
+    return `<g data-tecla="${k}"${qb?' data-quebrada="1"':""}><rect x="${x}" y="${y}" width="34" height="30" rx="6" fill="${qb?"#c9ced6":/[÷×−+=]/.test(k)?"#ffb74d":"#e8f0ff"}" stroke="#16224a" stroke-width="2"/><text x="${x+17}" y="${y+21}" text-anchor="middle" font-size="16" font-weight="800" fill="${qb?"#8a929c":"#16224a"}">${k}</text>${qb?`<path d="M${x+7} ${y+6} L${x+27} ${y+24} M${x+27} ${y+6} L${x+7} ${y+24}" stroke="#d62839" stroke-width="3" stroke-linecap="round"/>`:""}</g>`}).join("")).join("");
+  return `<svg viewBox="0 0 180 214" role="img" aria-label="calculadora com ${v.visor} no visor${q?`, tecla ${q} quebrada`:""}"><rect x="4" y="4" width="172" height="206" rx="14" fill="#2f3b52" stroke="#16224a" stroke-width="3"/><rect x="14" y="14" width="152" height="44" rx="6" fill="#d9f2d0" stroke="#16224a" stroke-width="2"/><text data-visor x="158" y="46" text-anchor="end" font-size="26" font-weight="800" fill="#16224a" font-family="monospace">${v.visor}</text>${ks}</svg>`;
+}
+function svgTermometro(t){
+  const Y=g=>200-g*4.5,tk=Array.from({length:9},(_,i)=>i*5).map(g=>`<line x1="72" y1="${Y(g)}" x2="${g%10?80:88}" y2="${Y(g)}" stroke="#16224a" stroke-width="2"/>${g%10?"":`<text x="94" y="${Y(g)+4}" font-size="12" font-weight="800" fill="#16224a">${g}</text>`}`).join("");
+  return `<svg viewBox="0 0 140 240" role="img" aria-label="termômetro marcando ${t} graus Celsius"><rect x="48" y="14" width="24" height="196" rx="12" fill="#fff" stroke="#16224a" stroke-width="3"/><circle cx="60" cy="214" r="17" fill="#d62839" stroke="#16224a" stroke-width="3"/><rect data-merc x="54" y="${Y(t)}" width="12" height="${214-Y(t)}" fill="#d62839"/>${tk}<text x="118" y="14" font-size="12" font-weight="800" fill="#16224a">°C</text></svg>`;
+}
+function svgFrasco(ml,max){
+  const Y=g=>200-g/max*180,tk=Array.from({length:max/100+1},(_,i)=>i*100).map(g=>`<line x1="122" y1="${Y(g)}" x2="${g%200?132:138}" y2="${Y(g)}" stroke="#16224a" stroke-width="2"/>${g%200?"":`<text x="142" y="${Y(g)+4}" font-size="11" font-weight="800" fill="#16224a">${g}</text>`}`).join("");
+  return `<svg viewBox="0 0 190 226" role="img" aria-label="frasco com ${ml} mililitros"><rect data-liq x="42" y="${Y(ml)}" width="78" height="${200-Y(ml)}" fill="#ff9f43"/><path d="M40 20 L40 200 Q40 206 46 206 L116 206 Q122 206 122 200 L122 20" fill="none" stroke="#16224a" stroke-width="3.5"/>${tk}<text x="166" y="218" font-size="12" font-weight="800" fill="#16224a">mL</text></svg>`;
+}
+function svgBalanca(g,max){
+  const A=v=>(135+270*v/max)*Math.PI/180,P=(v,r)=>[100+r*Math.cos(A(v)),100+r*Math.sin(A(v))],
+    tk=Array.from({length:max/100+1},(_,i)=>i*100).map(v=>{const a=P(v,74),b=P(v,86),c=P(v,60);return `<line x1="${a[0].toFixed(1)}" y1="${a[1].toFixed(1)}" x2="${b[0].toFixed(1)}" y2="${b[1].toFixed(1)}" stroke="#16224a" stroke-width="2.5"/><text x="${c[0].toFixed(1)}" y="${(c[1]+4).toFixed(1)}" text-anchor="middle" font-size="11" font-weight="800" fill="#16224a">${v}</text>`}).join(""),
+    e=P(g,66);
+  return `<svg viewBox="0 0 200 210" role="img" aria-label="balança marcando ${g} gramas"><circle cx="100" cy="100" r="92" fill="#f4f7ff" stroke="#16224a" stroke-width="4"/>${tk}<line data-ponteiro x1="100" y1="100" x2="${e[0].toFixed(1)}" y2="${e[1].toFixed(1)}" stroke="#d62839" stroke-width="4" stroke-linecap="round"/><circle cx="100" cy="100" r="7" fill="#16224a"/><text x="100" y="192" text-anchor="middle" font-size="14" font-weight="800" fill="#16224a">gramas (g)</text></svg>`;
+}
 function visEstatico(v){
   if(!v)return"";
   if(v.tipo==="figura")return `<div class="visSvg">${svgFigura(v.nome)}</div>`;
@@ -281,6 +302,10 @@ function visEstatico(v){
   if(v.tipo==="regua")return `<div class="visSvg regua">${svgRegua(v.n)}</div>`;
   if(v.tipo==="malha")return `<div class="visSvg malha">${svgMalha(v.cel)}</div>`;
   if(v.tipo==="arranjo")return `<div class="visSvg arranjo">${svgArranjo(v.f,v.c)}</div>`;
+  if(v.tipo==="calc")return `<div class="visSvg calc">${svgCalc(v)}</div>`;
+  if(v.tipo==="termometro")return `<div class="visSvg termo">${svgTermometro(v.t)}</div>`;
+  if(v.tipo==="frasco")return `<div class="visSvg frasco">${svgFrasco(v.ml,v.max)}</div>`;
+  if(v.tipo==="balanca")return `<div class="visSvg balanca">${svgBalanca(v.g,v.max)}</div>`;
   if(v.tipo==="reparte")return `<div class="iguais"><div class="cx">${v.emoji.repeat(v.total)}</div></div><p class="cap">${v.pratos} pratos</p>`;
   return"";
 }

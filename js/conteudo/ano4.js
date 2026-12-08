@@ -18,6 +18,14 @@ FASES.push(
 {id:"a4-multiplicacao",macete:"multiplicar4",ano:4,ordem:8,area:"Números e operações",icone:"✖️",titulo:"Multiplicar",resumo:"Grupos, ×10/100/1000 e por partes",gerador:"multiplicacao4",
  topicos:["Ideias da multiplicação: grupos iguais e organização retangular","Multiplicação por 10, 100 e 1000","Algoritmo, decomposição e problemas com mais de uma etapa"],roteiro:["multN",236,4]},
 {id:"a4-propmult",macete:"propmult4",ano:4,ordem:9,area:"Números e operações",icone:"🧩",titulo:"Propriedades da multiplicação",curto:"Propriedades ×",resumo:"Comutativa, associativa e distributiva",gerador:"propmult4",
- topicos:["Propriedades comutativa, associativa e distributiva","Elemento neutro e multiplicação por zero","Expressões numéricas e valor desconhecido"],roteiro:["propmult4",7,12]}
+ topicos:["Propriedades comutativa, associativa e distributiva","Elemento neutro e multiplicação por zero","Expressões numéricas e valor desconhecido"],roteiro:["propmult4",7,12]},
+{id:"a4-divisao",macete:"dividir4",ano:4,ordem:10,area:"Números e operações",icone:"➗",titulo:"Dividir",resumo:"Repartir, quantas vezes cabe e resto",gerador:"divisao4",
+ topicos:["Ideias da divisão: repartir em partes iguais e quantas vezes cabe","Divisões exatas e não exatas: quociente e resto","Algoritmo da divisão e verificação pela multiplicação"],roteiro:["divN",156,4]},
+{id:"a4-multdiv",macete:"multdiv4",ano:4,ordem:11,area:"Números e operações",icone:"🧮",titulo:"Multiplicar e dividir",curto:"Mult. e div.",resumo:"Operações inversas e calculadora",gerador:"multdiv4",
+ topicos:["Multiplicação e divisão como operações inversas","Uso da calculadora: conferir resultados e estimar","Expressões numéricas com as quatro operações"],roteiro:["multdiv4",24,15]},
+{id:"a4-massacap",macete:"massacap4",ano:4,ordem:12,area:"Grandezas e Medidas",icone:"⚖️",titulo:"Massa e capacidade",curto:"Massa e cap.",resumo:"kg, g, t, L e mL: medir e converter",gerador:"massacap4",
+ topicos:["Unidades de massa: tonelada, quilograma, grama e miligrama","Unidades de capacidade: litro e mililitro","Transformações entre unidades e problemas com medidas"],roteiro:["massacap4",2,300]},
+{id:"a4-tempo",macete:"tempotemp4",ano:4,ordem:13,area:"Grandezas e Medidas",icone:"⏰",titulo:"Tempo e temperatura",curto:"Tempo e temp.",resumo:"Horas, minutos, calendário e °C",gerador:"tempotemp4",
+ topicos:["Horas, minutos e segundos: leitura e transformações","Calendário: dias, semanas, meses e anos","Temperatura em graus Celsius: leitura do termômetro e variações"],roteiro:["tempo4",2,15]}
 );
-EM_BREVE[4]=["Dividir","Multiplicar e dividir","Massa e capacidade","Tempo e temperatura","Frações","Fração de uma quantidade","Retas e ângulos","Figuras planas","Sólidos geométricos","Localização e simetria","Decimais e dinheiro","Padrões e múltiplos","Tabelas e gráficos","Acaso e possibilidades"];
+EM_BREVE[4]=["Frações","Fração de uma quantidade","Retas e ângulos","Figuras planas","Sólidos geométricos","Localização e simetria","Decimais e dinheiro","Padrões e múltiplos","Tabelas e gráficos","Acaso e possibilidades"];

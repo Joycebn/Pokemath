@@ -168,6 +168,7 @@ nav button{padding:10px 1px;font-size:.7rem}
 .visSvg.regua svg{max-width:300px}
 .visSvg.malha svg{max-width:240px}
 .visSvg.arranjo svg{max-width:240px}
+.visSvg.calc svg{max-width:190px}.visSvg.termo svg{max-width:130px}.visSvg.frasco svg{max-width:190px}.visSvg.balanca svg{max-width:210px}
 .pm-quad{position:absolute;background:#ffd23f;border:1.5px solid #c9a227;box-sizing:border-box;z-index:1;transition:background .4s,opacity .4s}
 .pm-quad.pm-borda{background:#ff9f43;border:2.5px solid #16224a}
 .pm-quad.pm-dentro{background:#7bd88f}
