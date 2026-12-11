@@ -254,3 +254,17 @@ Pedido da Joyce (3 pontos) e como ficou:
 - Testar (limpar o cache): 4º ano ▸ a trilha mostra 13 pedras e 10 cadeados; abrir cada uma das 4 fases (Pyri me explica, depois bronze/prata/ouro): Dividir (conta passo a passo), Multiplicar e dividir (calculadora e tecla quebrada), Massa e capacidade (frasco e balança), Tempo e temperatura (termômetro e relógio). A lâmpada 💡 abre o macete da fase.
 - Testes: teste_lote1 670 (o novo conjunto tinha 53 falhas rodando contra a v34), nuvem 199, funcoes 106, regras 25, jogo_antigo 80 — FALHARAM: 0 (lote1 rodado inteiro depois de subir a versão).
 - Sabotagens: 29 (uma por vez, em cópias descartadas), todas pegas (resultados em loteC_v35_sabotagens.txt).
+
+## v36 — Trilha no estilo "mapa de aventura" (referência: mapa do Angry Birds 2), com o habitat de cada lendário
+Decisões da Joyce ("Okay" ao plano, com os padrões recomendados): rolagem vertical; cenários = as ilustrações dela (vulcão e Mar Profundo), e os prompts para os outros anos estão no Projeto; o 3º ano troca as tábuas por pedestais redondos; o JOGAR! abre direto o próximo nível que falta.
+- **Pedestais do habitat** (`botao:"pedestal"` em `js/conteudo/zonas.js`, com `tema` por zona): 3º ano rocha vulcânica com borda de lava; 4º ano coral e concha. Cada pedestal mostra o símbolo, o **número da fase** e **3 medalhas** (Bronze, Prata, Ouro) que acendem quando o nível é concluído; o Ouro vazio mostra a Pokébola (o prêmio do Ouro).
+- **Caminho brilhante** (SVG atrás dos pedestais): curva suave passando por todas as fases; a parte já feita, até a fase atual, brilha.
+- **Fase atual**: o Pyri (ou o companheiro) fica em cima dela, pulando; ao lado, o **marcador** Bronze/Prata/Ouro com o próximo nível piscando; do outro lado, a **carta do macete 💡** (abre o macete da fase). A fase atual é a 1ª não completa do ano escolar da criança.
+- **Névoa** sobre as fases "em breve"; **Pokémon de enfeite** do habitat (Slugma e Magby no vulcão; Wingull e Mantine no mar — só enfeite, precisam de internet para aparecer); **lendário flutuando** no fim da zona (o Pyron agora aparece com a silhueta do Pyri, não mais como um círculo preto).
+- **Topo** da trilha com a ofensiva 🔥 e as moedas 🪙; **botão JOGAR!** grande, fixo à esquerda acima do menu (o "Pyri, me explica" continua à direita). Regras de bloqueio e de tentativas continuam em `abrirNivel`.
+- "Reduzir movimento" desliga todas as animações novas. Zonas 5–9 (ainda sem fases) e a tábua da lista de reserva continuam como estavam.
+- Arquivos: `js/ui/trilha_visual.js`, `css/trilha.css`, `js/conteudo/zonas.js`, `sw.js` (v36), `tests/teste_lote1.js`, `tests/teste_nuvem.js`, `docs/LEIA-ME_LOTE1.md`.
+- Testar (limpar o cache): aba Fases no celular, com ano escolar 3 e 4 — Pyri em cima da fase atual, medalhas nos pedestais, caminho brilhando, névoa nas "em breve", carta 💡, botão JOGAR! (abre o nível que falta), toque no pedestal abre Bronze/Prata/Ouro.
+- O menu de baixo agora fica sempre por cima do mapa (antes, pedestais e enfeites podiam aparecer por cima dele ao rolar).
+- Testes: teste_lote1 688 (o conjunto novo tinha 38 falhas rodando contra a v35; os testes antigos das tábuas e pedras viraram testes de pedestal), nuvem 199, funcoes 106, regras 25, jogo_antigo 80 — FALHARAM: 0.
+- Sabotagens: 23 (uma por vez, em cópias descartadas), todas pegas (resultados em trilha_mapa_v36_sabotagens.txt).

@@ -139,3 +139,82 @@ body.reduzir .circulo.pedra{animation:none}
 .zona.ilus .circulo.tabua .ic{font-size:5.6cqw}
 .zona.ilus .circulo.pedra{width:13cqw;min-width:13cqw;height:10.6cqw}
 .zona.ilus .circulo.pedra .ic{font-size:5.6cqw}
+
+/* ==== MAPA DE AVENTURA (v36): caminho brilhante, pedestais do habitat, Pyri na fase atual, marcador dos níveis, carta do macete, névoa e JOGAR! ==== */
+.zona.mapa{--pd1:#e4e8ef;--pd2:#8f97a6;--pdRim:#fff;--pdLado:#5a6070;--pdGlow:#ffd23f;--cam:#fff3a0;--cam2:#ffb000}
+.zona.mapa .trilhaSvg{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:0}
+.trilhaSvg path{fill:none;stroke-linecap:round;stroke-linejoin:round}
+.trilhaSvg .tBorda{stroke:rgba(10,5,20,.45);stroke-width:4.6}
+.trilhaSvg .tBase{stroke:var(--cam2);stroke-opacity:.45;stroke-width:3.2}
+.trilhaSvg .tPontos{stroke:#fff;stroke-opacity:.55;stroke-width:.55;stroke-dasharray:1.2 1.6}
+.trilhaSvg .tGlow{stroke:var(--cam);stroke-opacity:.9;stroke-width:5}
+.trilhaSvg .tFeito{stroke:var(--cam);stroke-width:3.2}
+.trilhaSvg .tLinha{stroke:#fff;stroke-width:.7}
+.zona.mapa .caminhoI{z-index:1}
+.zona.mapa .decor{position:absolute;transform:translate(-50%,-50%);height:auto;pointer-events:none;z-index:1;filter:drop-shadow(0 .8cqw .6cqw rgba(0,0,0,.45));animation:pm-balanca 3.2s ease-in-out infinite}
+/* o pedestal: alto em elipse (cor do habitat), borda, lateral grossa embaixo e sombra no chão */
+.circulo.pedestal{width:52px;min-width:52px;height:34px;border:3px solid var(--pdRim,#fff);border-radius:50%;padding:0;margin:0;color:#fff;font-size:1.2rem;
+  background:radial-gradient(ellipse at 50% 32%,var(--pd1,#e4e8ef) 0%,var(--pd2,#8f97a6) 78%);
+  box-shadow:0 9px 0 var(--pdLado,#5a6070),0 13px 8px rgba(0,0,0,.5)}
+.circulo.pedestal::before{content:"";position:absolute;inset:-8px -6px -14px;border-radius:50%}
+.circulo.pedestal .ic{position:relative;z-index:1;margin-top:-6%;text-shadow:0 1px 2px rgba(0,0,0,.6)}
+.circulo.pedestal .num{position:absolute;left:50%;bottom:-11px;transform:translateX(-50%);font-weight:900;font-size:.75rem;line-height:1;color:#fff;text-shadow:0 1px 0 rgba(0,0,0,.8),0 0 3px rgba(0,0,0,.7);z-index:1}
+.circulo.pedestal .meds{position:absolute;left:50%;top:-12px;transform:translateX(-50%);display:flex;gap:2px;z-index:2}
+.circulo.pedestal .md,.marcador .md{display:block;width:14px;height:14px;border-radius:50%;background:rgba(10,5,20,.45);border:2px solid rgba(255,255,255,.6);box-sizing:border-box}
+.circulo.pedestal .meds .md.prata{transform:translateY(-3px)}
+.md.on.bronze{background:radial-gradient(circle at 35% 30%,#ffd0a8,#b3683b 70%);border-color:#fff2e6}
+.md.on.prata{background:radial-gradient(circle at 35% 30%,#fff,#aeb4bd 70%);border-color:#fff}
+.md.on.ouro{background:radial-gradient(circle at 35% 30%,#fff6b8,#f3c431 65%,#b07808);border-color:#fff8d0}
+.md.ouro:not(.on){background:linear-gradient(180deg,rgba(227,53,53,.55) 0 44%,rgba(20,20,20,.8) 44% 56%,rgba(255,255,255,.55) 56%)}
+.circulo.pedestal .cad{position:absolute;right:-6px;bottom:-8px;font-size:.8rem;z-index:2}
+.circulo.pedestal .selo{position:absolute;right:-6px;bottom:-8px;width:16px;height:16px;border-radius:50%;background:#2b8a4d;color:#fff;border:2px solid #fff;font-size:.6rem;font-weight:800;display:flex;align-items:center;justify-content:center;z-index:2}
+.circulo.pedestal.disponivel{animation:pm-pdBrilho 1.6s ease-in-out infinite}
+.circulo.pedestal.refazer{--pdGlow:#ff9a3c;animation:pm-pdBrilho 1.6s ease-in-out infinite}
+.circulo.pedestal.concluido{border-color:#ffd23f}
+.circulo.pedestal.bloqueado{filter:grayscale(.8) brightness(.7)}
+.circulo.pedestal.embreve{filter:grayscale(.9) brightness(.75);opacity:.8}
+@keyframes pm-pdBrilho{0%,100%{filter:drop-shadow(0 0 2px var(--pdGlow))}50%{filter:drop-shadow(0 0 9px var(--pdGlow)) drop-shadow(0 0 3px #fff)}}
+/* tamanhos em cqw: crescem e diminuem junto com a imagem da zona */
+.zona.ilus .circulo.pedestal{width:13cqw;min-width:13cqw;height:8.4cqw;border-width:.6cqw;font-size:4.4cqw;box-shadow:0 2.2cqw 0 var(--pdLado),0 3.4cqw 2cqw rgba(0,0,0,.5)}
+.zona.ilus .circulo.pedestal .ic{font-size:4.6cqw}
+.zona.ilus .circulo.pedestal .num{font-size:2.8cqw;bottom:-2.5cqw}
+.zona.ilus .circulo.pedestal .meds{top:-2.6cqw;gap:.4cqw}
+.zona.ilus .md{width:3.4cqw;height:3.4cqw;border-width:.45cqw}
+.zona.ilus .circulo.pedestal .meds .md.prata{transform:translateY(-.8cqw)}
+.zona.ilus .circulo.pedestal .cad{font-size:3cqw;right:-1.4cqw;bottom:-1.8cqw}
+.zona.ilus .circulo.pedestal .selo{width:3.8cqw;height:3.8cqw;font-size:2.3cqw;border-width:.45cqw;right:-1.4cqw;bottom:-1.8cqw}
+/* fase atual: Pyri (ou o companheiro) em cima, marcador Bronze/Prata/Ouro de um lado e a carta do macete do outro */
+.zona.mapa .no.atual{z-index:3}
+.zona.mapa .pyriNo{position:absolute;left:50%;bottom:40%;width:12cqw;height:12cqw;object-fit:contain;transform:translateX(-50%);pointer-events:none;z-index:3;filter:drop-shadow(0 .6cqw .6cqw rgba(0,0,0,.55));animation:pm-pula 1.3s ease-in-out infinite}
+.zona.mapa .marcador{position:absolute;top:50%;transform:translateY(-55%);display:flex;flex-direction:column-reverse;gap:.5cqw;padding:.7cqw;border-radius:2.4cqw;background:rgba(15,10,30,.78);border:.4cqw solid rgba(255,255,255,.5);z-index:3}
+.zona.mapa .marcador.dir{left:calc(100% + 1cqw)}.zona.mapa .marcador.esq{right:calc(100% + 1cqw)}
+.zona.mapa .marcador .md.prox{box-shadow:0 0 0 .5cqw var(--pdGlow);animation:pm-pisca 1.2s ease-in-out infinite}
+.zona.mapa .cartaMac{position:absolute;top:50%;width:6.4cqw;min-width:0;height:8.6cqw;min-height:0;padding:0;margin:0;border-radius:1.2cqw;background:linear-gradient(160deg,#fff,#e8f0ff);border:.5cqw solid #ffd23f;color:#16224a;font-size:4cqw;line-height:1;display:flex;align-items:center;justify-content:center;box-shadow:0 .8cqw 1.4cqw rgba(0,0,0,.5);z-index:3;animation:pm-carta 2.4s ease-in-out infinite}
+.zona.mapa .cartaMac::before{content:"";position:absolute;inset:-2.5cqw}
+.zona.mapa .cartaMac.dir{left:calc(100% + 1.4cqw);transform:translateY(-60%) rotate(8deg)}.zona.mapa .cartaMac.esq{right:calc(100% + 1.4cqw);transform:translateY(-60%) rotate(-8deg)}
+/* névoa sobre as fases "em breve" */
+.zona.mapa .no.breve .nuvem{position:absolute;left:50%;top:45%;width:24cqw;height:15cqw;transform:translate(-50%,-50%);pointer-events:none;z-index:2;opacity:.82;
+  background:radial-gradient(closest-side at 30% 60%,rgba(255,255,255,.95),rgba(255,255,255,0)),radial-gradient(closest-side at 62% 42%,rgba(235,242,255,.95),rgba(235,242,255,0)),radial-gradient(closest-side at 75% 68%,rgba(255,255,255,.9),rgba(255,255,255,0));animation:pm-nevoa 6s ease-in-out infinite}
+/* o lendário do ano no fim da zona (como o "chefe" do mapa): flutua; fica em silhueta até completar o ano */
+.zona.mapa .portal{top:5.5%;flex-direction:column;gap:.6cqw;width:auto;max-width:70%;background:none;padding:0;text-align:center;pointer-events:none}
+.zona.mapa .portal .sil{width:24cqw;height:24cqw;animation:pm-voa 4s ease-in-out infinite}
+.zona.mapa .portal span{background:rgba(15,10,30,.78);border-radius:2.6cqw;padding:1cqw 2.4cqw;font-size:3.2cqw;line-height:1.2}
+.zona.mapa h2{font-size:4.2cqw}
+/* topo (ofensiva e moedas) e o botão grande JOGAR! */
+.hudTrilha{margin-bottom:8px}
+.jogarEspaco{height:70px}
+.jogar{position:fixed;left:12px;bottom:66px;z-index:31;min-width:150px;height:58px;padding:0 22px;border-radius:30px;font-family:'Baloo 2',sans-serif;font-size:1.65rem;font-weight:800;letter-spacing:.5px;color:#fff;
+  background:linear-gradient(180deg,#ffb53b,#f07c12);border:4px solid #fff3d6;box-shadow:0 6px 0 #a4500a,0 9px 14px rgba(0,0,0,.5);text-shadow:0 2px 0 rgba(120,50,0,.7);animation:pm-jogar 1.8s ease-in-out infinite}
+.jogar:active{transform:translateY(4px);box-shadow:0 2px 0 #a4500a,0 4px 8px rgba(0,0,0,.5)}
+.jogar:focus-visible,.zona.mapa .cartaMac:focus-visible{outline:4px solid #fff;outline-offset:3px}
+@keyframes pm-pula{0%,100%{transform:translateX(-50%) translateY(0)}50%{transform:translateX(-50%) translateY(-1.4cqw)}}
+@keyframes pm-pisca{0%,100%{opacity:1}50%{opacity:.55}}
+@keyframes pm-carta{0%,100%{margin-top:0}50%{margin-top:-1cqw}}
+@keyframes pm-nevoa{0%,100%{margin-left:0}50%{margin-left:1.5cqw}}
+@keyframes pm-voa{0%,100%{transform:translateY(0)}50%{transform:translateY(-1.8cqw)}}
+@keyframes pm-balanca{0%,100%{margin-top:0}50%{margin-top:-1cqw}}
+@keyframes pm-jogar{0%,100%{transform:scale(1)}50%{transform:scale(1.05)}}
+body.reduzir .circulo.pedestal,body.reduzir .zona.mapa .pyriNo,body.reduzir .zona.mapa .marcador .md,body.reduzir .zona.mapa .cartaMac,body.reduzir .zona.mapa .nuvem,body.reduzir .zona.mapa .portal .sil,body.reduzir .zona.mapa .decor,body.reduzir .jogar{animation:none}
+@media (prefers-reduced-motion:reduce){.circulo.pedestal,.zona.mapa .pyriNo,.zona.mapa .marcador .md,.zona.mapa .cartaMac,.zona.mapa .nuvem,.zona.mapa .portal .sil,.zona.mapa .decor,.jogar{animation:none}}
+/* o menu de baixo fica sempre por cima do mapa (pedestais, Pyri e enfeites têm z-index próprio) */
+nav{z-index:35}
