@@ -283,8 +283,37 @@ function svgBalanca(g,max){
     e=P(g,66);
   return `<svg viewBox="0 0 200 210" role="img" aria-label="balança marcando ${g} gramas"><circle cx="100" cy="100" r="92" fill="#f4f7ff" stroke="#16224a" stroke-width="4"/>${tk}<line data-ponteiro x1="100" y1="100" x2="${e[0].toFixed(1)}" y2="${e[1].toFixed(1)}" stroke="#d62839" stroke-width="4" stroke-linecap="round"/><circle cx="100" cy="100" r="7" fill="#16224a"/><text x="100" y="192" text-anchor="middle" font-size="14" font-weight="800" fill="#16224a">gramas (g)</text></svg>`;
 }
+/* ---------- Frações (v39): fração "em pé" e desenhos (pizza, barra, reta de 0 a 1, grupos) ---------- */
+/* "3/4" → 3 em cima, traço, 4 embaixo (só para mostrar; a resposta continua um número: n × 100 + d) */
+const fracHtml=t=>String(t).replace(/(\d+)\/(\d+)/g,'<span class="fr" aria-label="$1 sobre $2"><span>$1</span><span>$2</span></span>');
+const fracCod=(n,d)=>n*100+d,fracTxt=c=>`${Math.floor(c/100)}/${c%100}`;
+/* fatias da pizza: pesos iguais (ou diferentes, para "não são partes iguais"); pintadas = as primeiras n; comidas = as últimas (pontilhadas) */
+function svgPizza(d,n,o){
+  o=o||{};const R=o.r||80,C=R+8,pes=o.desiguais||Array(d).fill(1),tot=pes.reduce((a,b)=>a+b,0),pt=a=>[C+R*Math.sin(a),C-R*Math.cos(a)];let ac=0;
+  const fat=pes.map((w,i)=>{const a0=ac/tot*2*Math.PI;ac+=w;const a1=ac/tot*2*Math.PI,[x0,y0]=pt(a0),[x1,y1]=pt(a1),lg=a1-a0>Math.PI?1:0,com=o.comidas&&i>=d-o.comidas;
+    return d===1?`<circle data-fatia="0" data-pintada="${n>0?1:0}" cx="${C}" cy="${C}" r="${R}" fill="${n>0?"#ffb74d":"#fde7c2"}" stroke="#8a4b12" stroke-width="3"/>`
+      :`<path data-fatia="${i}" data-pintada="${i<n?1:0}"${com?' data-comida="1"':""} d="M${C} ${C} L${x0.toFixed(1)} ${y0.toFixed(1)} A${R} ${R} 0 ${lg} 1 ${x1.toFixed(1)} ${y1.toFixed(1)}Z" fill="${com?"none":i<n?"#ffb74d":"#fde7c2"}" stroke="#8a4b12" stroke-width="3"${com?' stroke-dasharray="6 5"':""}/>`}).join("");
+  return `<svg viewBox="0 0 ${2*C} ${2*C}" role="img" aria-label="pizza ${o.desiguais?"cortada em partes diferentes":`dividida em ${d} partes iguais, ${n} pintadas`}">${fat}${o.risco?`<path d="M14 14L${2*C-14} ${2*C-14}M${2*C-14} 14L14 ${2*C-14}" stroke="#d62839" stroke-width="7" stroke-linecap="round"/>`:""}</svg>`;
+}
+function svgBarraFr(d,n){
+  const W=240,w=W/d;return `<svg viewBox="0 0 ${W+8} 74" role="img" aria-label="barra de chocolate em ${d} partes iguais, ${n} pintadas">${Array.from({length:d},(_,i)=>`<rect data-parte="${i}" data-pintada="${i<n?1:0}" x="${4+i*w}" y="6" width="${w}" height="62" rx="4" fill="${i<n?"#8b5a2b":"#ead7bd"}" stroke="#4a2a12" stroke-width="3"/>`).join("")}</svg>`;
+}
+function svgRetaFr(d,m){
+  const X0=24,X1=276,x=k=>X0+(X1-X0)*k/d;
+  return `<svg viewBox="0 0 300 86" role="img" aria-label="reta de 0 a 1 dividida em ${d} partes iguais, com um ponto marcado"><line x1="${X0}" y1="40" x2="${X1}" y2="40" stroke="#16224a" stroke-width="4" stroke-linecap="round"/>
+  ${Array.from({length:d+1},(_,k)=>`<line data-marca="${k}" x1="${x(k)}" y1="30" x2="${x(k)}" y2="50" stroke="#16224a" stroke-width="${k===0||k===d?4:2.5}"/>`).join("")}
+  <text x="${X0}" y="74" text-anchor="middle" font-size="18" font-weight="800" fill="#16224a">0</text><text x="${X1}" y="74" text-anchor="middle" font-size="18" font-weight="800" fill="#16224a">1</text>
+  <circle data-ponto="${m}" cx="${x(m)}" cy="40" r="9" fill="#d62839" stroke="#fff" stroke-width="3"/><text x="${x(m)}" y="20" text-anchor="middle" font-size="18" font-weight="800" fill="#d62839">?</text></svg>`;
+}
+function htmlGrupos(v){
+  const k=v.total/v.grupos;return `<div class="frGrupos">${Array.from({length:v.grupos},(_,i)=>`<span class="frG${i<(v.destaque||0)?" on":""}" data-grupo="${i}">${v.emoji.repeat(k)}</span>`).join("")}</div>`;
+}
 function visEstatico(v){
   if(!v)return"";
+  if(v.tipo==="pizza")return `<div class="visSvg pizza">${svgPizza(v.d,v.n,v)}</div>`;
+  if(v.tipo==="barraFr")return `<div class="visSvg barraFr">${svgBarraFr(v.d,v.n)}</div>`;
+  if(v.tipo==="retaFr")return `<div class="visSvg retaFr">${svgRetaFr(v.d,v.m)}</div>`;
+  if(v.tipo==="grupos")return htmlGrupos(v);
   if(v.tipo==="figura")return `<div class="visSvg">${svgFigura(v.nome)}</div>`;
   if(v.tipo==="relogio")return `<div class="visSvg relogio">${svgRelogio(v.h,v.m)}</div>`;
   if(v.tipo==="dinheiro")return `<div class="visSvg dinheiro">${svgDinheiro(v.itens)}</div>`;
@@ -315,8 +344,8 @@ function carregarFalaSessao(){
 }
 function htmlRelacionar(ex){
   const L=ex.lig||(ex.lig={sel:null,map:{}}),n=ex.pares.length,tudo=Object.keys(L.map).length===n;
-  const esq=ex.pares.map((p,i)=>`<button class="rel e ${L.sel===i?"sel":""} ${L.map[i]!=null?"lig c"+i:""}" onclick="ligarEsq(${i})">${p.e}</button>`).join("");
-  const dir=ex.direita.map((d,j)=>{const dono=Object.keys(L.map).find(i=>L.map[i]===j);return `<button class="rel d ${dono!=null?"lig c"+dono:""}" onclick="ligarDir(${j})">${d}</button>`}).join("");
+  const esq=ex.pares.map((p,i)=>`<button class="rel e ${L.sel===i?"sel":""} ${L.map[i]!=null?"lig c"+i:""}" onclick="ligarEsq(${i})">${ex.fr?fracHtml(p.e):p.e}</button>`).join("");
+  const dir=ex.direita.map((d,j)=>{const dono=Object.keys(L.map).find(i=>L.map[i]===j);return `<button class="rel d ${dono!=null?"lig c"+dono:""}" onclick="ligarDir(${j})">${ex.fr?fracHtml(d):d}</button>`}).join("");
   return `<div class="relGrid"><div class="relCol">${esq}</div><div class="relCol">${dir}</div></div><p class="relDica">${ex.relDica||"Toque numa conta e depois no resultado dela."}</p><button class="grande" ${tudo?"":"disabled"} onclick="verificarLig()">Verificar</button>`;
 }
 function ligarEsq(i){const s=FS.ses;if(!s||s.estado!=="pergunta")return;const L=s.fila[0].lig;L.sel=L.sel===i?null:i;render()}
@@ -349,7 +378,7 @@ const PRECO_DICA=3;
 function dicaTextoResp(ex){
   const base=ex.dica||"Pense com calma, passo a passo.";
   const n=ex.resposta!=null?String(ex.resposta).length:0;
-  const ini=ex.tipo==="escolha"?"Tirei 2 opções que não são a resposta. ":ex.tipo==="relacionar"?"Já liguei um par certo para você. ":ex.tipo==="ordenar"?"Já coloquei o próximo número da ordem certa na fila. ":ex.din?"Escreva em reais, com vírgula e dois algarismos depois dela (reais, vírgula, centavos). ":`A resposta tem ${n} ${n===1?"algarismo":"algarismos"}. `;
+  const ini=ex.tipo==="escolha"?"Tirei 2 opções que não são a resposta. ":ex.tipo==="relacionar"?"Já liguei um par certo para você. ":ex.tipo==="ordenar"?"Já coloquei o próximo número da ordem certa na fila. ":ex.frac?"Escreva a fração: em cima, quantas partes pegamos; embaixo, o todo (em quantas partes iguais foi dividido). ":ex.din?"Escreva em reais, com vírgula e dois algarismos depois dela (reais, vírgula, centavos). ":`A resposta tem ${n} ${n===1?"algarismo":"algarismos"}. `;
   return ini+base;
 }
 function aplicarDicaResp(ex){
@@ -374,20 +403,23 @@ function htmlDicaMoeda(ex){
 }
 function htmlResposta(ex){
   if(ex.tipo==="ordenar")return htmlOrdenar(ex);
-  if(ex.tipo==="escolha")return `<div class="ops">${ex.opcoes.map(o=>`<button class="op" ${(ex.elim||[]).includes(o)?"disabled":""} onclick="responderFase(${o})">${(ex.rotulos&&ex.rotulos[o])||o}</button>`).join("")}</div>`;
+  if(ex.tipo==="escolha")return `<div class="ops">${ex.opcoes.map(o=>`<button class="op" ${(ex.elim||[]).includes(o)?"disabled":""} onclick="responderFase(${o})">${ex.fr?fracHtml((ex.rotulos&&ex.rotulos[o])||o):(ex.rotulos&&ex.rotulos[o])||o}</button>`).join("")}</div>`;
   if(ex.tipo==="relacionar")return htmlRelacionar(ex);
+  if(ex.frac)return `<div class="frResp"><input id="resp-n" type="number" inputmode="numeric" autocomplete="off" aria-label="Número de cima (partes que pegamos)"><i></i><input id="resp-d" type="number" inputmode="numeric" autocomplete="off" aria-label="Número de baixo (o todo: em quantas partes)" onkeydown="if(event.key==='Enter')responderFase(lerFracResp())"></div><button class="grande" onclick="responderFase(lerFracResp())">${ex.tipo==="lacuna"?"Completar":"Verificar"}</button>`;
   if(ex.din)return `<div class="dinResp">${ex.tipo==="lacuna"?"":`<span class="dinRs">R$</span>`}<input id="resp" type="text" inputmode="decimal" autocomplete="off" placeholder="0,00" aria-label="${ex.tipo==="lacuna"?"Valor que falta, em reais, com vírgula":"Sua resposta, em reais, com vírgula"}" onkeydown="if(event.key==='Enter')responderFase($('#resp').value)"></div><button class="grande" onclick="responderFase($('#resp').value)">${ex.tipo==="lacuna"?"Completar":"Verificar"}</button>`;
   return `<input id="resp" type="number" inputmode="numeric" autocomplete="off" aria-label="${ex.tipo==="lacuna"?"Número que falta":"Sua resposta"}" onkeydown="if(event.key==='Enter')responderFase($('#resp').value)"><button class="grande" onclick="responderFase($('#resp').value)">${ex.tipo==="lacuna"?"Completar":"Verificar"}</button>`;
 }
+/* as duas caixinhas da fração: devolve n × 100 + d (ou "" se faltar uma) */
+function lerFracResp(){const n=($("#resp-n")||{}).value,d=($("#resp-d")||{}).value;if(n===""||d===""||n==null||d==null)return"";return fracCod(+n,+d)}
 function htmlExerc(){
   const s=FS.ses,ex=s.fila[0],pct=Math.round(s.feitas/s.total*100);
   const vidas=`<span class="vidas" aria-label="${s.vidas} vidas">${"❤️".repeat(s.vidas)}${"🖤".repeat(VIDAS_NIVEL-s.vidas)}</span>`;
   const resp=s.estado==="pergunta"?htmlDicaMoeda(ex)+htmlResposta(ex):"";
   const dica=s.estado==="pergunta"?botaoLampada("abrirLampadaFase()"):"";
-  const certa=ex.respTxt||ex.resposta;
+  const certa=ex.fr?fracHtml(ex.respTxt||ex.resposta):ex.respTxt||ex.resposta;
   const fb=s.estado==="certo"?`<div class="fb ok">${s.msg}<button class="grande" onclick="continuarSessao()">Continuar</button></div>`
     :s.estado==="errado"?`<div class="fb err"><b>Você perdeu uma vida.</b> ${s.vidas>0?`Ainda tem ${s.vidas} ${s.vidas===1?"vida":"vidas"}!`:"Acabaram as vidas."}<br>A resposta certa é <b>${certa}</b>.<br>${ex.erro}<button class="grande" onclick="continuarSessao()">Continuar</button></div>`:"";
-  const enun=ex.tipo==="lacuna"?ex.enunciado.replace("___",`<span class="lacuna">?</span>`):ex.enunciado;
+  const enun0=ex.fr?fracHtml(ex.enunciado):ex.enunciado,enun=ex.tipo==="lacuna"?enun0.replace("___",`<span class="lacuna">?</span>`):enun0;
   return `<div class="faseTop"><button class="lin" onclick="voltarTrilha()">✕ Sair</button><b>${s.fase.icone} ${s.fase.titulo} · ${ICN[s.nivel]} ${NOME_N[s.nivel]}</b>${vidas}</div>
   ${s.nivel!=="ouro"?`<button class="lin pm-expl" onclick="voltarExplicacao()">📖 Explicação</button>`:""}
   <div class="barra"><i style="width:${pct}%"></i></div>

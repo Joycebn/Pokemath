@@ -26,6 +26,10 @@ FASES.push(
 {id:"a4-massacap",macete:"massacap4",ano:4,ordem:12,area:"Grandezas e Medidas",icone:"⚖️",titulo:"Massa e capacidade",curto:"Massa e cap.",resumo:"kg, g, t, L e mL: medir e converter",gerador:"massacap4",
  topicos:["Unidades de massa: tonelada, quilograma, grama e miligrama","Unidades de capacidade: litro e mililitro","Transformações entre unidades e problemas com medidas"],roteiro:["massacap4",2,300]},
 {id:"a4-tempo",macete:"tempotemp4",ano:4,ordem:13,area:"Grandezas e Medidas",icone:"⏰",titulo:"Tempo e temperatura",curto:"Tempo e temp.",resumo:"Horas, minutos, calendário e °C",gerador:"tempotemp4",
- topicos:["Horas, minutos e segundos: leitura e transformações","Calendário: dias, semanas, meses e anos","Temperatura em graus Celsius: leitura do termômetro e variações"],roteiro:["tempo4",2,15]}
+ topicos:["Horas, minutos e segundos: leitura e transformações","Calendário: dias, semanas, meses e anos","Temperatura em graus Celsius: leitura do termômetro e variações"],roteiro:["tempo4",2,15]},
+{id:"a4-fracoes",macete:"fracoes4",ano:4,ordem:14,area:"Números e operações",icone:"🍕",titulo:"Frações",curto:"Frações",resumo:"O todo embaixo, as partes pegas em cima",gerador:"fracoes4",
+ topicos:["Partes iguais de um todo: numerador e denominador","Leitura de frações e frações na reta numérica","Comparar frações com o mesmo denominador ou o mesmo numerador"],roteiro:["frac4",3,4]},
+{id:"a4-fracq",macete:"fracq4",ano:4,ordem:15,area:"Números e operações",icone:"🍬",titulo:"Fração de uma quantidade",curto:"Fração de qtd.",resumo:"3/4 de 20: divide pelo de baixo, multiplica pelo de cima",gerador:"fracq4",
+ topicos:["Fração unitária de uma quantidade (1/2, 1/3, 1/4)","Fração não unitária de uma quantidade (3/4 de 20)","Problemas: quanto sobrou e o caminho de volta"],roteiro:["fracq4",3,4,20]}
 );
-EM_BREVE[4]=["Frações","Fração de uma quantidade","Retas e ângulos","Figuras planas","Sólidos geométricos","Localização e simetria","Decimais e dinheiro","Padrões e múltiplos","Tabelas e gráficos","Acaso e possibilidades"];
+EM_BREVE[4]=["Retas e ângulos","Figuras planas","Sólidos geométricos","Localização e simetria","Decimais e dinheiro","Padrões e múltiplos","Tabelas e gráficos","Acaso e possibilidades"];

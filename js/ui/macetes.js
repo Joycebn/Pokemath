@@ -59,7 +59,7 @@ function abrirMacetesFase(id){const f=FASES.find(x=>x.id===id),l=macetesDaFase(f
 let MAC_VOLTA="estudar";
 function corpoMacete(m){
   const frase=m.partes?`<p class="macFrase">${macFraseHtml(m)}</p><p class="macUni">${m.partes.map(p=>`<span>${p.u}</span>`).join(" › ")}</p>`:`<p class="macFrase"><b>${m.resumo}</b></p>`;
-  return frase+`<p>${m.explicacao}</p>`+(m.quadros?quadrosMacete(m):"");
+  return frase+`<p>${m.explicacao}</p>`+(m.visual?visEstatico(m.visual):"")+(m.quadros?quadrosMacete(m):"");
 }
 /* quadros de transformação (massa, capacidade): a frase em cima, o prefixo e a unidade de cada casa; × 10 para a direita */
 const FRASE_Q=["K","H","DA","M","D","C","M"],PREF_Q=["quilo","hecto","deca","meio","deci","centi","mili"];
@@ -80,7 +80,7 @@ function macTela(){
     MAC.sel=[];
     corpo=`<p>${q.texto}</p><p class="macSeq" id="mac-seq">&nbsp;</p><div class="chips">${embaralhar(q.ordem).map(p=>`<button class="chip" data-p="${p}" onclick="macChip(this)">${p}</button>`).join("")}</div>`;
   }else{
-    corpo=`<div class="${q.tipo==="escolha"?"enun":"conta"}">${q.texto}</div>${visEstatico(q.visual)}<div class="ops">${q.opcoes.map(o=>`<button class="op mop" data-v="${o}" onclick="macOp(this)">${o}</button>`).join("")}</div>`;
+    corpo=`<div class="${q.tipo==="escolha"?"enun":"conta"}">${fracHtml(q.texto)}</div>${visEstatico(q.visual)}<div class="ops">${q.opcoes.map(o=>`<button class="op mop" data-v="${o}" onclick="macOp(this)">${/^\d+\/\d+$/.test(String(o))?fracHtml(o):o}</button>`).join("")}</div>`;
   }
   app.innerHTML=`<div class="info"><div class="topq"><span>${MAC.i+1} de ${MAC.qs.length}</span><span>${m.icone} ${m.titulo}</span></div><div class="barra"><i style="width:${MAC.i/MAC.qs.length*100}%"></i></div></div><div class="tela">${corpo}<div id="mac-fb"></div></div><button class="sec" onclick="abrirMacete('${m.id}')">Sair</button>`;
 }
