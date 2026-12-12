@@ -30,6 +30,14 @@ FASES.push(
 {id:"a4-fracoes",macete:"fracoes4",ano:4,ordem:14,area:"Números e operações",icone:"🍕",titulo:"Frações",curto:"Frações",resumo:"O todo embaixo, as partes pegas em cima",gerador:"fracoes4",
  topicos:["Partes iguais de um todo: numerador e denominador","Leitura de frações e frações na reta numérica","Comparar frações com o mesmo denominador ou o mesmo numerador"],roteiro:["frac4",3,4]},
 {id:"a4-fracq",macete:"fracq4",ano:4,ordem:15,area:"Números e operações",icone:"🍬",titulo:"Fração de uma quantidade",curto:"Fração de qtd.",resumo:"3/4 de 20: divide pelo de baixo, multiplica pelo de cima",gerador:"fracq4",
- topicos:["Fração unitária de uma quantidade (1/2, 1/3, 1/4)","Fração não unitária de uma quantidade (3/4 de 20)","Problemas: quanto sobrou e o caminho de volta"],roteiro:["fracq4",3,4,20]}
+ topicos:["Fração unitária de uma quantidade (1/2, 1/3, 1/4)","Fração não unitária de uma quantidade (3/4 de 20)","Problemas: quanto sobrou e o caminho de volta"],roteiro:["fracq4",3,4,20]},
+{id:"a4-retas",macete:"retas4",ano:4,ordem:16,area:"Geometria",icone:"📐",titulo:"Retas e ângulos",curto:"Retas e âng.",resumo:"Segmento, reta, paralelas e o canto do caderno",gerador:"retas4",
+ topicos:["Ponto, segmento, reta e semirreta","Retas paralelas e perpendiculares","Ângulo como giro: reto, agudo e obtuso; quartos de volta"],roteiro:["retas4"]},
+{id:"a4-figuras",macete:"figuras4",ano:4,ordem:17,area:"Geometria",icone:"🔷",titulo:"Figuras planas",curto:"Figuras planas",resumo:"Polígonos, lados, vértices, triângulos e quadriláteros",gerador:"figuras4",
+ topicos:["Polígonos: figuras fechadas com lados retos; lados e vértices","Nomes pelo número de lados","Triângulos pelos lados e quadriláteros (quadrado, retângulo, losango, trapézio)"],roteiro:["figuras4"]},
+{id:"a4-solidos",macete:"solidos4",ano:4,ordem:18,area:"Geometria",icone:"🧊",titulo:"Sólidos geométricos",curto:"Sólidos",resumo:"Faces, arestas, vértices, prismas e pirâmides",gerador:"solidos4",
+ topicos:["Corpos redondos e poliedros (rola ou não rola)","Faces, arestas e vértices; prismas e pirâmides","Planificações"],roteiro:["solidos4"]},
+{id:"a4-local",macete:"local4",ano:4,ordem:19,area:"Geometria",icone:"🗺️",titulo:"Localização e simetria",curto:"Local. e simetria",resumo:"Malha com letra e número, trajetos e eixo de simetria",gerador:"local4",
+ topicos:["Localização na malha (letra e número)","Trajetos e giros à direita e à esquerda","Eixo de simetria e figuras simétricas"],roteiro:["local4"]}
 );
-EM_BREVE[4]=["Retas e ângulos","Figuras planas","Sólidos geométricos","Localização e simetria","Decimais e dinheiro","Padrões e múltiplos","Tabelas e gráficos","Acaso e possibilidades"];
+EM_BREVE[4]=["Decimais e dinheiro","Padrões e múltiplos","Tabelas e gráficos","Acaso e possibilidades"];
