@@ -244,3 +244,11 @@ nav button{padding:10px 1px;font-size:.7rem}
 .pm-lado{position:absolute;background:#e8821c;border-radius:3px;z-index:3}
 .pm-lbl{font-weight:800;color:#16224a;font-size:1rem;text-align:center}
 .fTxt b{font-size:1.25rem;line-height:1.15}
+/* ---- conta armada (v37): algarismos grandes; vermelho = o da vez, azul = o que acabou de ser escrito, cinza = já usado ---- */
+.pm-ca{font-size:1.75rem;color:#16224a;transition:color .35s}
+.pm-ca.vm{color:#e53935}.pm-ca.az{color:#1e63d6}.pm-ca.cz{color:#9aa3b5}
+.pm-ca.pq{font-size:1.05rem}
+.pm-ln{background:#16224a;border-radius:2px}
+.pm-tab{font-size:.8rem;font-weight:800;color:#5b6478;justify-content:flex-start;padding-left:6px;border-radius:6px;transition:color .3s,background .3s}
+.pm-tab.az{color:#1e63d6;background:rgba(30,99,214,.14)}.pm-tab.vm{color:#e53935;text-decoration:line-through}
+.pm-casaL{font-size:.7rem;color:#5b6478}
