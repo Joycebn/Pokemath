@@ -218,3 +218,9 @@ body.reduzir .circulo.pedestal,body.reduzir .zona.mapa .pyriNo,body.reduzir .zon
 @media (prefers-reduced-motion:reduce){.circulo.pedestal,.zona.mapa .pyriNo,.zona.mapa .marcador .md,.zona.mapa .cartaMac,.zona.mapa .nuvem,.zona.mapa .portal .sil,.zona.mapa .decor,.jogar{animation:none}}
 /* o menu de baixo fica sempre por cima do mapa (pedestais, Pyri e enfeites têm z-index próprio) */
 nav{z-index:35}
+/* quadros de transformação nos macetes (massa e capacidade) */
+.macQuadro{margin:10px 0;text-align:center}.macQuadro table{width:100%;border-collapse:collapse;margin:4px 0;table-layout:fixed}
+.macQuadro td{border:1px solid rgba(255,255,255,.35);padding:4px 0;font-weight:800;font-size:.85rem}
+.macQuadro .fr td{color:#ffd23f;font-size:1rem}.macQuadro .pf td{font-size:.62rem;font-weight:700;opacity:.85}
+.macQuadro .un td{background:rgba(255,255,255,.12)}.macQuadro .un td.meio{background:#ffd23f;color:#16224a}
+.macQuadro small{opacity:.8;font-size:.72rem}

@@ -3,7 +3,7 @@
    - divN(a, b): CONTA ARMADA na chave (v37), passo a passo com o número da vez colorido: não dá/agora sim, tabuada do divisor ao lado, quanto cabe, multiplica, subtrai, baixa e prova real.
    - multN(a, b): CONTA EM PÉ (v37; antes ficava em explicacao4b.js): estimativa, unidade embaixo de unidade, casa por casa com o vai-um colorido, conferência pela divisão.
    - multdiv4(a, b): multiplicar e dividir se desfazem; calculadora desenhada (estimar, digitar, comparar o visor, conferir pela inversa) e a ordem das contas.
-   - massacap4(kg, g): t, kg, g, mg e L, mL — converter (× 1000 ou ÷ 1000), juntar partes e usar a mesma unidade.
+   - massacap4(kg, g): (v38) por que a frase Katia Herdou DA Mãe… serve para massa e capacidade, quadro de transformação (× 10 / ÷ 10), kg → g, g → kg, tonelada, L → mL.
    - tempo4(h, min): horas, minutos, segundos, calendário, duração de um filme e termômetro (°C).
    Cada passo dura de 3 a 5 s, com uma ação por vez. */
 const F4C=(PYY,PS)=>({
@@ -171,48 +171,76 @@ Object.assign(ROT,{
       F.regra(R,"Confira com a operação inversa");const C=calc(R);C.vis.textContent=`${p} ÷ ${b}`;
       await F.ir(ctx,R,col("÷"),700);C.t["÷"].classList.add("pm-dest");await ESPERAR4C(ctx,400);await aperta(ctx,R,C,"=",String(a));C.t["÷"].classList.remove("pm-dest");
       C.vis.classList.add("pm-glow");dizer(ctx,`${p} ÷ ${b} = ${a}`);await ESPERAR4C(ctx,800)}));
-    passos.push(P("Numa conta com várias operações, primeiro fazemos × e ÷: 10 + 6 × 5 − 8 ÷ 2 vira 10 + 30 − 4.",5000,async(ctx,R)=>{
+    /* expressões coloridas: × e ÷ têm a mesma força e são feitos NA ORDEM EM QUE APARECEM; depois + e −, também na ordem */
+    const linha=(R,tk,y,cs)=>{const ws=tk.map(t=>t.length*15+10),tot=ws.reduce((x,w)=>x+w,0);let x=Math.round((W-tot)/2);
+      return tk.map((t,i)=>{const e=criar(R.box,t,"pm-ca pm-ex"+(cs&&cs[i]?" "+cs[i]:""),x,y,ws[i],32);x+=ws[i];return e})};
+    const xm=els=>{const a=els[0],b=els[els.length-1];return(a._x+b._x+parseFloat(b.style.width))/2};
+    passos.push(P("Atenção: desfazer não é pular! × e ÷ têm a mesma força. Numa conta seguida, fazemos na ordem em que aparecem: 24 ÷ 4 primeiro.",5000,async(ctx,R)=>{
+      F.regra(R,"× e ÷: na ordem em que aparecem");R.box.innerHTML="";
+      const l1=linha(R,["24","÷","4","×","2"],14,["vm","vm","vm","",""]);await F.ir(ctx,R,xm(l1.slice(0,3)),700);await ESPERAR4C(ctx,500);
+      linha(R,["6","×","2"],62,["az","",""]);F.fim(R,"24 ÷ 4 = 6 (é o primeiro que aparece)",120);dizer(ctx,"24 ÷ 4 = 6");await ESPERAR4C(ctx,700)},{"na ordem em que aparecem":"da esquerda para a direita, como na leitura"}));
+    passos.push(P("Depois 6 × 2 = 12. Se fizesse o × antes, daria 24 ÷ 8 = 3, que está errado. Por isso a ordem em que aparecem importa!",5000,async(ctx,R)=>{
+      F.regra(R,"× e ÷: na ordem em que aparecem");R.box.innerHTML="";
+      linha(R,["24","÷","4","×","2"],14,["cz","cz","cz","cz","cz"]);const l2=linha(R,["6","×","2"],62,["vm","vm","vm"]);await F.ir(ctx,R,xm(l2),700);await ESPERAR4C(ctx,400);
+      linha(R,["12"],110,["az"]);const er=criar(R.box,"24 ÷ (4 × 2) = 24 ÷ 8 = 3 ✗","pm-txt pm-risc pm-errado pm-pop",20,152,260,26);er.style.color="#e53935";
+      F.fim(R,"24 ÷ 4 × 2 = 12 ✔",186);dizer(ctx,"6 × 2 = 12");await ESPERAR4C(ctx,700)}));
+    passos.push(P("Numa conta misturada, primeiro × e ÷, na ordem em que aparecem: 6 × 5 = 30 e depois 8 ÷ 2 = 4.",5000,async(ctx,R)=>{
       F.regra(R,"Primeiro × e ÷, na ordem");R.box.innerHTML="";
-      const l1=F.pil(R,"10 + 6 × 5 − 8 ÷ 2",20,20,260);await F.ir(ctx,R,150,700);await ESPERAR4C(ctx,500);
-      F.pil(R,"10 + 30 − 4",20,70,260);F.fim(R,"× e ÷ vêm antes",126);dizer(ctx,"6 × 5 = 30 e 8 ÷ 2 = 4");await ESPERAR4C(ctx,900)},{"expressão numérica":"uma conta com várias operações"}));
-    passos.push(P("Depois fazemos + e −, da esquerda para a direita: 10 + 30 = 40 e 40 − 4 = 36.",4500,async(ctx,R)=>{
-      F.regra(R,"Depois + e −, da esquerda para a direita");R.box.innerHTML="";
-      F.pil(R,"10 + 30 − 4",20,20,260);await F.ir(ctx,R,100,700);F.pil(R,"40 − 4",20,70,260);await F.ir(ctx,R,200,700);
-      F.fim(R,"10 + 6 × 5 − 8 ÷ 2 = 36",126);dizer(ctx,"= 36");await ESPERAR4C(ctx,800)}));
-    passos.push(P("Guarde: × e ÷ se desfazem; estime antes de usar a calculadora; × e ÷ vêm primeiro.",4500,async(ctx,R)=>{
-      F.regra(R,"As 3 ideias para guardar");F.resumo(ctx,R,["× e ÷ são contas inversas: uma desfaz a outra","Estime antes e compare com o visor","Nas contas misturadas: primeiro × e ÷, depois + e −"]);await ESPERAR4C(ctx,2500)}));
+      const l1=linha(R,["10","+","6","×","5","−","8","÷","2"],14,["","","vm","vm","vm","","","",""]);await F.ir(ctx,R,xm(l1.slice(2,5)),700);await ESPERAR4C(ctx,400);
+      const l2=linha(R,["10","+","30","−","8","÷","2"],62,["","","az","","vm","vm","vm"]);await F.ir(ctx,R,xm(l2.slice(4,7)),700);await ESPERAR4C(ctx,300);
+      linha(R,["10","+","30","−","4"],110,["","","cz","","az"]);F.fim(R,"6 × 5 = 30 · 8 ÷ 2 = 4",160);dizer(ctx,"× e ÷ na ordem");await ESPERAR4C(ctx,600)},{"expressão numérica":"uma conta com várias operações seguidas"}));
+    passos.push(P("Por último + e −, também na ordem em que aparecem: 10 + 30 = 40 e 40 − 4 = 36. Do mesmo jeito, 10 − 4 + 3 = 6 + 3 = 9.",5000,async(ctx,R)=>{
+      F.regra(R,"Depois + e −, na ordem");R.box.innerHTML="";
+      const l1=linha(R,["10","+","30","−","4"],14,["vm","vm","vm","",""]);await F.ir(ctx,R,xm(l1.slice(0,3)),700);
+      const l2=linha(R,["40","−","4"],62,["az","",""]);await ESPERAR4C(ctx,300);l2.forEach(e=>e.classList.add("vm"));await F.ir(ctx,R,xm(l2),700);
+      linha(R,["36"],110,["az"]);criar(R.box,"10 − 4 + 3 = 6 + 3 = 9 (e não 3)","pm-txt pm-pop",10,152,280,26);
+      F.fim(R,"10 + 6 × 5 − 8 ÷ 2 = 36",186);dizer(ctx,"= 36");await ESPERAR4C(ctx,600)}));
+    passos.push(P("Guarde: × e ÷ se desfazem; estime antes; numa conta seguida, × e ÷ na ordem em que aparecem, depois + e − na ordem.",5000,async(ctx,R)=>{
+      F.regra(R,"As 3 ideias para guardar");F.resumo(ctx,R,["× e ÷ são inversas: uma desfaz a outra. Estime e confira","Conta seguida: × e ÷ na ordem em que aparecem","Depois + e −, também na ordem em que aparecem"]);await ESPERAR4C(ctx,2500)}));
     return{montar:montar4c(W,H),passos};
   },
   /* ---------- 2 kg e 300 g; 2 L e 300 mL ---------- */
   massacap4(k,g){
-    const W=300,PS=30,PYY=38,H=250,F=F4C(PYY,PS),tot=k*1000+g,passos=[];
-    passos.push(P("Cada unidade de massa é 1000 vezes menor que a anterior: 1 t = 1000 kg, 1 kg = 1000 g e 1 g = 1000 mg.",5000,async(ctx,R)=>{
-      F.regra(R,"Cada unidade vale 1000 da seguinte");R.box.innerHTML="";F.pyri(R,150);
-      const l=["1 t = 1000 kg","1 kg = 1000 g","1 g = 1000 mg"].map((t,i)=>{const e=F.pil(R,t,-200,20+i*50,200);e.style.opacity="0";return e});
-      for(let i=0;i<3;i++){l[i].style.opacity="";await voarVarios(ctx,[[l[i],50,20+i*50]],800,0);await F.ir(ctx,R,150,600)}
-      dizer(ctx,"× 1000 para a unidade menor");await ESPERAR4C(ctx,600)},{"tonelada":"1000 quilogramas","miligrama":"a milésima parte do grama"}));
-    passos.push(P(`${k} kg em gramas: cada quilograma tem 1000 g, então ${k} × 1000 = ${k*1000} g.`,4500,async(ctx,R)=>{
-      F.regra(R,"Para a unidade menor, multiplique por 1000");R.box.innerHTML="";
-      const gs=[];for(let i=0;i<k;i++)gs.push(F.pil(R,"1000 g",20+i*90,20,80));await F.ir(ctx,R,60,600);
-      F.pil(R,`${k} kg`,100,70,100);await ESPERAR4C(ctx,400);F.fim(R,`${k} × 1000 = ${k*1000} g`,126);dizer(ctx,`${k} kg = ${k*1000} g`);await ESPERAR4C(ctx,800)}));
+    /* v38: quadro de transformação (kg … mg e kL … mL), o porquê da frase e o Pyri andando casa por casa (× 10 para a direita, ÷ 10 para a esquerda) */
+    const W=300,PS=30,PYY=38,H=250,F=F4C(PYY,PS),tot=k*1000+g,passos=[],CW=40,xc=i=>4+i*42,cx=i=>xc(i)+CW/2;
+    const FR=["K","H","DA","M","D","C","M"],PF=["quilo","hecto","deca","meio","deci","centi","mili"],UC=["km","hm","dam","m","dm","cm","mm"],UM=["kg","hg","dag","g","dg","cg","mg"],UL=["kL","hL","daL","L","dL","cL","mL"];
+    const fila=(R,lab,y,cls,h)=>lab.map((t,i)=>criar(R.box,t,"pm-txt pm-qc "+(cls||"")+(i===3&&!cls?" meio":""),xc(i),y,CW,h||28));
+    const tres=R=>{R.box.innerHTML="";R.fr=fila(R,FR,4,"fr",22);R.pf=fila(R,PF,28,"pref",16);R.uc=fila(R,UC,48);R.um=fila(R,UM,82);R.ul=fila(R,UL,116)};
+    const quadro=(R,lab)=>{R.box.innerHTML="";fila(R,FR,4,"fr",22);R.q=fila(R,lab,30,"",32);R.q[3].classList.add("meio");
+      for(let i=0;i<6;i++)criar(R.box,"× 10 →","pm-txt pm-x10",xc(i)+22,66,40,14);for(let i=0;i<6;i++)criar(R.box,"← ÷ 10","pm-txt pm-x10",xc(i)+22,82,40,14);return R.q};
+    const anda=async(ctx,R,de,ate)=>{const d=ate>de?1:-1;R.q[de].classList.add("dest");for(let i=de;i!==ate;i+=d){await F.ir(ctx,R,cx(i+d),700);R.q[i+d].classList.add("acesa")}};
+    passos.push(P("Lembra da frase do comprimento? Katia Herdou DA Mãe Dois Cachorrinhos Muito Mansinhos. Ela serve também para massa e capacidade!",5000,async(ctx,R)=>{
+      F.regra(R,"A frase também serve aqui");R.box.innerHTML="";R.fr=fila(R,FR,4,"fr",22);R.uc=fila(R,UC,48);F.pyri(R,cx(0));
+      for(let i=1;i<7;i++){await F.ir(ctx,R,cx(i),600)}dizer(ctx,"K H DA M D C M");await ESPERAR4C(ctx,400)},{"tonelada":"1000 quilogramas","miligrama":"a milésima parte do grama"}));
+    passos.push(P("Por quê? Cada letra é o começo do nome: quilo, hecto, deca, a unidade do meio, deci, centi e mili.",5000,async(ctx,R)=>{
+      F.regra(R,"Cada letra é o começo do nome");R.box.innerHTML="";R.fr=fila(R,FR,4,"fr",22);R.pf=fila(R,PF,28,"pref",16);R.uc=fila(R,UC,48);
+      await F.ir(ctx,R,cx(0),700);R.pf.forEach(e=>e.classList.add("pm-pop"));await F.ir(ctx,R,cx(6),900);dizer(ctx,"quilo, hecto, deca… deci, centi, mili");await ESPERAR4C(ctx,600)},{"prefixo":"o começo do nome da unidade: quilo, hecto, deca, deci, centi, mili"}));
+    passos.push(P("Só muda a unidade do meio: metro (m), grama (g) ou litro (L). O resto fica igual: km, kg e kL começam todos com quilo.",5000,async(ctx,R)=>{
+      F.regra(R,"Só muda a unidade do meio: m, g ou L");tres(R);await F.ir(ctx,R,cx(3),700);[R.uc[3],R.um[3],R.ul[3]].forEach(e=>e.classList.add("dest"));await ESPERAR4C(ctx,600);
+      await F.ir(ctx,R,cx(0),700);[R.uc[0],R.um[0],R.ul[0]].forEach(e=>e.classList.add("acesa"));F.fim(R,"comprimento · massa · capacidade",160);dizer(ctx,"m · g · L");await ESPERAR4C(ctx,500)}));
+    passos.push(P("Por isso quilo quer dizer 1000 nas três: 1 km = 1000 m, 1 kg = 1000 g e 1 kL = 1000 L. E mili é a milésima parte nas três.",5000,async(ctx,R)=>{
+      F.regra(R,"Quilo = 1000 vezes nas três medidas");tres(R);[R.uc[0],R.um[0],R.ul[0]].forEach(e=>e.classList.add("acesa"));[R.uc[3],R.um[3],R.ul[3]].forEach(e=>e.classList.add("dest"));
+      await F.ir(ctx,R,cx(0),700);F.fim(R,"1 km = 1000 m · 1 kg = 1000 g · 1 kL = 1000 L",156);await ESPERAR4C(ctx,800);await F.ir(ctx,R,cx(6),700);dizer(ctx,"1 g = 1000 mg · 1 L = 1000 mL");await ESPERAR4C(ctx,500)}));
+    passos.push(P("No quadro da massa, cada casa para a direita é × 10, e cada casa para a esquerda é ÷ 10.",4500,async(ctx,R)=>{
+      F.regra(R,"Direita × 10 · esquerda ÷ 10");quadro(R,UM);await F.ir(ctx,R,cx(0),700);await F.ir(ctx,R,cx(6),1200);dizer(ctx,"× 10 em cada casa");await ESPERAR4C(ctx,600)}));
+    passos.push(P(`De kg até g o Pyri anda 3 casas: × 10 × 10 × 10 = × 1000. Então ${k} kg = ${k} × 1000 = ${k*1000} g.`,5000,async(ctx,R)=>{
+      F.regra(R,"3 casas para a direita = × 1000");quadro(R,UM);await F.ir(ctx,R,cx(0),700);await anda(ctx,R,0,3);
+      F.fim(R,`${k} kg = ${k} × 1000 = ${k*1000} g`,110);dizer(ctx,`${k} kg = ${k*1000} g`);await ESPERAR4C(ctx,500)}));
     passos.push(P(`Somando mais ${g} g: ${k*1000} + ${g} = ${tot} g. Para somar, as medidas precisam estar na mesma unidade.`,4500,async(ctx,R)=>{
       F.regra(R,"Some só na mesma unidade");R.box.innerHTML="";
-      const x=F.pil(R,`${k*1000} g`,20,20,110),y=F.pil(R,`${g} g`,170,20,110);await F.ir(ctx,R,75,600);
-      await voarVarios(ctx,[[y,70,20]],1200,0);await F.ir(ctx,R,150,600);F.fim(R,`${k*1000} + ${g} = ${tot} g`,80);dizer(ctx,`${tot} g`);await ESPERAR4C(ctx,800)}));
-    passos.push(P(`Ao contrário, ${tot} g: ${tot} ÷ 1000 dá ${k} kg e sobram ${g} g. Ficamos com ${k} kg e ${g} g.`,4500,async(ctx,R)=>{
-      F.regra(R,"Para a unidade maior, divida por 1000");R.box.innerHTML="";
-      F.pil(R,`${tot} g`,20,20,110);await F.ir(ctx,R,75,600);F.pil(R,`${k} kg`,170,20,50);F.pil(R,`${g} g`,230,20,60);await F.ir(ctx,R,200,600);
-      F.fim(R,`${tot} ÷ 1000 = ${k}, resto ${g}`,80);dizer(ctx,`${k} kg e ${g} g`);await ESPERAR4C(ctx,800)}));
-    passos.push(P("Com a capacidade é igual: 1 L = 1000 mL. Por isso 2 L são 2000 mL, e meio litro são 500 mL.",5000,async(ctx,R)=>{
-      F.regra(R,"1 litro = 1000 mililitros");R.box.innerHTML="";F.pyri(R,60);
-      F.pil(R,"1 L = 1000 mL",20,20,260);await F.ir(ctx,R,150,700);F.pil(R,"2 L = 2 × 1000 = 2000 mL",20,70,260);await ESPERAR4C(ctx,500);
-      F.pil(R,"½ L = 1000 ÷ 2 = 500 mL",20,120,260);dizer(ctx,"1 L = 1000 mL");await ESPERAR4C(ctx,900)},{"capacidade":"quanto cabe num recipiente","mililitro":"a milésima parte do litro"}));
-    passos.push(P(`${k} L e ${g} mL: ${k} × 1000 = ${k*1000} mL, e ${k*1000} + ${g} = ${tot} mL. A conta é a mesma da massa!`,4500,async(ctx,R)=>{
-      F.regra(R,"Mesma ideia: converta e some");R.box.innerHTML="";
-      F.pil(R,`${k} L = ${k*1000} mL`,20,20,260);await F.ir(ctx,R,150,700);F.pil(R,`${k*1000} + ${g} = ${tot} mL`,20,70,260);
-      F.fim(R,`${k} L e ${g} mL = ${tot} mL`,126);dizer(ctx,`${tot} mL`);await ESPERAR4C(ctx,800)}));
-    passos.push(P("Guarde: a unidade menor tem 1000 de cada; × 1000 vai para a menor, ÷ 1000 vai para a maior; some na mesma unidade.",5000,async(ctx,R)=>{
-      F.regra(R,"As 3 ideias para guardar");F.resumo(ctx,R,["1 kg = 1000 g, 1 L = 1000 mL, 1 t = 1000 kg","Para a unidade menor, × 1000; para a maior, ÷ 1000","Só some ou compare na mesma unidade"]);await ESPERAR4C(ctx,2500)}));
+      F.pil(R,`${k*1000} g`,20,20,110);const y=F.pil(R,`${g} g`,170,20,110);await F.ir(ctx,R,75,700);
+      await voarVarios(ctx,[[y,70,64]],1000,0);await F.ir(ctx,R,150,700);F.fim(R,`${k*1000} + ${g} = ${tot} g`,120);dizer(ctx,`${tot} g`);await ESPERAR4C(ctx,500)}));
+    passos.push(P(`Ao contrário, de g até kg são 3 casas para a esquerda: ÷ 1000. ${tot} g = ${k} kg e sobram ${g} g.`,5000,async(ctx,R)=>{
+      F.regra(R,"3 casas para a esquerda = ÷ 1000");quadro(R,UM);await F.ir(ctx,R,cx(3),700);await anda(ctx,R,3,0);
+      F.fim(R,`${tot} ÷ 1000 = ${k}, resto ${g} → ${k} kg e ${g} g`,110);dizer(ctx,`${k} kg e ${g} g`);await ESPERAR4C(ctx,500)}));
+    passos.push(P("A tonelada fica fora do quadro, porque não tem prefixo: é um nome próprio. 1 t = 1000 kg, então 3 t = 3000 kg.",4500,async(ctx,R)=>{
+      F.regra(R,"1 tonelada = 1000 kg");R.box.innerHTML="";const t=F.pil(R,"1 t",20,20,80);await F.ir(ctx,R,60,700);
+      F.pil(R,"= 1000 kg",110,20,170);F.pil(R,"3 t = 3 × 1000 = 3000 kg",20,70,260);F.fim(R,"tonelada: fora do quadro",124);dizer(ctx,"1 t = 1000 kg");await ESPERAR4C(ctx,700)}));
+    passos.push(P(`Na capacidade é igual: de L até mL são 3 casas, × 1000. ${k} L e ${g} mL = ${k*1000} + ${g} = ${tot} mL.`,5000,async(ctx,R)=>{
+      F.regra(R,"Capacidade: o mesmo quadro, com L");quadro(R,UL);await F.ir(ctx,R,cx(3),700);await anda(ctx,R,3,6);
+      F.fim(R,`${k} L e ${g} mL = ${tot} mL`,110);dizer(ctx,`${k} L = ${k*1000} mL`);await ESPERAR4C(ctx,500)},{"capacidade":"quanto cabe num recipiente","mililitro":"a milésima parte do litro"}));
+    passos.push(P("Guarde: a frase serve para m, g e L; cada casa para a direita é × 10; de kg até g e de L até mL são 3 casas, × 1000.",5000,async(ctx,R)=>{
+      F.regra(R,"As 3 ideias para guardar");F.resumo(ctx,R,["A frase serve para m, g e L: só muda o meio","Direita: × 10 em cada casa · esquerda: ÷ 10","kg → g e L → mL: 3 casas, × 1000 · 1 t = 1000 kg"]);await ESPERAR4C(ctx,2500)}));
     return{montar:montar4c(W,H),passos};
   },
   /* ---------- 2 h 15 min; calendário; termômetro ---------- */

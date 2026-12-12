@@ -59,8 +59,11 @@ function abrirMacetesFase(id){const f=FASES.find(x=>x.id===id),l=macetesDaFase(f
 let MAC_VOLTA="estudar";
 function corpoMacete(m){
   const frase=m.partes?`<p class="macFrase">${macFraseHtml(m)}</p><p class="macUni">${m.partes.map(p=>`<span>${p.u}</span>`).join(" › ")}</p>`:`<p class="macFrase"><b>${m.resumo}</b></p>`;
-  return frase+`<p>${m.explicacao}</p>`;
+  return frase+`<p>${m.explicacao}</p>`+(m.quadros?quadrosMacete(m):"");
 }
+/* quadros de transformação (massa, capacidade): a frase em cima, o prefixo e a unidade de cada casa; × 10 para a direita */
+const FRASE_Q=["K","H","DA","M","D","C","M"],PREF_Q=["quilo","hecto","deca","meio","deci","centi","mili"];
+const quadrosMacete=m=>m.quadros.map(q=>`<div class="macQuadro"><b>${q.titulo}</b><table><tr class="fr">${FRASE_Q.map(l=>`<td>${l}</td>`).join("")}</tr><tr class="pf">${PREF_Q.map(l=>`<td>${l}</td>`).join("")}</tr><tr class="un">${q.cab.map((u,i)=>`<td${i===3?' class="meio"':""}>${u}</td>`).join("")}</tr></table><small>→ cada casa: × 10 · ← cada casa: ÷ 10</small></div>`).join("");
 function abrirMacetes(ids){
   fecharFolha();if(!Array.isArray(ids))MAC_VOLTA="estudar";
   const lista=Array.isArray(ids)?MACETES.filter(m=>ids.includes(m.id)):MACETES;

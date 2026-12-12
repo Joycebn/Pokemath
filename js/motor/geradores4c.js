@@ -65,7 +65,7 @@ function montarMultDiv4(d,tipo,nivel){
   const desc=()=>{const b=rnd(3,12),q=rnd(6,25),p=b*q;return Math.random()<.5
     ?{enunciado:`Qual é o valor de ☐? ☐ × ${b} = ${p}`,lac:`Complete: ___ × ${b} = ${p}`,resposta:q,calc:`${p}/${b}`,dica,sim:[b,p,q+1,q-1],erro:`A divisão desfaz a multiplicação: ${p} ÷ ${b} = ${q}.`}
     :{enunciado:`Qual é o valor de ☐? ☐ ÷ ${b} = ${q}`,lac:`Complete: ___ ÷ ${b} = ${q}`,resposta:p,calc:`${q}*${b}`,dica,sim:[q,b,p+b,p-b],erro:`A multiplicação desfaz a divisão: ${q} × ${b} = ${p}.`}};
-  const SX="Resolva primeiro os parênteses; depois as multiplicações e divisões, da esquerda para a direita; por último as somas e subtrações.";
+  const SX="Resolva primeiro os parênteses; depois as multiplicações e divisões, na ordem em que aparecem (da esquerda para a direita); por último as somas e subtrações, também na ordem em que aparecem.";
   const expr=(tx,calc,r,sim,erro)=>({enunciado:`Calcule: ${tx} = ?`,lac:`Complete: ${tx} = ___`,resposta:r,calc,dica:SX,sim,erro});
   const e1=()=>{const e=rnd(2,6),f=rnd(2,9),dd=e*f,b=rnd(2,9),c=rnd(2,9),a=rnd(10,40),r=a+b*c-f;
     return expr(`${a} + ${b} × ${c} − ${dd} ÷ ${e}`,`${a}+${b}*${c}-${dd}/${e}`,r,[(a+b)*c-f,a+b*c-dd,r+f,r-f],`${b} × ${c} = ${b*c} e ${dd} ÷ ${e} = ${f}; então ${a} + ${b*c} − ${f} = ${r}.`)};
@@ -73,6 +73,9 @@ function montarMultDiv4(d,tipo,nivel){
     return expr(`(${a} + ${b}) ÷ ${c} × ${dd}`,`(${a}+${b})/${c}*${dd}`,r,[a+b/c*dd|0,s,r+dd,r-dd],`${a} + ${b} = ${s}; ${s} ÷ ${c} = ${k}; ${k} × ${dd} = ${r}.`)};
   const e3=()=>{const c=rnd(2,6),k=rnd(2,9),a=c*rnd(2,9),b=rnd(2,9),dd=rnd(5,30);while((a*b)%c)return e3();const m=a*b/c,r=m+dd;
     return expr(`${a} × ${b} ÷ ${c} + ${dd}`,`${a}*${b}/${c}+${dd}`,r,[a*b/c*dd|0,a*b+dd,r+dd,m],`${a} × ${b} = ${a*b}; ${a*b} ÷ ${c} = ${m}; ${m} + ${dd} = ${r}.`)};
+  /* × e ÷ têm a mesma força: na ordem em que aparecem (24 ÷ 4 × 2 = 6 × 2 = 12, e não 24 ÷ 8 = 3) */
+  const e4=()=>{const b=rnd(2,6),k=rnd(2,9),a=b*k,c=rnd(2,9),r=k*c,err=a%(b*c)===0?a/(b*c):k+c;
+    return expr(`${a} ÷ ${b} × ${c}`,`${a}/${b}*${c}`,r,[err,k+c,r+c,r-c,a*c],`Na ordem em que aparecem: ${a} ÷ ${b} = ${k} e depois ${k} × ${c} = ${r}. Fazer o × antes (${b} × ${c}) dá errado.`)};
   const caixasP=()=>{for(;;){const c=rnd(2,6),p=rnd(3,9),b=rnd(4,9),k=rnd(2,12),tot=c*p*b;if(tot%k||tot/k<2)continue;
     return{enunciado:`Uma caixa tem ${p} pacotes de ${b} balas. ${c} caixas são repartidas igualmente entre ${k} crianças. Quantas balas cada criança recebe?`,u:"balas",resposta:tot/k,calc:`${c}*${p}*${b}/${k}`,dica:"Descubra o total de balas (multiplicações) e depois reparta em partes iguais (divisão).",sim:[tot,p*b,tot/k+1,tot/k-1],erro:`${c} × ${p} × ${b} = ${tot} balas e ${tot} ÷ ${k} = ${tot/k} para cada criança.`}}};
   const troco=()=>{const n=rnd(2,9),pr=rnd(3,12),nota=umDe([50,100]);if(n*pr>=nota)return troco();return{enunciado:`Ana comprou ${n} cadernos de R$ ${pr} cada e pagou com uma nota de R$ ${nota}. Quantos reais recebeu de troco?`,u:"reais",resposta:nota-n*pr,calc:`${nota}-${n}*${pr}`,dica:"Primeiro calcule quanto custaram os cadernos (multiplicação); depois subtraia do valor pago.",sim:[n*pr,nota,nota-n*pr+pr,nota-n*pr-pr],erro:`${n} × ${pr} = ${n*pr} e ${nota} − ${n*pr} = ${nota-n*pr} de troco.`}};
@@ -90,7 +93,7 @@ function montarMultDiv4(d,tipo,nivel){
   let pool;
   if(nivel==="bronze")pool=[inv1,inv1,fam,falta];
   else if(nivel==="prata")pool=[visorMul,visorDiv,quebrada,quebrada,estimar,desc];
-  else pool=[e1,e2,e3,caixasP,troco];
+  else pool=[e1,e2,e3,e4,e4,caixasP,troco];
   return fecha4(tipo,umDe(pool)());
 }
 

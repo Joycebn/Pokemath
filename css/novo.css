@@ -252,3 +252,8 @@ nav button{padding:10px 1px;font-size:.7rem}
 .pm-tab{font-size:.8rem;font-weight:800;color:#5b6478;justify-content:flex-start;padding-left:6px;border-radius:6px;transition:color .3s,background .3s}
 .pm-tab.az{color:#1e63d6;background:rgba(30,99,214,.14)}.pm-tab.vm{color:#e53935;text-decoration:line-through}
 .pm-casaL{font-size:.7rem;color:#5b6478}
+.pm-ca.pm-ex{font-size:1.35rem}
+.pm-qc{font-size:.85rem;border:1.5px solid #5b6ab3;background:#fff;border-radius:6px;box-sizing:border-box;transition:background .3s,color .3s}
+.pm-qc.meio{background:#ffe680}.pm-qc.pref{border:0;background:none;font-size:.6rem;color:#5b6478}.pm-qc.fr{border:0;background:none;font-size:1rem;color:#d35400}
+.pm-qc.acesa{background:#1e63d6;color:#fff}.pm-qc.dest{background:#e53935;color:#fff}
+.pm-x10{font-size:.68rem;color:#1e63d6;font-weight:800}
