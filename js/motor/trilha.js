@@ -311,6 +311,7 @@ function htmlGrupos(v){
 function visEstatico(v){
   if(!v)return"";
   if(v.tipo==="geo")return `<div class="visSvg geo">${svgGeo4(v)}</div>`;
+  if(v.tipo==="cent")return `<div class="visSvg cent">${svgCent4(v.n)}</div>`;
   if(v.tipo==="pizza")return `<div class="visSvg pizza">${svgPizza(v.d,v.n,v)}</div>`;
   if(v.tipo==="barraFr")return `<div class="visSvg barraFr">${svgBarraFr(v.d,v.n)}</div>`;
   if(v.tipo==="retaFr")return `<div class="visSvg retaFr">${svgRetaFr(v.d,v.m)}</div>`;
@@ -379,7 +380,7 @@ const PRECO_DICA=3;
 function dicaTextoResp(ex){
   const base=ex.dica||"Pense com calma, passo a passo.";
   const n=ex.resposta!=null?String(ex.resposta).length:0;
-  const ini=ex.tipo==="escolha"?"Tirei 2 opções que não são a resposta. ":ex.tipo==="relacionar"?"Já liguei um par certo para você. ":ex.tipo==="ordenar"?"Já coloquei o próximo número da ordem certa na fila. ":ex.frac?"Escreva a fração: em cima, quantas partes pegamos; embaixo, o todo (em quantas partes iguais foi dividido). ":ex.din?"Escreva em reais, com vírgula e dois algarismos depois dela (reais, vírgula, centavos). ":`A resposta tem ${n} ${n===1?"algarismo":"algarismos"}. `;
+  const ini=ex.tipo==="escolha"?"Tirei 2 opções que não são a resposta. ":ex.tipo==="relacionar"?"Já liguei um par certo para você. ":ex.tipo==="ordenar"?"Já coloquei o próximo número da ordem certa na fila. ":ex.dec?"Escreva o número com vírgula: a vírgula separa o inteiro (antes) dos décimos e centésimos (depois). ":ex.frac?"Escreva a fração: em cima, quantas partes pegamos; embaixo, o todo (em quantas partes iguais foi dividido). ":ex.din?"Escreva em reais, com vírgula e dois algarismos depois dela (reais, vírgula, centavos). ":`A resposta tem ${n} ${n===1?"algarismo":"algarismos"}. `;
   return ini+base;
 }
 function aplicarDicaResp(ex){
@@ -407,6 +408,7 @@ function htmlResposta(ex){
   if(ex.tipo==="escolha")return `<div class="ops">${ex.opcoes.map(o=>`<button class="op" ${(ex.elim||[]).includes(o)?"disabled":""} onclick="responderFase(${o})">${ex.fr?fracHtml((ex.rotulos&&ex.rotulos[o])||o):(ex.rotulos&&ex.rotulos[o])||o}</button>`).join("")}</div>`;
   if(ex.tipo==="relacionar")return htmlRelacionar(ex);
   if(ex.frac)return `<div class="frResp"><input id="resp-n" type="number" inputmode="numeric" autocomplete="off" aria-label="Número de cima (partes que pegamos)"><i></i><input id="resp-d" type="number" inputmode="numeric" autocomplete="off" aria-label="Número de baixo (o todo: em quantas partes)" onkeydown="if(event.key==='Enter')responderFase(lerFracResp())"></div><button class="grande" onclick="responderFase(lerFracResp())">${ex.tipo==="lacuna"?"Completar":"Verificar"}</button>`;
+  if(ex.dec)return `<div class="dinResp"><input id="resp" type="text" inputmode="decimal" autocomplete="off" placeholder="0,0" aria-label="${ex.tipo==="lacuna"?"Número decimal que falta, com vírgula":"Sua resposta, com vírgula"}" onkeydown="if(event.key==='Enter')responderFase($('#resp').value)"></div><button class="grande" onclick="responderFase($('#resp').value)">${ex.tipo==="lacuna"?"Completar":"Verificar"}</button>`;
   if(ex.din)return `<div class="dinResp">${ex.tipo==="lacuna"?"":`<span class="dinRs">R$</span>`}<input id="resp" type="text" inputmode="decimal" autocomplete="off" placeholder="0,00" aria-label="${ex.tipo==="lacuna"?"Valor que falta, em reais, com vírgula":"Sua resposta, em reais, com vírgula"}" onkeydown="if(event.key==='Enter')responderFase($('#resp').value)"></div><button class="grande" onclick="responderFase($('#resp').value)">${ex.tipo==="lacuna"?"Completar":"Verificar"}</button>`;
   return `<input id="resp" type="number" inputmode="numeric" autocomplete="off" aria-label="${ex.tipo==="lacuna"?"Número que falta":"Sua resposta"}" onkeydown="if(event.key==='Enter')responderFase($('#resp').value)"><button class="grande" onclick="responderFase($('#resp').value)">${ex.tipo==="lacuna"?"Completar":"Verificar"}</button>`;
 }
@@ -429,7 +431,7 @@ function htmlExerc(){
 }
 function responderFase(v){
   const s=FS.ses;if(!s||s.estado!=="pergunta"||v===""||v==null)return;
-  const ex=s.fila[0],certo=(ex.din&&ex.tipo!=="escolha"?parseDin(v):Number(v))===ex.resposta;      /* dinheiro digitado: 2,30 → 230 centavos */
+  const ex=s.fila[0],certo=((ex.din||ex.dec)&&ex.tipo!=="escolha"?parseDin(v):Number(v))===ex.resposta;      /* dinheiro digitado: 2,30 → 230 centavos */
   if(certo){
     if(!ex.rep){s.acertosPrimeira++;const g=ganhar(S.cfg.moedaAcerto);s.moedas+=g;ganharXP(1);efeito(g>0?"+"+g+" 🪙":"⭐")}
     s.feitas++;conta();bip([660,880]);s.estado="certo";s.msg=`<b>${pick(["Mandou bem!","Isso aí!","Acertou!","Boa, treinadora!"])}</b> `;

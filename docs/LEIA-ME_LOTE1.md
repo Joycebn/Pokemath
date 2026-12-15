@@ -314,3 +314,28 @@ Plano aprovado pela Joyce ("okay"), com os padrões recomendados: ângulos sem g
 - Testar (limpar o cache): 4º ano ▸ trilha com 19 pedestais e 4 na névoa; as 4 fases (📖 + bronze/prata/ouro) e as lâmpadas 💡.
 - Testes: teste_lote1 740 (o conjunto novo tinha 29 falhas rodando contra a v39), nuvem 199, funcoes 106, regras 25, jogo_antigo 80 — FALHARAM: 0.
 - Sabotagens: 22 (uma por vez). 20 pegas de primeira; E7 (marquinha do isósceles errada) e E11 (cone deixando de rolar) escaparam → testes reforçados (as marquinhas são conferidas com o tamanho real dos lados; o 'rola?' precisa mostrar os três corpos redondos) e repetidas: pegas. Resultado: 22 de 22.
+
+## v41 — Lote F do 4º ano: fases 20 a 23 (Decimais e dinheiro, Padrões e múltiplos, Tabelas e gráficos, Acaso e possibilidades) — o 4º ano fica completo
+A Joyce aprovou o plano ("ok") com os padrões recomendados: decimais até os centésimos, digitados com vírgula; tabelas e gráficos só para ler; chance só em palavras; as 4 fases juntas.
+- **4º ano completo:** 23 fases jogáveis e 0 "em breve" (sem névoa no mapa). São **47 macetes** (+ decimais4, padroes4, graficos4, acaso4).
+- **Resposta decimal:** fica guardada em centésimos inteiros (0,25 → 25) com `dec`. A criança digita numa caixa só, com vírgula e sem "R$" (0,3 e 0,30 valem). É lida por `parseDin`, a mesma função do dinheiro, e a dica fala da vírgula. Em escolher, os botões mostram 0,25 etc. Dinheiro continua com `din`, em centavos.
+- **Geradores (`js/motor/geradores4f.js`):**
+  - `decimais4`: décimos (barra de 10), extenso, fração /10, centavos, centésimos (quadro de 100 — novo desenho `svgCent4`, `{tipo:"cent"}`), fração /100, reta de 0 a 1, comparar com a pegadinha 0,5 × 0,45 × 0,07, soma de dinheiro (com vai-um nos centavos), troco, subtração.
+  - `padroes4`: par/ímpar, próximo, termo que falta, regra (+, −, ×), próximo par/ímpar, "qual é múltiplo de…", "é múltiplo?", dias, quantos múltiplos.
+  - `tabgraf4`: tabela, pictograma com legenda (2, 5 ou 10), dupla entrada, colunas, barras, quantos a mais, total do dia, mais capturado. Reaproveita os desenhos do 3º ano.
+  - `acaso4`: certo, possível ou impossível (urna, dado); cores; mais chance; muito e pouco provável; quantas bolinhas para empatar; combinações (roupas, sorvete, lanche); moedas, dados e roleta.
+- **Explicações (`js/motor/explicacao4f.js`):**
+  - `decimais4` (11 passos): barra 3/10 = 0,3; macete "a vírgula separa o inteiro das partes"; quadro 25/100 = 0,25; macete "centavo é o centésimo do real"; reta 0,7; macete "complete com zero" (0,50 > 0,45); e a **conta armada R$ 2,35 + R$ 1,80** casa por casa até R$ 4,15. Na conta: vírgula embaixo de vírgula em vermelho, depois os centésimos, os décimos com o vai-um ("10 décimos viram 1 real") e os reais, com a vírgula descendo. Cores: vermelho = da vez, azul = recém-escrito, cinza = já usado.
+  - `padroes4` (8 passos): o Pyri pula 3, 7, 11, 15 com +4 aceso; próximo 19; o que falta 15; macete "o último algarismo decide"; múltiplos de 3 = tabuada; macetes de 2, 5 e 10.
+  - `graficos4` (8 passos): macete "título → linha e coluna → número"; o Pyri anda pela linha do Pikachu e pela coluna da Terça até o encontro (7); pictograma 4 × 2 = 8; colunas; quantos a mais (30 − 10 = 20); total (4 + 6 + 2 = 12).
+  - `acaso4` (8 passos): certo, impossível e possível na urna; 5 × 2 (muito/pouco provável); 4 × 4 (mesma chance); macete "conte todos os casos" (moeda = 2; duas moedas = 2 × 2 = 4, numa tabela).
+- Arquivos: `js/motor/geradores4f.js`, `js/motor/explicacao4f.js` (novos), `js/motor/trilha.js`, `css/novo.css`, `js/conteudo/ano4.js`, `js/conteudo/macetes4.js`, `index.html`, `sw.js` (v41), `tests/teste_lote1.js`, `tests/teste_nuvem.js`, `docs/LEIA-ME_LOTE1.md`.
+- Testar (limpe o cache):
+  - Abra 4º ano ▸ trilha. Devem aparecer 23 pedestais, nenhum na névoa.
+  - Jogue as 4 fases novas (📖 e Bronze, Prata e Ouro) e abra as lâmpadas 💡.
+  - Em Decimais, digite com vírgula (0,3 / 2,35).
+- Testes:
+  - teste_lote1: 759. O conjunto novo tinha 61 falhas rodando contra a v40.
+  - nuvem: 199; funcoes: 106; regras: 25; jogo_antigo: 80.
+  - Todos com FALHARAM: 0.
+- Sabotagens: 26, uma por vez. Todas foram pegas de primeira (26 de 26).

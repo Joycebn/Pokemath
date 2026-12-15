@@ -38,6 +38,14 @@ FASES.push(
 {id:"a4-solidos",macete:"solidos4",ano:4,ordem:18,area:"Geometria",icone:"🧊",titulo:"Sólidos geométricos",curto:"Sólidos",resumo:"Faces, arestas, vértices, prismas e pirâmides",gerador:"solidos4",
  topicos:["Corpos redondos e poliedros (rola ou não rola)","Faces, arestas e vértices; prismas e pirâmides","Planificações"],roteiro:["solidos4"]},
 {id:"a4-local",macete:"local4",ano:4,ordem:19,area:"Geometria",icone:"🗺️",titulo:"Localização e simetria",curto:"Local. e simetria",resumo:"Malha com letra e número, trajetos e eixo de simetria",gerador:"local4",
- topicos:["Localização na malha (letra e número)","Trajetos e giros à direita e à esquerda","Eixo de simetria e figuras simétricas"],roteiro:["local4"]}
+ topicos:["Localização na malha (letra e número)","Trajetos e giros à direita e à esquerda","Eixo de simetria e figuras simétricas"],roteiro:["local4"]},
+{id:"a4-decimais",macete:"decimais4",ano:4,ordem:20,area:"Números e operações",icone:"🪙",titulo:"Decimais e dinheiro",curto:"Decimais",resumo:"Décimos, centésimos, vírgula e contas com dinheiro",gerador:"decimais4",
+ topicos:["Décimos: barra de 10 partes (0,3)","Centésimos: quadro de 100 (0,25) e reta de 0 a 1","Comparar decimais","Somar e subtrair dinheiro, troco"],roteiro:["decimais4"]},
+{id:"a4-padroes",macete:"padroes4",ano:4,ordem:21,area:"Álgebra",icone:"🔁",titulo:"Padrões e múltiplos",curto:"Padrões",resumo:"Par e ímpar, sequências, regra de formação e múltiplos",gerador:"padroes4",
+ topicos:["Par e ímpar","Sequências que somam, tiram ou multiplicam","Regra de formação e termo que falta","Múltiplos de 2 a 10"],roteiro:["padroes4"]},
+{id:"a4-graficos",macete:"graficos4",ano:4,ordem:22,area:"Estatística",icone:"📊",titulo:"Tabelas e gráficos",curto:"Gráficos",resumo:"Ler tabelas, pictogramas, colunas e barras",gerador:"tabgraf4",
+ topicos:["Tabela simples e pictograma com legenda","Tabela de dupla entrada","Gráficos de colunas e de barras","Comparar, somar e quantos a mais"],roteiro:["graficos4"]},
+{id:"a4-acaso",macete:"acaso4",ano:4,ordem:23,area:"Probabilidade",icone:"🎲",titulo:"Acaso e possibilidades",curto:"Acaso",resumo:"Certo, possível, impossível, chance e contar resultados",gerador:"acaso4",
+ topicos:["Certo, possível e impossível","Mais chance, menos chance, pouco e muito provável","Contar todos os resultados possíveis"],roteiro:["acaso4"]}
 );
-EM_BREVE[4]=["Decimais e dinheiro","Padrões e múltiplos","Tabelas e gráficos","Acaso e possibilidades"];
+EM_BREVE[4]=[];

@@ -263,6 +263,7 @@ nav button{padding:10px 1px;font-size:.7rem}
 .frResp{display:flex;flex-direction:column;align-items:center;gap:4px;margin:8px auto}
 .frResp input{width:84px;text-align:center;font-size:1.5rem;font-weight:800;margin:0}.frResp i{display:block;width:96px;height:5px;background:#16224a;border-radius:3px}
 .visSvg.pizza svg{max-width:170px}.visSvg.barraFr svg{max-width:260px}.visSvg.retaFr svg{max-width:300px}
+.visSvg.cent svg{max-width:170px}
 .frGrupos{display:flex;flex-wrap:wrap;justify-content:center;gap:6px;margin:6px auto}
 .frG{border:2px dashed #5b6ab3;border-radius:10px;padding:4px 6px;font-size:1.05rem;background:#fff}.frG.on{background:#ffe680;border-style:solid;border-color:#e0a800}
 .pm-frac{display:flex;flex-direction:column;align-items:center}
@@ -270,3 +271,6 @@ nav button{padding:10px 1px;font-size:.7rem}
 .pm-grupo.on{background:#ffe680;border:2px solid #e0a800}
 .pm-pz svg{width:100%;height:100%}
 .visSvg.geo svg{max-width:240px}
+/* v41 Lote F: células das explicações (tabela, pedras, comparações) */
+.pm-tc4{border:2px solid #9aa3b5;background:#fff;border-radius:8px;font-weight:800;font-size:.85rem;color:#16224a;display:flex;align-items:center;justify-content:center;box-sizing:border-box;text-align:center;line-height:1.1}
+.pm-tc4.cab{background:#eef2ff;color:#3b4a8a}.pm-tc4.vm{background:#ffe1df;border-color:#e53935;color:#b71c1c}.pm-tc4.az{background:#dbe8ff;border-color:#1e63d6;color:#0d47a1}
