@@ -91,6 +91,9 @@ function montarMultiplicacao4(d,tipo,nivel){
   const simples=(lo,hi,bmin,bmax)=>()=>{const a=rnd(lo,hi),b=rnd(bmin,bmax);return{enunciado:`Quanto é ${a} × ${b}?`,lac:`Complete: ${a} × ${b} = ___`,resposta:a*b,calc:`${a}*${b}`,dica,sim:[a*b+a,a*b-a,a*b+b*10,a*b+100],erro:`${a} × ${b} = ${a*b}.`}};
   const mulP=()=>{const mil=Math.random()<.6;return simples(mil?1000:100,mil?9999:999,2,9)()};
   const mulO=()=>simples(12,999,11,99)();
+  /* fatores de DOIS algarismos (livro, U4 p. 106–109: 16 × 12, 15 × 22, 36 × 20) */
+  const mul22=()=>{const a=rnd(12,99),b=rnd(11,49);return{enunciado:`Quanto é ${a} × ${b}?`,lac:`Complete: ${a} × ${b} = ___`,resposta:a*b,calc:`${a}*${b}`,dica:"Separe o número de baixo em dezenas e unidades: multiplique por cada parte (a dezena com o zerinho guardando a casa) e some as duas linhas.",sim:[a*b+a,a*b-a,a*(b%10)+a*Math.floor(b/10),a*b+10],erro:`${a} × ${b} = ${a} × ${b%10} + ${a} × ${b-b%10} = ${a*(b%10)} + ${a*(b-b%10)} = ${a*b}.`}};
+  const dec22=()=>{const a=rnd(12,49),t=umDe([10,20,30]),u=rnd(2,9),b=t+u;return{enunciado:`Complete: ${a} × ${b} = ${a} × ${t} + ${a} × ___`,resposta:u,calc:`${b}-${t}`,dica:"Separe o segundo número em dezenas inteiras e unidades: a lacuna é a parte das unidades.",sim:[b,t,a,u+10],erro:`${b} = ${t} + ${u}, então ${a} × ${b} = ${a} × ${t} + ${a} × ${u}.`}};
   const partes=()=>{const u=rnd(1,9),t=umDe([20,30,40,50,60,70,80,90,120,230,340,450,560]),b=rnd(2,9),a=t+u;return{enunciado:`Calculando ${a} × ${b} por partes: ${t} × ${b} = ${t*b}. E ${u} × ${b} = ?`,lac:`Calculando ${a} × ${b} por partes: ${t} × ${b} = ${t*b}. E ${u} × ${b} = ___`,resposta:u*b,calc:`${u}*${b}`,dica:"Decomponha o número em duas partes fáceis, multiplique cada uma e depois some os resultados.",sim:[u+b,u*b+b,t*b,a*b],erro:`${u} × ${b} = ${u*b}. Somando as partes: ${t*b} + ${u*b} = ${a*b}.`}};
   const decomp=()=>{const u=rnd(1,9),t=umDe([20,30,40,50,60,70,80,90]),b=rnd(2,9),a=t+u;return{enunciado:`Complete: ${a} × ${b} = ${t} × ${b} + ___ × ${b}`,resposta:u,calc:`${a}-${t}`,dica:"Decomponha o número: o que sobra, além das dezenas inteiras, é a outra parte do número.",sim:[b,u+10,t,a],erro:`${a} = ${t} + ${u}, então ${a} × ${b} = ${t} × ${b} + ${u} × ${b}.`}};
   const canetas=()=>{const k=rnd(12,48),c=rnd(12,36),tot=k*c,v=rnd(Math.floor(tot*.2),Math.floor(tot*.8));return{enunciado:`Uma loja comprou ${k} caixas com ${c} canetas cada uma e vendeu ${v}. Quantas canetas sobraram?`,u:"canetas",resposta:tot-v,calc:`${k}*${c}-${v}`,dica:"Primeiro descubra quantas canetas havia ao todo (caixas × canetas por caixa); depois tire as vendidas.",sim:[tot+v,tot,v,tot-v+10],erro:`${k} × ${c} = ${tot}. Depois ${tot} − ${v} = ${tot-v}.`}};
@@ -105,7 +108,7 @@ function montarMultiplicacao4(d,tipo,nivel){
   }
   let pool;
   if(nivel==="bronze")pool=[grupos,arranjo,dezMil,dezMil];
-  else if(nivel==="prata")pool=tipo==="lacuna"?[mulP,mulP,decomp,partes]:[mulP,mulP,mulP,partes];
+  else if(nivel==="prata")pool=tipo==="lacuna"?[mulP,mul22,decomp,dec22]:[mulP,mulP,mul22,mul22,partes];
   else pool=[mulO,mulO,canetas,album];
   return fecha4(tipo,umDe(pool)());
 }

@@ -15,6 +15,11 @@ Object.assign(ROT,{
     passos.push(P("Se a linha continua sem fim para os dois lados, é uma reta (as setas mostram que não acaba). Com uma ponta só, é uma semirreta.",5000,async(ctx,R)=>{
       F.regra(R,"Reta não acaba · semirreta: uma ponta");R.box.innerHTML="";GV4(R,{k:"linha",nome:"reta"},40,4,220,80);LB4(R,"reta",4,34,40,"az");GV4(R,{k:"linha",nome:"semirreta"},40,90,220,80);LB4(R,"semir.",2,120,44,"vm");
       await F.ir(ctx,R,60,700);await F.ir(ctx,R,250,1200);dizer(ctx,"reta: sem fim · semirreta: uma ponta");await esperar(ctx,600)},{"reta":"linha reta sem começo nem fim","semirreta":"começa num ponto e segue sem fim para um lado"}));
+    passos.push(P("Linhas também podem ser curvas. Se a linha não se cruza, é simples; se ela se cruza, é não simples. Fechada volta ao ponto de partida.",5000,async(ctx,R)=>{
+      F.regra(R,"Simples não se cruza · fechada volta ao início");R.box.innerHTML="";
+      GV4(R,{k:"curva",nome:"simples aberta"},0,4,98,62);GV4(R,{k:"curva",nome:"simples fechada"},101,4,98,62);GV4(R,{k:"curva",nome:"não simples"},202,4,98,62);
+      LB4(R,"simples aberta",0,70,98,"az");LB4(R,"simples fechada",101,70,98,"az");LB4(R,"não simples",202,70,98,"vm");
+      await F.ir(ctx,R,50,600);await F.ir(ctx,R,150,700);await F.ir(ctx,R,251,700);F.fim(R,"a não simples se cruza no meio",120);dizer(ctx,"se cruza? não simples");await esperar(ctx,300)},{"linha simples":"linha que não se cruza","linha fechada":"linha que começa e termina no mesmo ponto"}));
     passos.push(P("Duas retas que nunca se encontram, como os trilhos do trem, são paralelas. Podem crescer à vontade: nunca se tocam.",4500,async(ctx,R)=>{
       F.regra(R,"Paralelas: nunca se encontram");R.box.innerHTML="";GV4(R,{k:"par",nome:"paralelas"},50,10,200,140);
       await F.ir(ctx,R,70,700);await F.ir(ctx,R,230,1400);F.fim(R,"como os trilhos do trem",170);dizer(ctx,"paralelas");await esperar(ctx,400)},{"paralelas":"retas que nunca se encontram"}));

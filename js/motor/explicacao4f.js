@@ -45,6 +45,12 @@ Object.assign(ROT,{
       F.regra(R,"Macete: centavo é o centésimo do real");R.box.innerHTML="";
       [["R$ 1,00","= 100 centavos"],["R$ 0,25","= 25 centavos"],["R$ 2,35","= 2 reais e 35 centavos"]].forEach(([x,y],i)=>F.pil(R,`${x}  ${y}`,20,10+i*46,260,38));
       for(const x of[80,150,220])await F.ir(ctx,R,x,600);dizer(ctx,"100 centavos = 1 real");await esperar(ctx,500)},{"centavo":"a centésima parte do real"}));
+    passos.push(P("Maior que 1, no quadro de ordens: 1,74 é 1 inteiro (U), 7 décimos (d) e 4 centésimos (c): um inteiro e setenta e quatro centésimos.",5000,async(ctx,R)=>{
+      F.regra(R,"Quadro de ordens: U , d c");R.box.innerHTML="";
+      const cab=[["U",70],["d",150],["c",200]].map(([t,x])=>CEL4(R,t,x,8,46,30,"cab"));CEL4(R,",",122,44,24,40,"vm");
+      const dg=[["1",70,"az"],["7",150,"az"],["4",200,"az"]].map(([t,x,c])=>{const e=CEL4(R,t,x,44,46,40,c);e.dataset.ordem=t;return e});
+      LB4(R,"parte inteira",30,92,130,"az");LB4(R,"parte decimal",150,92,130,"az");
+      await F.ir(ctx,R,93,700);await F.ir(ctx,R,173,700);await F.ir(ctx,R,223,600);F.fim(R,"1,74 = 1 inteiro e 74 centésimos (174 centésimos)",150);dizer(ctx,"1,74");await esperar(ctx,300)},{"parte inteira":"o que fica antes da vírgula","parte decimal":"o que fica depois da vírgula"}));
     passos.push(P("Na reta de 0 a 1 cortada em 10 partes, o Pyri anda 7 tracinhos: chega em 0,7, mais perto do 1 do que do 0.",4500,async(ctx,R)=>{
       F.regra(R,"Decimais na reta: de 0 até 1");R.box.innerHTML="";VS4(R,svgRetaFr(10,7),10,20,280,80);
       await F.ir(ctx,R,30,600);await F.ir(ctx,R,206,1400);F.fim(R,"o ponto está em 0,7",130);dizer(ctx,"0,7");await esperar(ctx,300)}));

@@ -339,3 +339,55 @@ A Joyce aprovou o plano ("ok") com os padrões recomendados: decimais até os ce
   - nuvem: 199; funcoes: 106; regras: 25; jogo_antigo: 80.
   - Todos com FALHARAM: 0.
 - Sabotagens: 26, uma por vez. Todas foram pegas de primeira (26 de 26).
+
+## v42 — Ajustes do 4º ano pela verificação com o livro A Conquista Matemática 4
+A Joyce pediu para conferir o conteúdo com o livro. O relatório está no projeto, em `claude/verificacao_livro4.md`. Ela aprovou com "ok" e os milésimos continuam fora, como ela decidiu antes.
+
+**Faltas cobertas**
+- **Dividir (fase 10), divisor de 2 algarismos** (livro, U5 p. 139):
+  - Prata: 946 ÷ 11, quociente e resto com divisor de 11 a 25.
+  - Ouro: turmas de 18 alunos e o preço de 12 mochilas.
+  - A explicação agora tem as duas contas: 156 ÷ 4 e depois **864 ÷ 24**, com a tabuadinha do 24 ao lado. Ao todo são 27 passos.
+- **Multiplicar (fase 8), fatores de 2 algarismos** (U4 p. 106):
+  - Prata: 77 × 14 e a decomposição 41 × 15 = 41 × 10 + 41 × ___.
+  - Explicação nova `multN2` com **36 × 24** em duas linhas: macete 24 = 20 + 4; 1ª linha 144 com o vai-um colorido; "o zerinho guarda a casa"; 2ª linha 720; soma 864; e confere com 864 ÷ 24 = 36. Ao todo são 18 passos (236 × 4 e depois 36 × 24).
+- **Decimais maiores que 1** (U9 p. 243):
+  - Bronze: "três inteiros e quatro décimos" = 3,4.
+  - Prata: quadro de ordens U, d, c e "um inteiro e dois centésimos" = 1,02.
+  - Ouro: quantos décimos há em 9,8 (98) e quantos centésimos há em 5,64.
+  - A explicação ganhou o passo do quadro de ordens com 1,74; agora são 12 passos.
+- **Linhas simples e não simples, abertas e fechadas** (U8 p. 196):
+  - Desenho novo `svgGeo4` do tipo `curva` e 4 tipos de questão.
+  - Passo novo na explicação de Retas e ângulos; agora são 9 passos.
+- **Década e século** (U6 p. 176):
+  - Bronze: décadas → anos.
+  - Prata: séculos → anos e quantas décadas há em um século.
+  - Ouro: "1 século e 8 décadas".
+
+**Erros de texto corrigidos**
+- "azuls" → "azuis" (e o mesmo para as outras cores no plural).
+- "1 dias" → "1 dia".
+- "3 triângulos, 3 quadrados" → "3 triângulos e 3 quadrados".
+- "moedas juntos" → "ao mesmo tempo".
+- "quantas biscoitos" → "quantos biscoitos".
+- "virado para direita" → "virado para a direita".
+
+**Macetes atualizados:** multiplicar (36 × 24), dividir (864 ÷ 24), tempo (década e século), retas (linhas simples) e decimais (quadro de ordens).
+
+**Arquivos**
+- Novo: `js/motor/explicacao4g.js` (com `multN2` e `dupla`).
+- Alterados:
+  - `js/motor/geradores4b.js`, `4c.js`, `4e.js` e `4f.js`;
+  - `js/motor/explicacao4e.js` e `4f.js`;
+  - `js/conteudo/ano4.js` e `macetes4.js`;
+  - `index.html` e `sw.js` (v42);
+  - `tests/teste_lote1.js` e `tests/teste_nuvem.js`;
+  - este LEIA-ME.
+
+**Testes**
+- teste_lote1: 774 passaram. Contra a v41, 37 falhavam.
+- As outras suítes passaram com FALHARAM: 0: nuvem 199, funções 106, regras 25, jogo antigo 80.
+- Sabotagens: 17, uma por vez. 14 foram pegas de primeira. Em 3 casos reforcei o teste e repeti a sabotagem, e aí todas foram pegas (17 de 17):
+  - a Prata sem divisor de 2 algarismos: agora o teste olha só a Prata;
+  - a 2ª linha na casa errada: agora o teste confere a posição de cada algarismo (144, 720 e 864 alinhados);
+  - a linha não simples sem desenho: agora o teste confere o traçado de cada linha.

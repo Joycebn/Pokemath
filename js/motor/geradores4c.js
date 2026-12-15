@@ -9,7 +9,7 @@ const COISAS_C4=[["🍬","balas"],["🍪","biscoitos"],["⚽","bolas"],["🍎","
 function montarDivisao4(d,tipo,nivel){
   const dica="Dividir é repartir em partes iguais ou ver quantas vezes um número cabe em outro. Use a tabuada ao contrário. Na conta com resto, o resto é sempre menor que o divisor.";
   const reparte=()=>{const p=rnd(2,5),q=rnd(2,9),t=p*q,[em,nm]=umDe(COISAS_C4);
-    return{enunciado:`Repartindo ${t} ${nm} igualmente em ${p} pratos, quantas ${nm} ficam em cada prato?`,u:nm,resposta:q,calc:`${t}/${p}`,visual:{tipo:"reparte",emoji:em,total:t,pratos:p},dica,sim:[p,t,q+1,q-1],erro:`${t} ÷ ${p} = ${q}, porque ${p} × ${q} = ${t}: cada prato fica com ${q}.`}};
+    return{enunciado:`Repartindo ${t} ${nm} igualmente em ${p} pratos, ${nm==="biscoitos"?"quantos":"quantas"} ${nm} ficam em cada prato?`,u:nm,resposta:q,calc:`${t}/${p}`,visual:{tipo:"reparte",emoji:em,total:t,pratos:p},dica,sim:[p,t,q+1,q-1],erro:`${t} ÷ ${p} = ${q}, porque ${p} × ${q} = ${t}: cada prato fica com ${q}.`}};
   const cabe=()=>{const b=rnd(2,5),q=rnd(2,9),a=b*q;
     return{enunciado:`Quantas vezes o ${b} cabe no ${a}?`,lac:`Complete: ${a} ÷ ${b} = ___`,resposta:q,calc:`${a}/${b}`,dica,sim:[b,a,q+1,q-1],erro:`O ${b} cabe ${q} vezes no ${a}, porque ${b} × ${q} = ${a}.`}};
   const exata=()=>{const b=rnd(2,5),q=rnd(2,10),a=b*q;
@@ -32,18 +32,29 @@ function montarDivisao4(d,tipo,nivel){
     return{enunciado:`Para guardar ${a} ovos em caixas de ${b} ovos, quantos ovos sobram sem caixa?`,u:"ovos",resposta:r,calc:`${a}%${b}`,dica:dica,sim:[q,b,r+1,b-r].filter(x=>x!==r),erro:`${a} ÷ ${b} dá ${q} e sobram ${r} ovos.`}};
   const viagens=()=>{const c=umDe([4,5,6,8]),q=rnd(6,15),r=rnd(1,c-1),p=c*q+r;
     return{enunciado:`${p} pessoas vão viajar em carros de ${c} lugares. De quantos carros elas precisam, no mínimo?`,u:"carros",resposta:q+1,calc:`Math.ceil(${p}/${c})`,dica:"Se sobrar gente na divisão, ainda é preciso mais um carro para levar quem sobrou.",sim:[q,q+2,r,c],erro:`${p} ÷ ${c} dá ${q} e sobram ${r} pessoas: precisa de mais 1 carro, são ${q+1}.`}};
+  /* divisor de DOIS algarismos (livro, U5 p. 139–144: 216 ÷ 18, 900 ÷ 12) */
+  const dica2="Com divisor de dois algarismos, faça a tabuadinha do divisor ao lado: veja quantas vezes ele cabe, multiplique, subtraia e baixe o próximo algarismo.";
+  const alg2=()=>{const b=rnd(11,29),q=rnd(11,Math.min(99,Math.floor(9999/b))),a=b*q;
+    return{enunciado:`Quanto é ${a} ÷ ${b}?`,lac:`Complete: ${a} ÷ ${b} = ___`,resposta:q,calc:`${a}/${b}`,dica:dica2,sim:[q+1,q-1,q+10,q-10,Math.floor(q/10)],erro:`${a} ÷ ${b} = ${q}, porque ${q} × ${b} = ${a}.`}};
+  const resto2=()=>{const b=rnd(11,25),q=rnd(11,60),r=rnd(1,b-1),a=b*q+r,qual=Math.random()<.5;
+    return qual?{enunciado:`Na divisão ${a} ÷ ${b}, qual é o quociente?`,lac:`Complete: na divisão ${a} ÷ ${b}, o quociente é ___`,resposta:q,calc:`Math.floor(${a}/${b})`,dica:dica2,sim:[q+1,q-1,r,b],erro:`${b} × ${q} = ${b*q} e ${a} − ${b*q} = ${r}: o quociente é ${q} e sobram ${r}.`}
+      :{enunciado:`Na divisão ${a} ÷ ${b}, qual é o resto?`,lac:`Complete: na divisão ${a} ÷ ${b}, o resto é ___`,resposta:r,calc:`${a}%${b}`,dica:dica2,sim:[q,b,r+1,b-r].filter(x=>x!==r),erro:`${b} × ${q} = ${b*q} e ${a} − ${b*q} = ${r}: o resto é ${r}, menor que o divisor.`}};
+  const turmas=()=>{const b=umDe([12,15,18,20,24,25]),q=rnd(8,30),a=b*q;
+    return{enunciado:`Uma escola tem ${a} alunos e vai formar turmas de ${b} alunos. Quantas turmas serão formadas?`,u:"turmas",resposta:q,calc:`${a}/${b}`,dica:dica2,sim:[q+1,q-1,b,q*2],erro:`${a} ÷ ${b} = ${q}, porque ${q} × ${b} = ${a}: são ${q} turmas.`}};
+  const mochilas=()=>{const b=umDe([12,15,16,24,25]),q=rnd(15,80),a=b*q;
+    return{enunciado:`O preço de ${b} mochilas iguais é ${a} reais. Qual é o preço de cada mochila, em reais?`,u:"reais",resposta:q,calc:`${a}/${b}`,dica:dica2,sim:[q+1,q-1,q+10,a-b],erro:`${a} ÷ ${b} = ${q}: cada mochila custa ${q} reais.`}};
   if(tipo==="relacionar"){
     const pares=[],vd=new Set();let g=0;
     while(pares.length<4&&g++<300){
-      const b=nivel==="bronze"?rnd(2,5):rnd(2,9),q=nivel==="bronze"?rnd(2,10):nivel==="prata"?rnd(12,99):rnd(11,60),a=b*q;
+      const b=nivel==="bronze"?rnd(2,5):(nivel==="ouro"?rnd(11,19):rnd(2,9)),q=nivel==="bronze"?rnd(2,10):nivel==="prata"?rnd(12,99):rnd(11,60),a=b*q;
       if(vd.has(String(q)))continue;vd.add(String(q));pares.push({e:`${a} ÷ ${b} = ?`,d:String(q)});
     }
     return relac4("Ligue cada divisão ao seu resultado.",pares,"d10",dica);
   }
   let pool;
   if(nivel==="bronze")pool=[reparte,cabe,exata,grupos];
-  else if(nivel==="prata")pool=[alg,alg,()=>resto("q"),()=>resto("r"),caixas];
-  else pool=[dois,dividendo,sobra,viagens,()=>resto("r")];
+  else if(nivel==="prata")pool=[alg,alg2,alg2,()=>resto("q"),resto2,caixas];
+  else pool=[dois,dividendo,sobra,viagens,turmas,mochilas,resto2];
   return fecha4(tipo,umDe(pool)());
 }
 
@@ -150,17 +161,22 @@ function montarTempoTemp4(d,tipo,nivel){
     return{enunciado:`Ana saiu às ${h1}h${m1} e chegou às ${h2}h${String(m2).padStart(2,"0")}. Quantos minutos durou a viagem? (1 h = 60 min)`,u:"minutos",resposta:r,calc:`(${h2}*60+${m2})-(${h1}*60+${m1})`,dica:"Passe os dois horários para minutos (horas × 60 + minutos) e subtraia.",sim:[r+60,r-10,r+10,m2-m1>0?m2-m1:m1],erro:`${h2}h${m2} = ${h2*60+m2} min e ${h1}h${m1} = ${h1*60+m1} min; a diferença é ${r} minutos.`}};
   const subiu=()=>{const a=rnd(12,24),b=a+rnd(4,14);return{enunciado:`De manhã o termômetro marcava ${a} °C e à tarde marcava ${b} °C. Quantos graus a temperatura subiu?`,u:"graus",resposta:b-a,calc:`${b}-${a}`,dica:"A variação é a diferença: a maior temperatura menos a menor.",sim:[b+a,a,b,b-a+1].filter(x=>x!==b-a),erro:`${b} − ${a} = ${b-a} graus.`}};
   const caiu=()=>{const a=rnd(28,38),b=a-rnd(4,9),c=rnd(2,6);return{enunciado:`A temperatura caiu de ${a} °C para ${b} °C e, depois, caiu mais ${c} °C. Qual é a temperatura final em °C?`,u:"°C",resposta:b-c,calc:`${b}-${c}`,dica:"Parta da temperatura em que ela já estava depois da primeira queda e desça mais.",sim:[a-c,a-b,b+c,b-c+1],erro:`Depois da primeira queda ficou em ${b} °C; ${b} − ${c} = ${b-c} °C.`}};
-  const obra=()=>{const s=rnd(2,6),dd=rnd(1,6);return{enunciado:`Uma obra dura ${s} semanas e ${dd} dias. Quantos dias ela dura?`,u:"dias",resposta:s*7+dd,calc:`${s}*7+${dd}`,dica:"Passe as semanas para dias (multiplique por 7) e some os dias que sobraram.",sim:[s+dd,s*7,s*10+dd,s*7-dd],erro:`${s} semanas = ${s*7} dias e ${s*7} + ${dd} = ${s*7+dd} dias.`}};
+  const obra=()=>{const s=rnd(2,6),dd=rnd(1,6);return{enunciado:`Uma obra dura ${s} semanas e ${dd} ${dd===1?"dia":"dias"}. Quantos dias ela dura?`,u:"dias",resposta:s*7+dd,calc:`${s}*7+${dd}`,dica:"Passe as semanas para dias (multiplique por 7) e some os dias que sobraram.",sim:[s+dd,s*7,s*10+dd,s*7-dd],erro:`${s} semanas = ${s*7} dias e ${s*7} + ${dd} = ${s*7+dd} dias.`}};
+  const dicaDec="Uma década tem dez anos e um século tem cem anos (ou dez décadas).";
+  const decadas=()=>{const k=rnd(2,9);return{enunciado:`Quantos anos há em ${k} décadas? (1 década = 10 anos)`,lac:`Complete: ${k} décadas = ___ anos (1 década = 10 anos)`,resposta:k*10,calc:`${k}*10`,dica:dicaDec,sim:[k*100,k+10,k*12,k*10+10],erro:`1 década tem 10 anos: ${k} × 10 = ${k*10} anos.`}};
+  const seculos=()=>{const k=rnd(2,5);return{enunciado:`Quantos anos há em ${k} séculos? (1 século = 100 anos)`,lac:`Complete: ${k} séculos = ___ anos (1 século = 100 anos)`,resposta:k*100,calc:`${k}*100`,dica:dicaDec,sim:[k*10,k*1000,k+100,k*100+100],erro:`1 século tem 100 anos: ${k} × 100 = ${k*100} anos.`}};
+  const decSec=()=>{const k=rnd(1,3);return{enunciado:`Quantas décadas há em ${k===1?"1 século":k+" séculos"}?`,lac:`Complete: ${k===1?"1 século":k+" séculos"} = ___ décadas`,resposta:k*10,calc:`${k}*10`,dica:dicaDec,sim:[k*100,k,k*12,k*10+1],erro:`1 século = 100 anos = 10 décadas: ${k} × 10 = ${k*10} décadas.`}};
+  const secDec=()=>{const k=rnd(1,4),dd=rnd(1,9);return{enunciado:`Quantos anos há em ${k===1?"1 século":k+" séculos"} e ${dd===1?"1 década":dd+" décadas"}?`,u:"anos",resposta:k*100+dd*10,calc:`${k}*100+${dd}*10`,dica:dicaDec,sim:[k*100+dd,k*10+dd*10,k*100+dd*100,k+dd],erro:`${k} × 100 = ${k*100} anos e ${dd} × 10 = ${dd*10} anos: ${k*100+dd*10} anos.`}};
   if(tipo==="relacionar"){
-    const base=nivel==="bronze"?[["1 dia","24 h"],["1 semana","7 dias"],["1 ano","12 meses"],["1 h","60 min"],["2 semanas","14 dias"],["2 dias","48 h"]]:
+    const base=nivel==="bronze"?[["1 dia","24 h"],["1 semana","7 dias"],["1 ano","12 meses"],["1 h","60 min"],["2 semanas","14 dias"],["2 dias","48 h"],["1 década","10 anos"],["1 século","100 anos"]]:
       [["2 h","120 min"],["3 h","180 min"],["2 min","120 s"],["3 min","180 s"],["4 h","240 min"],["5 min","300 s"],["3 semanas","21 dias"],["3 dias","72 h"]];
     const pares=embaralhar(base).slice(0,4).map(([e,d2])=>({e,d:d2}));
     return relac4("Ligue cada tempo ao mesmo tempo em outra unidade.",pares,"t13",dica);
   }
   let pool;
-  if(nivel==="bronze")pool=[faltaHora,()=>termo(40),semanas,diaH,anos];
-  else if(nivel==="prata")pool=[horasMin,minSeg,minHoras,duraMin,duraH,()=>termo(40),faltaHora];
-  else pool=[filme,viagem,subiu,caiu,obra];
+  if(nivel==="bronze")pool=[faltaHora,()=>termo(40),semanas,diaH,anos,decadas];
+  else if(nivel==="prata")pool=[horasMin,minSeg,minHoras,duraMin,duraH,()=>termo(40),faltaHora,seculos,decSec];
+  else pool=[filme,viagem,subiu,caiu,obra,secDec];
   return fecha4(tipo,umDe(pool)());
 }
 
