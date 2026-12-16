@@ -72,7 +72,8 @@ function svgCaminho(a,n,feitos){
   return `<svg class="trilhaSvg" viewBox="0 0 100 ${H.toFixed(2)}" preserveAspectRatio="none" aria-hidden="true" data-feitos="${feitos}"><defs><filter id="brilho${a}" x="-20%" y="-20%" width="140%" height="140%"><feGaussianBlur stdDeviation="1.1"/></filter></defs>
   <path class="tBorda" d="${todo}"/><path class="tBase" d="${todo}"/><path class="tPontos" d="${todo}"/>${feito?`<path class="tGlow" d="${feito}" filter="url(#brilho${a})"/><path class="tFeito" d="${feito}"/><path class="tLinha" d="${feito}"/>`:""}</svg>`;
 }
-const decorZona=a=>((ZONAS[a].tema||{}).decor||[]).map(([id,x,y,w])=>`<img class="decor" data-decor="${id}" src="${IMG(id)}" alt="" aria-hidden="true" loading="lazy" style="left:${x}%;top:${y}%;width:${w}%" onerror="this.remove()">`).join("");
+const decorZona=a=>((ZONAS[a].tema||{}).decor||[]).map(([id,x,y,w])=>`<img class="decor" data-decor="${id}" src="${IMG(id)}" alt="" aria-hidden="true" loading="lazy" style="left:${x}%;top:${y}%;width:${w}%" onerror="this.remove()">`).join("")
+  +(((ZONAS[a].tema||{}).voa)?(([id,x,y,w])=>`<img class="decor voa" data-voa="${id}" src="${IMG(id)}" alt="" aria-hidden="true" loading="lazy" style="left:${x}%;top:${y}%;width:${w}%" onerror="this.remove()">`)(ZONAS[a].tema.voa):"");   /* tema.voa: o lendário voando no céu do cenário (5º ano: Ho-Oh perto da torre e do arco-íris) */
 const varsTema=t=>t?`;--pd1:${t.pd1};--pd2:${t.pd2};--pdRim:${t.rim};--pdLado:${t.lado};--pdGlow:${t.glow};--cam:${t.cam};--cam2:${t.cam2}`:"";
 /* topo da trilha: ofensiva e moedas (como no Início) */
 function hudTrilha(){const aceso=S.last===hoje();return `<div class="topo hudTrilha"><div class="fogo ${aceso?"on":""}">🔥<b>${S.streak||0}</b><small>${S.streak===1?"dia":"dias"}</small></div><div class="moedas">🪙 ${S.coins||0}</div></div>`}
@@ -86,7 +87,7 @@ function htmlZona(a){
   const z=ZONAS[a],lib=anoLiberado(a),fs=fasesDoAno(a),brev=EM_BREVE[a]||[];
   const tipo=z.botao||"tabua",ilus=!!(z.fundo&&z.pontos&&(fs.length||brev.length)&&z.pontos.length>=fs.length+brev.length);   // faltou ponto para alguma fase → volta ao degradê (nunca esconde fase)
   const mapa=ilus&&tipo==="pedestal";
-  let h=`<section class="zona z${a} ${ilus?"ilus":""}${mapa?" mapa":""} ${ilus&&fs.length+brev.length>16?"semrot":""} ${lib?"":"bloq"}" data-ano="${a}" style="--z1:${z.cor1};--z2:${z.cor2}${ilus?`;background-image:url(${z.fundo})${z.aspecto?`;aspect-ratio:${z.aspecto}`:""}`:""}${mapa?varsTema(z.tema):""}"><h2>${z.emoji} ${ANOS[a].nome} · ${z.nome}${lib?"":" 🔒"}</h2>`;
+  let h=`<section class="zona z${a} ${ilus?"ilus":""}${mapa?" mapa":""} ${ilus&&fs.length+brev.length>16?"semrot":""}${mapa&&z.tema&&z.tema.img?" pdimg":""} ${lib?"":"bloq"}" data-ano="${a}" style="--z1:${z.cor1};--z2:${z.cor2}${ilus?`;background-image:url(${z.fundo})${z.aspecto?`;aspect-ratio:${z.aspecto}`:""}`:""}${mapa?varsTema(z.tema):""}"><h2>${z.emoji} ${ANOS[a].nome} · ${z.nome}${lib?"":" 🔒"}</h2>`;
   if(!fs.length&&!brev.length)h+=`<p class="emBreve">${lib?"As fases deste ano chegam nos próximos lotes.":"Libera quando o ano escolar for "+a+"º."}</p>`;
   else{
     if(!lib)h+=`<p class="emBreve">Libera quando o ano escolar for ${a}º.</p>`;

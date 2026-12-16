@@ -224,3 +224,14 @@ nav{z-index:35}
 .macQuadro .fr td{color:#ffd23f;font-size:1rem}.macQuadro .pf td{font-size:.62rem;font-weight:700;opacity:.85}
 .macQuadro .un td{background:rgba(255,255,255,.12)}.macQuadro .un td.meio{background:#ffd23f;color:#16224a}
 .macQuadro small{opacity:.8;font-size:.72rem}
+/* v45: pedestal com imagem (tema.img → classe pdimg na zona; 5º ano: a pedra de musgo da Joyce). O brilho e os estados continuam pelo filter */
+.zona.pdimg .circulo.pedestal{background:url(../img/zonas/pedra5.webp) center/100% 100% no-repeat;border:0;border-radius:0;box-shadow:none;filter:drop-shadow(0 .8cqw .5cqw rgba(0,0,0,.55))}
+.zona.ilus.pdimg .circulo.pedestal{width:16cqw;min-width:16cqw;height:5.7cqw;border:0;box-shadow:none}
+.zona.ilus.pdimg .circulo.pedestal .ic{font-size:4cqw;margin-top:-1.4cqw}
+.zona.pdimg .circulo.pedestal.concluido{filter:drop-shadow(0 0 1.4cqw #4be37d) drop-shadow(0 .6cqw .4cqw rgba(0,0,0,.5))}
+.zona.pdimg .circulo.pedestal.bloqueado{filter:grayscale(.8) brightness(.7) drop-shadow(0 .6cqw .4cqw rgba(0,0,0,.5))}
+.zona.pdimg .circulo.pedestal.embreve{filter:grayscale(.9) brightness(.75) drop-shadow(0 .6cqw .4cqw rgba(0,0,0,.5));opacity:.85}
+.zona.mapa .decor.voa{z-index:1;animation:pm-voa 4s ease-in-out infinite;filter:drop-shadow(0 0 1.6cqw rgba(255,230,120,.75))}
+@keyframes pm-voa{0%,100%{transform:translate(-50%,-50%)}50%{transform:translate(-50%,-62%) rotate(-3deg)}}
+body.reduzir .zona.mapa .decor.voa{animation:none}
+@media (prefers-reduced-motion:reduce){.zona.mapa .decor.voa{animation:none}}

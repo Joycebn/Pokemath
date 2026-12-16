@@ -15,7 +15,10 @@ const ZONAS={
      fundo:"img/zonas/ano4.webp",aspecto:"768/1376",botao:"pedestal",   // cenário do Mar Profundo (escada) com pedestais de coral e concha; 23 pontos em serpentina, de baixo para cima
      tema:{pd1:"#ffeadf",pd2:"#ef9f88",rim:"#fff6ee",lado:"#9c4f45",glow:"#56e4ff",cam:"#a8f5ff",cam2:"#2fb7e0",decor:[[278,88,50,13],[226,84,38,17]]},
      pontos:[[20,94],[40,94],[60,94],[58,87],[39,87],[20,87],[20,80],[39,80],[56,80],[52,73],[36,73],[20,73],[18,66],[32,66],[46,66],[44,59],[30,59],[18,59],[18,52],[30,52],[42,52],[38,45],[26,45]]},
-  5:{nome:"Torre Arco-íris",      emoji:"🌈",cor1:"#f2b632",cor2:"#7a3aa8",lendario:{id:250,nome:"Ho-Oh"}},
+  5:{nome:"Torre Arco-íris",      emoji:"🌈",cor1:"#f2b632",cor2:"#7a3aa8",lendario:{id:250,nome:"Ho-Oh"},
+     fundo:"img/zonas/ano5.webp",aspecto:"768/1376",botao:"pedestal",   // cenário da Joyce (caminho de pedras até a torre) com a pedra de musgo dela como botão; 24 pontos em serpentina, de baixo para cima
+     tema:{pd1:"#c9d6a3",pd2:"#6f7f4a",rim:"#f4f1d0",lado:"#4a5530",glow:"#ffe066",cam:"#fff1b0",cam2:"#e0a63a",img:"img/zonas/pedra5.webp",decor:[[177,6,77,13],[163,82,64,13]],voa:[250,50,37,17]},
+     pontos:[[41,95.5],[58,95.5],[75,95.5],[73,89],[56,89],[39,89],[37,82.5],[54,82.5],[71,82.5],[68,76],[51,76],[34,76],[31,69.5],[48,69.5],[65,69.5],[63,63],[46,63],[29,63],[29,56.5],[46,56.5],[63,56.5],[65,50],[48,50],[31,50]]},
   6:{nome:"Fenda do Espaço-Tempo",emoji:"🌌",cor1:"#a678f2",cor2:"#25104f",lendario:{id:484,nome:"Palkia"}},
   7:{nome:"Laboratório Secreto",  emoji:"🧪",cor1:"#c58ad6",cor2:"#34234a",lendario:{id:150,nome:"Mewtwo"}},
   8:{nome:"Céu das Tempestades",  emoji:"⛈️",cor1:"#35b987",cor2:"#0a3a30",lendario:{id:384,nome:"Rayquaza"}},

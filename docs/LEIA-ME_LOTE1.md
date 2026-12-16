@@ -421,3 +421,90 @@ A Joyce mandou o livro do 5º ano e aprovou o plano refeito pela ordem do livro 
   - Uma, a da tecla quebrada, não mudava nada no código e foi refeita de verdade.
   - Em 2 casos reforcei o teste: posição das classes no quadro e o "menos de 5, fica".
   - No fim, as 20 foram pegas.
+
+## v44 — 5º ano, Lote B (fases 5 e 6, livro A Conquista Matemática 5, U3 Geometria)
+A Joyce aprovou o plano (`claude/ano5_lote_b_plano.md`) com os padrões recomendados:
+- régua em cm no Bronze e em cm + mm na Prata;
+- padrões de faces, arestas e vértices no Ouro;
+- quadriláteros classificados pelos lados paralelos, pelos lados iguais e pelo "canto reto", sem graus.
+
+**Fases**
+- **5 · Sólidos e planificações** (`solidos5`):
+  - contar faces, arestas e vértices no sólido desenhado;
+  - poliedro ou corpo redondo; prisma ou pirâmide;
+  - nome pela base; qual sólido a planificação forma (até cilindro e cone);
+  - padrões (prisma: lados + 2 faces, 3 × lados arestas, 2 × lados vértices; pirâmide: lados + 1, 2 × lados, lados + 1);
+  - "tem 24 arestas, quantos lados tem a base?";
+  - palitos e bolinhas.
+- **6 · Polígonos** (`poligonos5`):
+  - régua nova `svgRegua5` (visual `regua5`, de 0 a 10 cm, segmento AB em mm), em cm e em mm;
+  - cm + mm convertido em mm;
+  - reta ou segmento; é polígono?; nome pelos lados;
+  - triângulos pelas marquinhas e pelas medidas;
+  - quadriláteros (nome, "Ele é um…", pegadinhas como "todo quadrado é retângulo?", pares de lados paralelos e cantos retos);
+  - lados de vários polígonos juntos.
+- **Restam 18 "em breve".** São 53 macetes ao todo.
+
+**Explicações (`js/motor/explicacao5b.js`)**
+- **`solidos5`**, 9 passos:
+  - cubo, com a planificação e as 6 faces acesas;
+  - 6 faces, 12 arestas e 8 vértices;
+  - poliedro e cilindro; prisma e pirâmide;
+  - "o nome vem da base";
+  - tabela do macete de contar;
+  - planificações do cilindro e do cone.
+- **`poligonos5`**, 9 passos:
+  - segmento e reta;
+  - régua de 0 a 5;
+  - "comece no zero" (de 2 a 7: 7 − 2 = 5);
+  - 45 mm;
+  - o que é polígono;
+  - tri, quadri, penta, hexa, octo;
+  - triângulos com marquinhas;
+  - árvore dos quadriláteros: o quadrado é retângulo e losango.
+
+**Arquivos**
+- Novos: `js/motor/geradores5b.js` e `js/motor/explicacao5b.js`.
+- Alterados: `js/conteudo/ano5.js`, `js/conteudo/macetes5.js`, `js/motor/trilha.js` (visual `regua5`), `css/novo.css`, `index.html`, `sw.js` (v44), `tests/teste_lote1.js`, `tests/teste_nuvem.js` e este LEIA-ME.
+
+**Testes**
+- teste_lote1: 803 passaram. Rodando os testes novos contra a v43, 42 falhavam.
+- nuvem 199, funções 106, regras 25 e jogo antigo 80.
+- Todas com FALHARAM: 0.
+- Sabotagens: 20, uma por vez.
+  - 19 foram pegas de primeira.
+  - A da "tabela de contagem errada" escapou. Reforcei o teste para conferir a tabela inteira e repeti; aí foi pega.
+  - Total: 20 de 20.
+
+## v45 — Cenário do 5º ano: Torre Arco-íris
+
+**O que mudou**
+- A zona do 5º ano agora usa o cenário enviado pela Joyce: o caminho de pedras subindo até a torre, com o arco-íris ao fundo. A imagem entra inteira, sem corte, com aspecto 768/1376.
+- Cada fase fica numa pedra com musgo, que é a imagem dela com o fundo branco tirado. Em cima da pedra ficam o ícone e o número da fase.
+- Os estados são os mesmos das outras zonas:
+  - disponível: brilho amarelo pulsando;
+  - concluída: brilho verde;
+  - refazer: laranja;
+  - trancada: cinza;
+  - em breve: cinza, com a nuvem por cima.
+- Há 24 pontos (6 fases prontas e 18 em breve). Eles sobem em zigue-zague pelo caminho de pedras, de baixo (95,5%) até perto da torre (50%), três por fileira e sem encostar umas nas outras.
+- Continuam como no 3º e no 4º ano: o caminho brilhante, o Pyri na fase atual com as 3 medalhas, a carta 💡 de macetes, o botão JOGAR! e o topo com ofensiva e moedas.
+- O Ho-Oh voa devagar no céu, perto da torre e do arco-íris, no lugar do passarinho do desenho. Ele para quando "menos movimento" está ligado.
+- Natu e Hoothoot enfeitam os lados do caminho.
+
+**Arquivos**
+- Novos:
+  - `img/zonas/ano5.webp` (cenário);
+  - `img/zonas/pedra5.webp` (pedra com fundo transparente).
+- Alterados:
+  - `js/conteudo/zonas.js`: zona 5 com fundo, aspecto, tema, pontos e o Ho-Oh;
+  - `js/ui/trilha_visual.js`: classe `pdimg` quando o tema tem `img`, e o lendário voando (`tema.voa`);
+  - `css/trilha.css`: pedra como botão e animação `pm-voa`;
+  - `sw.js`: v45, com as 2 imagens no cache offline;
+  - `tests/teste_lote1.js`, `tests/teste_nuvem.js` e este LEIA-ME.
+
+**Testes**
+- teste_lote1: 814 passaram, com 11 testes novos da v45. Rodando os testes novos contra a v44, 29 falhavam.
+- nuvem 199, funções 106, regras 25 e jogo antigo 80.
+- Todas com FALHARAM: 0.
+- Sabotagens: 20, uma por vez. Todas foram pegas de primeira: 20 de 20.
