@@ -348,7 +348,7 @@ try{t("círculos: cada um é um botão com rótulo (título + situação) e alvo
 try{t("movimento: 'reduzir movimento' e prefers-reduced-motion desligam as animações da trilha",/body\.reduzir[^{]*\{[^}]*animation:none/.test(lerArq("css/trilha.css").replace(/\s+/g,""))&&/prefers-reduced-motion/.test(lerArq("css/trilha.css")));}catch(e){t("movimento: 'reduzir movimento' e prefers-reduced-motion desligam as animações da trilha  [erro: "+String(e.message).slice(0,60)+"]",false)}
 /* arquivos */
 try{t("index.html liga zonas.js, trilha_visual.js e css/trilha.css (zonas antes do visual, ambos antes do jogo)",/css\/trilha\.css/.test(lerArq("index.html"))&&lerArq("index.html").indexOf("js/conteudo/zonas.js")>0&&lerArq("index.html").indexOf("js/conteudo/zonas.js")<lerArq("index.html").indexOf("js/ui/trilha_visual.js")&&lerArq("index.html").indexOf("js/ui/trilha_visual.js")<lerArq("index.html").indexOf("js/legado/jogo.js"));}catch(e){t("index.html liga zonas.js, trilha_visual.js e css/trilha.css (zonas antes do visual, ambos antes do jogo)  [erro: "+String(e.message).slice(0,60)+"]",false)}
-try{t("sw.js: pokemath-v45 e os 3 arquivos novos na lista",/const V="pokemath-v45"/.test(lerArq("sw.js"))&&["css/trilha.css","js/conteudo/zonas.js","js/ui/trilha_visual.js"].every(a=>lerArq("sw.js").includes('"'+a+'"')));}catch(e){t("sw.js: pokemath-v10 e os 3 arquivos novos na lista  [erro: "+String(e.message).slice(0,60)+"]",false)}
+try{t("sw.js: pokemath-v44 e os 3 arquivos novos na lista",/const V="pokemath-v44"/.test(lerArq("sw.js"))&&["css/trilha.css","js/conteudo/zonas.js","js/ui/trilha_visual.js"].every(a=>lerArq("sw.js").includes('"'+a+'"')));}catch(e){t("sw.js: pokemath-v10 e os 3 arquivos novos na lista  [erro: "+String(e.message).slice(0,60)+"]",false)}
 try{t("regras intocadas: trilha.js ainda tem estadoNivel, abrirNivel e as tentativas por nível (só a tela mudou)",/function estadoNivel/.test(lerArq("js/motor/trilha.js"))&&/function abrirNivel/.test(lerArq("js/motor/trilha.js"))&&/restantesNivel/.test(lerArq("js/motor/trilha.js")));}catch(e){t("regras intocadas: trilha.js ainda tem estadoNivel, abrirNivel e as tentativas por nível (só a tela mudou)  [erro: "+String(e.message).slice(0,60)+"]",false)}
 z.w.close();
 }
@@ -371,7 +371,7 @@ try{t("zona ilustrada: a 1ª fase fica EMBAIXO (ponto mais baixo) e a 9ª mais a
 try{t("zona ilustrada: cada fase mostra só o símbolo na tábua, sem nome por fora nem por dentro",nos.length===15&&nos.every(n=>!!n.querySelector("button .ic")&&!n.querySelector("button .nm")&&!n.querySelector(".tit"))&&nos.every((n,i)=>n.classList.contains(P[i][2]==="e"?"esq":P[i][2]==="d"?"dir":P[i][0]>50?"esq":"dir")));}catch(e){t("zona ilustrada: cada nome fica numa etiqueta escura (.tit) do lado de fora da trilha  [erro: "+String(e.message).slice(0,60)+"]",false)}
 try{t("zona ilustrada: os 2 'em breve' são só cadeados (sem etiqueta, para não cobrir a trilha) e continuam com o nome no rótulo de acessibilidade e no title",nos.length===15&&nos.every(n=>!n.querySelector("button.circulo.embreve")))}catch(e){t("em breve sem etiqueta  [erro]",false)}
 try{t("zona ilustrada: o portal do Pyron aparece perto do vulcão (parte alta) com a silhueta",!!U('.zona[data-ano="3"].ilus .portal img.sil')&&U('.zona[data-ano="3"] .portal').dataset.lendario==="900003");}catch(e){t("zona ilustrada: o portal do Pyron aparece perto do vulcão (parte alta) com a silhueta  [erro: "+String(e.message).slice(0,60)+"]",false)}
-try{t("os outros anos (6º em diante) continuam com o degradê (sem 'ilus') até chegarem as imagens",Q(".zona").filter(e=>!["3","4","5"].includes(e.dataset.ano)).every(e=>!e.classList.contains("ilus")));}catch(e){t("os outros anos (6º em diante) continuam com o degradê (sem 'ilus') até chegarem as imagens  [erro: "+String(e.message).slice(0,60)+"]",false)}
+try{t("os outros anos continuam com o degradê (sem 'ilus') até chegarem as imagens",Q(".zona").filter(e=>e.dataset.ano!=="3"&&e.dataset.ano!=="4").every(e=>!e.classList.contains("ilus")));}catch(e){t("os outros anos continuam com o degradê (sem 'ilus') até chegarem as imagens  [erro: "+String(e.message).slice(0,60)+"]",false)}
 try{t("os estados e a folha continuam: tocar no círculo da 1ª fase abre a folha com os 3 níveis",(zv("abrirFolhaFase(fasesDoAno(3)[0].id)"),Q("#folha .nv").length===3));}catch(e){t("os estados e a folha continuam: tocar no círculo da 1ª fase abre a folha com os 3 níveis  [erro: "+String(e.message).slice(0,60)+"]",false)}
 zv("fecharFolha()");
 /* abrir a aba rola até a fase atual */
@@ -379,7 +379,7 @@ const vistos=[];z.w.Element.prototype.scrollIntoView=function(){vistos.push(this
 zv("S.fases={'a3-posicional':{niveis:{bronze:{ok:true},prata:{ok:true},ouro:{ok:true}},viu:true}};save();ir('fases')");
 try{t("ao abrir a aba, a trilha rola até a fase atual (a primeira disponível)",typeof zv("rolarTrilha")==="string"||zv("typeof rolarTrilha")==="function"?(zv("rolarTrilha()"),vistos.length>0&&vistos[vistos.length-1].dataset&&vistos[vistos.length-1].dataset.fase===zv("fasesDoAno(3)[1].id")):false,vistos.length);}catch(e){t("ao abrir a aba, a trilha rola até a fase atual (a primeira disponível)  [erro: "+String(e.message).slice(0,60)+"]",false)}
 try{t("CSS: a zona ilustrada mantém a proporção da imagem e o círculo dela tem pelo menos 44px",/\.zona\.ilus\{[^}]*aspect-ratio:800\/1732/.test(lerArq("css/trilha.css").replace(/\s+/g,""))&&/\.ilus\.circulo\{[^}]*width:(4[4-9]|[5-9]\d)px/.test(lerArq("css/trilha.css").replace(/\s+/g,"").replace(/\.zona\.ilus\.circulo/g,".ilus.circulo")));}catch(e){t("CSS: a zona ilustrada mantém a proporção da imagem e o círculo dela tem pelo menos 44px  [erro: "+String(e.message).slice(0,60)+"]",false)}
-try{t("sw.js: pokemath-v45 e a imagem da zona na lista para funcionar offline",/const V="pokemath-v45"/.test(lerArq("sw.js"))&&lerArq("sw.js").includes('"img/zonas/ano3.webp"'));}catch(e){t("sw.js: pokemath-v11 e a imagem da zona na lista para funcionar offline  [erro: "+String(e.message).slice(0,60)+"]",false)}
+try{t("sw.js: pokemath-v44 e a imagem da zona na lista para funcionar offline",/const V="pokemath-v44"/.test(lerArq("sw.js"))&&lerArq("sw.js").includes('"img/zonas/ano3.webp"'));}catch(e){t("sw.js: pokemath-v11 e a imagem da zona na lista para funcionar offline  [erro: "+String(e.message).slice(0,60)+"]",false)}
 z.w.close();
 }
 
@@ -404,7 +404,7 @@ try{zv("fecharFolha()");}catch(e){}
 try{t("tela: a folha fica no MEIO da tela (centralizada), não colada embaixo",/\.folhaFundo\{[^}]*align-items:center/.test(css)&&!/\.folhaFundo\{[^}]*flex-end/.test(css)&&!/\.folha\{[^}]*border-radius:20px20px00/.test(css));}catch(e){t("tela: a folha fica no MEIO da tela (centralizada), não colada embaixo  [erro: "+String(e.message).slice(0,60)+"]",false)}
 try{t("tela: a laje e as medalhas têm tamanho de toque confortável (medalha com pelo menos 72px)",/\.laje\.nv(\.refazer)?\{[^}]*width:(7[2-9]|[89]\d|1\d\d)px/.test(css.replace(/\.folha\.laje/g,".laje")));}catch(e){t("tela: a laje e as medalhas têm tamanho de toque confortável (medalha com pelo menos 72px)  [erro: "+String(e.message).slice(0,60)+"]",false)}
 try{t("movimento: 'reduzir movimento' desliga o brilho das medalhas",/body\.reduzir[^{]*\.nv[^{]*\{[^}]*animation:none/.test(css));}catch(e){t("movimento: 'reduzir movimento' desliga o brilho das medalhas  [erro: "+String(e.message).slice(0,60)+"]",false)}
-try{t("sw.js: pokemath-v45",/const V="pokemath-v45"/.test(lerArq("sw.js")));}catch(e){t("sw.js: pokemath-v30  [erro: "+String(e.message).slice(0,60)+"]",false)}
+try{t("sw.js: pokemath-v44",/const V="pokemath-v44"/.test(lerArq("sw.js")));}catch(e){t("sw.js: pokemath-v30  [erro: "+String(e.message).slice(0,60)+"]",false)}
 z.w.close();
 }
 
@@ -417,7 +417,7 @@ try{const b=fs.readFileSync(path.join(DIR,"img/pokemon/pyri.webp"));t("Pyri: img
 try{t("Pyri: IMG(Pyri) devolve a figura nova; Pyrelis e Pyron seguem com o desenho provisório; um Pokémon comum segue na PokéAPI",zv("IMG(PYRI_ID)")==="img/pokemon/pyri.webp"&&zv("IMG(PYRELIS_ID)===PYRI_IMG&&IMG(PYRON_ID)===PYRI_IMG")===true&&/PokeAPI\/sprites/.test(zv("IMG(25)")));}catch(e){t("Pyri: IMG(Pyri) devolve a figura nova; Pyrelis e Pyron seguem com o desenho provisório; um Pokémon comum segue na PokéAPI  [erro: "+String(e.message).slice(0,60)+"]",false)}
 try{zv("S.comp=PYRI_ID;ir('cuidar')");}catch(e){}
 try{t("Pyri: aparece na tela do Cuidar quando é o companheiro",/img\/pokemon\/pyri\.webp/.test(U("#app").innerHTML));}catch(e){t("Pyri: aparece na tela do Cuidar quando é o companheiro  [erro: "+String(e.message).slice(0,60)+"]",false)}
-try{t("sw.js: pokemath-v45 e a figura do Pyri na lista (offline)",/const V="pokemath-v45"/.test(lerArq("sw.js"))&&lerArq("sw.js").includes('"img/pokemon/pyri.webp"'));}catch(e){t("sw.js: pokemath-v30 e a figura do Pyri na lista (offline)  [erro: "+String(e.message).slice(0,60)+"]",false)}
+try{t("sw.js: pokemath-v44 e a figura do Pyri na lista (offline)",/const V="pokemath-v44"/.test(lerArq("sw.js"))&&lerArq("sw.js").includes('"img/pokemon/pyri.webp"'));}catch(e){t("sw.js: pokemath-v30 e a figura do Pyri na lista (offline)  [erro: "+String(e.message).slice(0,60)+"]",false)}
 /* ---------- Macetes: dados e funções ---------- */
 const IDM=zv("MACETES.map(m=>m.id).join()");
 try{t("macetes: a lista tem as medidas, as casas, somar, vai um, empréstimo, as tabuadas 2 a 11, dividir, comparar, pares/ímpares, sequências e (Lote B/C) figuras, tempo e dinheiro",IDM==="medidas-comprimento,casas,somar,vaium,emprestimo,tab2,tab3,tab4,tab5,tab6,tab7,tab8,tab9,tab10,tab11,dividir,comparar,parimpar,sequencia,figuras,tempo,dinheiro,tabelas,acaso,casas4,comparar4,somar4,subtrair4,props4,comprimento4,perimarea4,multiplicar4,propmult4,dividir4,multdiv4,massacap4,tempotemp4,fracoes4,fracq4,retas4,figuras4,solidos4,local4,decimais4,padroes4,graficos4,acaso4,classes5,arred5,somasub5,expr5,solidos5,poligonos5",IDM);}catch(e){t("macetes: a lista tem comprimento, ×5, ×4, ×9, ×10 e ×11  [erro: "+String(e.message).slice(0,60)+"]",false)}
@@ -877,7 +877,7 @@ sb.w.close();
  try{await jogarNivel(s,"a3-paresimpares","bronze");await jogarNivel(s,"a3-paresimpares","prata");now+=DIA;await jogarNivel(s,"a3-paresimpares","ouro");
   t("jogar Pares e ímpares: os 3 níveis (com ligar muitos-para-um) terminam",st(ev,"a3-paresimpares")==="concluido,concluido,concluido",st(ev,"a3-paresimpares"))}catch(e){t("jogar Pares  [erro: "+String(e.message).slice(0,60)+"]",false)}
  s.w.close()}
-t("sw.js: pokemath-v45 (arquivos mudaram)",/const V="pokemath-v45"/.test(lerArq("sw.js")));
+t("sw.js: pokemath-v44 (arquivos mudaram)",/const V="pokemath-v44"/.test(lerArq("sw.js")));
 }
 
 t("limite diário: a chave temporária SEM_LIMITE_TENTATIVAS está ligada no app (os testes rodam com ela desligada, para provar a regra)",/const SEM_LIMITE_TENTATIVAS=true;/.test(lerArq("js/conteudo/matriz.js"))&&/SEM_LIMITE_TENTATIVAS\?cfgF/.test(lerArq("js/motor/trilha.js")));
@@ -940,7 +940,7 @@ T("a dica paga também vale na repetição da questão errada e não cobra de no
   const rep=ev3("FS.ses.fila[FS.ses.fila.length-1]");return {ok:c===7&&rep.rep===true&&!!rep.dicaPaga&&ev3("S.coins")===7,m:JSON.stringify([c,rep.rep,ev3("S.coins"),!!U("#bt-dica")&&U("#bt-dica").disabled,ev3("FS.ses.estado"),ev3("FS.ses.fila.length")])}});
 T("as moedas gastas continuam salvas (save) e o saldo mostrado no topo acompanha",()=>{mostra(gerar("adicao",1,"digitar"),"a3-adicao",10);U("#bt-dica").click();return JSON.parse(sb.w.localStorage.getItem("tabuada-pokemon-v1")).coins===7});
 sb.w.close();
-t("sw.js: pokemath-v45",/const V="pokemath-v45"/.test(lerArq("sw.js")));
+t("sw.js: pokemath-v44",/const V="pokemath-v44"/.test(lerArq("sw.js")));
 }
 
 
@@ -1412,7 +1412,7 @@ T("imagens: as perguntas de Tabelas e gráficos usam a imagem real (nenhuma cari
     if(/<polygon/.test(h))return {ok:false,m:"carinha em "+ex.visual.tipo};if(/<image/.test(h))viu++}
   return viu>5||{ok:false,m:"imagens vistas: "+viu}});
 T("imagens: o roteiro de tabelas usa a imagem real nos ícones do pictograma (3 ícones = 3 imagens)",()=>EX[3]&&EX[3].img===3&&EX[3].carinha===0&&EX.every(x=>x.carinha===0),JSON.stringify(EX.map(x=>[x.img,x.carinha])));
-T("sw.js: as 6 imagens entram no cache offline e a versão sobe para pokemath-v45",()=>{const s=lerArq("sw.js");return /pokemath-v45/.test(s)&&NOMES_PK.every(n=>s.includes("img/pokemon/"+n+".webp"))});
+T("sw.js: as 6 imagens entram no cache offline e a versão sobe para pokemath-v44",()=>{const s=lerArq("sw.js");return /pokemath-v44/.test(s)&&NOMES_PK.every(n=>s.includes("img/pokemon/"+n+".webp"))});
 /* ---- 3) dinheiro em reais, com vírgula ---- */
 T("dinheiro: parseDin entende 2,30 · 2.30 · R$ 2,30 · 3,5 · 2 e recusa texto, 3 casas e vazio",()=>{
   const p=s=>ev3(`parseDin(${JSON.stringify(s)})`);
@@ -1580,7 +1580,7 @@ T("4º ano CSS: a pedra é uma imagem (pedra.webp) arredondada, em cqw, com a á
 T("4º ano: os arquivos do cenário e da pedra existem — ano4.webp 768×1376 (< 250 KB), pedra.webp com transparência (< 40 KB)",()=>{
   const a=dimWebp("img/zonas/ano4.webp"),p=dimWebp("img/zonas/pedra.webp");
   return !!a&&a.w===768&&a.h===1376&&a.n<250000&&!!p&&p.alpha&&p.w>=200&&p.n<40000||{ok:false,m:JSON.stringify([a,p])}});
-T("4º ano: o cenário e a pedra entram no cache offline (sw.js) — versão pokemath-v45",()=>{const s=lerArq("sw.js");return /pokemath-v45/.test(s)&&s.includes("img/zonas/ano4.webp")&&s.includes("img/zonas/pedra.webp")&&s.includes("js/conteudo/ano4.js")});
+T("4º ano: o cenário e a pedra entram no cache offline (sw.js) — versão pokemath-v44",()=>{const s=lerArq("sw.js");return /pokemath-v44/.test(s)&&s.includes("img/zonas/ano4.webp")&&s.includes("img/zonas/pedra.webp")&&s.includes("js/conteudo/ano4.js")});
 T("4º ano: o index.html carrega ano4.js depois do matriz.js e antes do zonas.js",()=>{const h=lerArq("index.html"),a=h.indexOf("js/conteudo/matriz.js"),b=h.indexOf("js/conteudo/ano4.js"),c=h.indexOf("js/conteudo/zonas.js");return a>0&&b>a&&c>b});
 T("4º ano: a lista antiga (reserva) também mostra as fases 'Em breve' do 4º ano",()=>{abre4(4);const h=dom(ev3("htmlTrilhaLista()"));return h.querySelectorAll(".faseCard.bl").length>=18&&!/As fases deste ano chegam/.test(Array.from(h.querySelectorAll("h2")).find(e=>/4º/.test(e.textContent)).nextElementSibling.textContent)});
 /* ===== v36: TRILHA NO ESTILO MAPA DE AVENTURA (caminho brilhante, pedestais do habitat, Pyri na fase atual, marcador, carta do macete, névoa, JOGAR!) ===== */
@@ -1666,8 +1666,8 @@ T("mapa: 'reduzir movimento' desliga as animações novas (pedestal, Pyri, marca
 T("mapa: o menu de baixo fica por cima do mapa (z-index maior que o dos pedestais, do Pyri e do JOGAR!) e abaixo da folha dos níveis",()=>{
   const nz=+(cssM.match(/(?<![^}])nav\{z-index:(\d+)\}/)||[])[1],jz=+((cssM.match(/(?<![^}])\.jogar\{([^}]*)\}/)||["",""])[1].match(/z-index:(\d+)/)||[])[1];
   return nz>jz&&nz>3&&nz<50||{ok:false,m:nz+" "+jz}});
-T("mapa: as zonas 6 a 9 (sem imagem) e a tábua da reserva continuam como estavam",()=>{
-  abreM(9);return [6,7,8,9].every(a=>!U(`.zona[data-ano="${a}"]`).classList.contains("mapa")&&!U(`.zona[data-ano="${a}"] svg.trilhaSvg`))&&/class="circulo tabua /.test(ev3("noCirculo(FASES[0],0)"))||{ok:false,m:"outros anos"}});
+T("mapa: as zonas 5 a 9 (sem imagem) e a tábua da reserva continuam como estavam",()=>{
+  abreM(9);return [5,6,7,8,9].every(a=>!U(`.zona[data-ano="${a}"]`).classList.contains("mapa")&&!U(`.zona[data-ano="${a}"] svg.trilhaSvg`))&&/class="circulo tabua /.test(ev3("noCirculo(FASES[0],0)"))||{ok:false,m:"outros anos"}});
 }
 /* ========== 4º ANO — LOTE A: fases 1 a 5 (Casas dos números, Comparar e ordenar, Somar, Subtrair, Propriedades e inversas) ========== */
 const IDA=["a4-posicional","a4-comparar","a4-adicao","a4-subtracao","a4-propriedades"];
@@ -1703,7 +1703,7 @@ T("4º ano Lote A: o 3º ano continua com 15 fases e o 4º com 13; fases do 4º 
 T("4º ano Lote A: index.html carrega geradores4.js, explicacao4.js, macetes4.js e ano4.js na ordem certa (depois dos arquivos que eles estendem)",()=>{
   const h=lerArq("index.html"),p=n=>h.indexOf("js/"+n);
   return p("motor/geradores.js")>0&&p("motor/geradores4.js")>p("motor/geradores.js")&&p("motor/explicacao.js")>0&&p("motor/explicacao4.js")>p("motor/explicacao.js")&&p("conteudo/macetes.js")>0&&p("conteudo/macetes4.js")>p("conteudo/macetes.js")&&p("conteudo/ano4.js")>p("conteudo/ano3.js")});
-T("4º ano Lote A: os arquivos novos entram no cache offline (sw.js) — versão pokemath-v45",()=>{const s=lerArq("sw.js");return /pokemath-v45/.test(s)&&["js/motor/geradores4.js","js/motor/explicacao4.js","js/conteudo/macetes4.js"].every(f=>s.includes(f))});
+T("4º ano Lote A: os arquivos novos entram no cache offline (sw.js) — versão pokemath-v44",()=>{const s=lerArq("sw.js");return /pokemath-v44/.test(s)&&["js/motor/geradores4.js","js/motor/explicacao4.js","js/conteudo/macetes4.js"].every(f=>s.includes(f))});
 
 // ---------- geradores: estrutura (todos os níveis e tipos) ----------
 T("4º ano Lote A: todo gerador entrega questões bem formadas em todos os níveis e tipos (enunciado, dica, explicação do erro, resposta inteira até 99999; escolha com 4 opções únicas; ligar com pares únicos)",()=>{
@@ -1929,7 +1929,7 @@ T("4º ano Lote B: a Medidas de comprimento só libera depois dos 3 níveis de P
   ev3(OURO(IDA.concat(IDB.slice(0,3)))+";save()");return a===false&&b===true&&c===false&&lib("a4-propmult")===true||{ok:false,m:[a,b,c].join()}});
 T("4º ano Lote B: index.html carrega geradores4b.js, explicacao4b.js depois dos arquivos do Lote A; sw.js (v24) lista os arquivos novos",()=>{
   const h=lerArq("index.html"),p=n=>h.indexOf("js/"+n),s=lerArq("sw.js");
-  return p("motor/geradores4.js")>0&&p("motor/geradores4b.js")>p("motor/geradores4.js")&&p("motor/explicacao4.js")>0&&p("motor/explicacao4b.js")>p("motor/explicacao4.js")&&p("conteudo/ano4.js")>p("conteudo/ano3.js")&&/pokemath-v45/.test(s)&&["js/motor/geradores4b.js","js/motor/explicacao4b.js"].every(f=>s.includes(f))});
+  return p("motor/geradores4.js")>0&&p("motor/geradores4b.js")>p("motor/geradores4.js")&&p("motor/explicacao4.js")>0&&p("motor/explicacao4b.js")>p("motor/explicacao4.js")&&p("conteudo/ano4.js")>p("conteudo/ano3.js")&&/pokemath-v44/.test(s)&&["js/motor/geradores4b.js","js/motor/explicacao4b.js"].every(f=>s.includes(f))});
 
 T("4º ano Lote B: todo gerador novo entrega questões bem formadas em todos os níveis e tipos (resposta inteira de 0 a 99999, escolha com 4 opções únicas, ligar com pares únicos, dica e erro)",()=>{
   for(const g of Object.values(GB))for(const niv of["bronze","prata","ouro"])for(const tp of TIPOS_A){
@@ -2315,7 +2315,7 @@ T("4º ano Lote C: 'Em breve' ficou com as 10 fases seguintes (14ª em diante) e
   const l=Array.from(ev3("EM_BREVE[4]"));return l.length===0&&ev3("ZONAS[4].pontos.length")===23||{ok:false,m:l.length+" "+l[0]}});
 T("4º ano Lote C: index.html e sw.js carregam geradores4c.js e explicacao4c.js depois dos do Lote B, e a versão do cache é a v35",()=>{
   const h=lerArq("index.html"),p=n=>h.indexOf("js/"+n),s=lerArq("sw.js");
-  return p("motor/geradores4c.js")>p("motor/geradores4b.js")&&p("motor/explicacao4c.js")>p("motor/explicacao4b.js")&&/pokemath-v45/.test(s)&&["js/motor/geradores4c.js","js/motor/explicacao4c.js"].every(f=>s.includes(f))||{ok:false,m:"registro"}});
+  return p("motor/geradores4c.js")>p("motor/geradores4b.js")&&p("motor/explicacao4c.js")>p("motor/explicacao4b.js")&&/pokemath-v44/.test(s)&&["js/motor/geradores4c.js","js/motor/explicacao4c.js"].every(f=>s.includes(f))||{ok:false,m:"registro"}});
 T("4º ano Lote C: na trilha a 10ª pedra é a Dividir e as 13 fases seguem em sequência (a 1ª disponível, as outras bloqueadas), com 10 'em breve' desativadas",()=>{
   abreA(4);const z='.zona[data-ano="4"] ';const b=Q(z+"button.circulo.pedestal[data-fase]");
   return b.length===23&&b.slice(9,13).map(x=>x.dataset.fase).join()===IDC.join()&&Q(z+"button.circulo.pedestal.embreve[disabled]").length===0||{ok:false,m:b.length}});
@@ -2438,7 +2438,7 @@ T("conta armada CSS: vermelho para o número da vez, azul para o que acabou de s
   const c=lerArq("css/novo.css").replace(/\s+/g,"");
   return /\.pm-ca\.vm\{color:#e53935\}/.test(c)&&/\.pm-ca\.az\{color:#1e63d6\}/.test(c)&&/\.pm-ca\.cz\{color:#9aa3b5\}/.test(c)&&/\.pm-tab\.vm\{[^}]*line-through/.test(c)||{ok:false,m:"css"}});
 T("conta armada: as explicações moram no explicacao4c.js (o multN antigo da caixa de áreas saiu do explicacao4b.js) e o sw.js está na v37",()=>
-  !/multN\(a,b\)\{/.test(lerArq("js/motor/explicacao4b.js"))&&/multN\(a,b\)\{/.test(lerArq("js/motor/explicacao4c.js"))&&/divN\(a,b\)\{/.test(lerArq("js/motor/explicacao4c.js"))&&/pokemath-v45/.test(lerArq("sw.js"))||{ok:false,m:"arquivos"});
+  !/multN\(a,b\)\{/.test(lerArq("js/motor/explicacao4b.js"))&&/multN\(a,b\)\{/.test(lerArq("js/motor/explicacao4c.js"))&&/divN\(a,b\)\{/.test(lerArq("js/motor/explicacao4c.js"))&&/pokemath-v44/.test(lerArq("sw.js"))||{ok:false,m:"arquivos"});
 }
 
 /* ===== v38: × e ÷ na ordem em que aparecem + quadro de transformação de massa e capacidade (e por que a frase serve) ===== */
@@ -2478,7 +2478,7 @@ T("quadro — o macete de Massa e capacidade mostra os dois quadros (kg … mg e
   if(!m.quadros||m.quadros.length!==2||qs.length!==2)return {ok:false,m:"quadros"};
   const linha=(q,c)=>[...q.querySelectorAll("tr."+c+" td")].map(e=>e.textContent).join(" ");
   return linha(qs[0],"fr")==="K H DA M D C M"&&linha(qs[0],"un")==="kg hg dag g dg cg mg"&&linha(qs[1],"un")==="kL hL daL L dL cL mL"&&qs[0].querySelector("td.meio").textContent==="g"&&qs[1].querySelector("td.meio").textContent==="L"&&/começo do nome/.test(m.explicacao)&&/Só muda a unidade do meio|só muda a unidade do meio/i.test(m.explicacao)&&/× 10/.test(qs[0].textContent)||{ok:false,m:linha(qs[0],"un")}});
-T("v38: sw.js na versão pokemath-v45",()=>/pokemath-v45/.test(lerArq("sw.js")));
+T("v38: sw.js na versão pokemath-v44",()=>/pokemath-v44/.test(lerArq("sw.js")));
 }
 
 /* ===== Lote D (v39): fases 14 e 15 — Frações e Fração de uma quantidade ===== */
@@ -2494,7 +2494,7 @@ T("4º ano Lote D: 'Em breve' ficou com as 8 fases seguintes (Retas e ângulos �
   const l=Array.from(ev3("EM_BREVE[4]"));return l.length===0&&ev3("ZONAS[4].pontos.length")===23||{ok:false,m:l.length+" "+l[0]}});
 T("4º ano Lote D: index.html e sw.js carregam geradores4d.js e explicacao4d.js depois dos do Lote C, e o cache é a v39",()=>{
   const h=lerArq("index.html"),p=n=>h.indexOf("js/"+n),s=lerArq("sw.js");
-  return p("motor/geradores4d.js")>p("motor/geradores4c.js")&&p("motor/explicacao4d.js")>p("motor/explicacao4c.js")&&/pokemath-v45/.test(s)&&["js/motor/geradores4d.js","js/motor/explicacao4d.js"].every(f=>s.includes(f))||{ok:false,m:"registro"}});
+  return p("motor/geradores4d.js")>p("motor/geradores4c.js")&&p("motor/explicacao4d.js")>p("motor/explicacao4c.js")&&/pokemath-v44/.test(s)&&["js/motor/geradores4d.js","js/motor/explicacao4d.js"].every(f=>s.includes(f))||{ok:false,m:"registro"}});
 T("4º ano Lote D: os geradores entregam questões bem formadas em todos os níveis e tipos (resposta inteira, escolha com 4 opções únicas, ligar com pares únicos, dica e erro)",()=>{
   for(const g of Object.values(GD))for(const niv of["bronze","prata","ouro"])for(const tp of TIPOS_A)for(const ex of liv(g,tp,niv,30)){
     const w=`${g} ${niv} ${tp}: `;
@@ -2599,7 +2599,7 @@ T("4º ano Lote E: 'Em breve' ficou com as 4 últimas fases (Decimais e dinheiro
   const l=Array.from(ev3("EM_BREVE[4]"));return l.length===0&&ev3("ZONAS[4].pontos.length")===23||{ok:false,m:l.join()}});
 T("4º ano Lote E: index.html e sw.js carregam geradores4e.js e explicacao4e.js depois dos do Lote D, e o cache é a v40",()=>{
   const h=lerArq("index.html"),p=n=>h.indexOf("js/"+n),s=lerArq("sw.js");
-  return p("motor/geradores4e.js")>p("motor/geradores4d.js")&&p("motor/explicacao4e.js")>p("motor/explicacao4d.js")&&/pokemath-v45/.test(s)&&["js/motor/geradores4e.js","js/motor/explicacao4e.js"].every(f=>s.includes(f))||{ok:false,m:"registro"}});
+  return p("motor/geradores4e.js")>p("motor/geradores4d.js")&&p("motor/explicacao4e.js")>p("motor/explicacao4d.js")&&/pokemath-v44/.test(s)&&["js/motor/geradores4e.js","js/motor/explicacao4e.js"].every(f=>s.includes(f))||{ok:false,m:"registro"}});
 T("4º ano Lote E: os geradores entregam questões bem formadas em todos os níveis e tipos; o cálculo confere; nomes (agudo, prisma, B3…) só em escolher/ligar e digitar/completar só com números",()=>{
   for(const g of Object.values(GE))for(const ex of todos(g,25)){
     const w=`${g} ${ex.niv} ${ex.tp}: `;
@@ -2719,7 +2719,7 @@ T("4º ano Lote F: o 4º ano ficou completo — 'Em breve' vazio, 23 pedestais d
   abre4(4);const z='.zona[data-ano="4"] ';return ev3("EM_BREVE[4].length")===0&&ev3("ZONAS[4].pontos.length")===23&&Q(z+"button.circulo.pedestal[data-fase]").length===23&&Q(z+"button.circulo.pedestal.embreve").length===0&&Q(z+"li.breve").length===0&&Q(z+".nuvem").length===0||{ok:false,m:Q(z+"button.circulo.pedestal[data-fase]").length}});
 T("4º ano Lote F: index.html e sw.js carregam geradores4f.js e explicacao4f.js depois dos do Lote E, e o cache é a v41",()=>{
   const h=lerArq("index.html"),p=n=>h.indexOf("js/"+n),s=lerArq("sw.js");
-  return p("motor/geradores4f.js")>p("motor/geradores4e.js")&&p("motor/explicacao4f.js")>p("motor/explicacao4e.js")&&p("motor/geradores4f.js")<p("motor/explicacao4.js")&&/pokemath-v45/.test(s)&&["js/motor/geradores4f.js","js/motor/explicacao4f.js"].every(f=>s.includes(f))||{ok:false,m:"registro"}});
+  return p("motor/geradores4f.js")>p("motor/geradores4e.js")&&p("motor/explicacao4f.js")>p("motor/explicacao4e.js")&&p("motor/geradores4f.js")<p("motor/explicacao4.js")&&/pokemath-v44/.test(s)&&["js/motor/geradores4f.js","js/motor/explicacao4f.js"].every(f=>s.includes(f))||{ok:false,m:"registro"}});
 T("4º ano Lote F: os geradores entregam questões bem formadas em todos os níveis e tipos; o cálculo confere; nomes (par, certo, Pikachu…) só em escolher/ligar",()=>{
   for(const g of Object.values(GF))for(const ex of todos(g,25)){
     const w=`${g} ${ex.niv} ${ex.tp}: `;
@@ -2862,7 +2862,7 @@ T("v42: Multiplicar (fase 8) e Dividir (fase 10) explicam as duas contas do livr
   const f8=ev3("JSON.parse(JSON.stringify(FASES.find(f=>f.id==='a4-multiplicacao')))"),f10=ev3("JSON.parse(JSON.stringify(FASES.find(f=>f.id==='a4-divisao')))");
   const n8=ev3("roteiroDaFase(FASES.find(f=>f.id==='a4-multiplicacao')).passos.length"),n10=ev3("roteiroDaFase(FASES.find(f=>f.id==='a4-divisao')).passos.length");
   return JSON.stringify(f8.roteiro)==='["dupla",["multN",236,4],["multN2",36,24]]'&&JSON.stringify(f10.roteiro)==='["dupla",["divN",156,4],["divN",864,24]]'&&n8===8+10&&n10===13+14&&/dois algarismos/.test(f8.topicos.join())&&/dois algarismos/.test(f10.topicos.join())||{ok:false,m:[n8,n10,JSON.stringify(f8.roteiro)].join(" ")}});
-T("v42: index.html e sw.js carregam explicacao4g.js depois de explicacao4f.js, e o cache é a v42",()=>{const h=lerArq("index.html"),s=lerArq("sw.js");return h.indexOf("js/motor/explicacao4g.js")>h.indexOf("js/motor/explicacao4f.js")&&s.includes("js/motor/explicacao4g.js")&&/pokemath-v45/.test(s)});
+T("v42: index.html e sw.js carregam explicacao4g.js depois de explicacao4f.js, e o cache é a v42",()=>{const h=lerArq("index.html"),s=lerArq("sw.js");return h.indexOf("js/motor/explicacao4g.js")>h.indexOf("js/motor/explicacao4f.js")&&s.includes("js/motor/explicacao4g.js")&&/pokemath-v44/.test(s)});
 ev3("S.cfg.anoEscolar=4;"+OURO(ev3("fasesDoAno(4).map(f=>f.id)"))+";save()");
 const xm=await rodar("a4-multiplicacao","multN2","36,24",EXTRA_V),EM=xm.ex.map(y=>y?JSON.parse(y):{}),FM=ev3("ROT.multN2(36,24).passos.map(p=>p.fala)");
 T("explicação 36 × 24: 10 passos de 3 a 5 s, regra no alto, Pyri devagar andando a cada passo; resumo com 3 ideias",()=>{const g=xm.g;const ns=EM.slice(0,9).map(e=>e.n);
@@ -2949,13 +2949,13 @@ T("5º ano: as 4 fases do Lote A seguem o livro (U1 e U2), com área, tópicos, 
   for(let i=0;i<4;i++){const x=f[i];if(x.id!==ID5[i]||x.titulo!==T5[i]||x.ordem!==i+1||x.ano!==5||x.gerador!==G5[x.id]||x.macete!==M5[x.id]||!x.resumo||!(x.topicos&&x.topicos.length>=3)||ev3(`typeof ROT['${x.roteiro[0]}']`)!=="function"||ev3(`typeof GER['${x.gerador}']`)!=="function")return {ok:false,m:x.id}}
   const b=ev3("EM_BREVE[5]");return JSON.stringify(b)===JSON.stringify(BREVE5)&&f.length+b.length===24||{ok:false,m:JSON.stringify(b)}});
 T("5º ano: a zona Torre Arco-íris (Ho-Oh) mostra as fases prontas (6 na v44) e as 18 'em breve' quando o 5º ano está liberado, e fica trancada no 4º",()=>{
-  ev3("S.cfg.anoEscolar=5;save();voltarTrilha();ir('fases')");const z='.zona[data-ano="5"] ';const a=Q(z+"[data-fase]").length,br=new Set(Q(z+".embreve,"+z+"li.breve").map(e=>e.closest("li")||e)).size,h=(U(z+"h2")||{textContent:""}).textContent;
+  ev3("S.cfg.anoEscolar=5;save();voltarTrilha();ir('fases')");const z='.zona[data-ano="5"] ';const a=Q(z+"[data-fase]").length,br=Q(z+".embreve,"+z+"li.breve").length,h=(U(z+"h2")||{textContent:""}).textContent;
   ev3("S.cfg.anoEscolar=4;save();voltarTrilha();ir('fases')");const tr=U('.zona[data-ano="5"]');const bloq=tr&&tr.classList.contains("bloq");
   return a===6&&br===18&&/Torre Arco-íris/.test(h)&&ev3("ZONAS[5].lendario.nome")==="Ho-Oh"&&bloq||{ok:false,m:[a,br,h,bloq].join()}});
 T("5º ano: index.html e sw.js carregam ano5.js, macetes5.js, geradores5a.js e explicacao5a.js na ordem certa; cache v43",()=>{
   const h=lerArq("index.html"),s=lerArq("sw.js"),p=n=>h.indexOf("js/"+n);
   return p("conteudo/ano5.js")>p("conteudo/ano4.js")&&p("conteudo/ano5.js")<p("conteudo/zonas.js")&&p("conteudo/macetes5.js")>p("conteudo/macetes4.js")&&p("motor/geradores5a.js")>p("motor/geradores4f.js")&&p("motor/explicacao5a.js")>p("motor/explicacao4g.js")
-    &&["js/conteudo/ano5.js","js/conteudo/macetes5.js","js/motor/geradores5a.js","js/motor/explicacao5a.js"].every(f=>s.includes(f))&&/pokemath-v45/.test(s)||{ok:false,m:"registro"}});
+    &&["js/conteudo/ano5.js","js/conteudo/macetes5.js","js/motor/geradores5a.js","js/motor/explicacao5a.js"].every(f=>s.includes(f))&&/pokemath-v44/.test(s)||{ok:false,m:"registro"}});
 T("5º ano: número por extenso como no livro (482 315 = quatrocentos e oitenta e dois mil, trezentos e quinze; 305 040; 100; 1 000; 100 000; 999 999 …)",()=>{
   const t={482315:"quatrocentos e oitenta e dois mil, trezentos e quinze",305040:"trezentos e cinco mil e quarenta",100:"cem",101:"cento e um",1000:"mil",1100:"mil e cem",2015:"dois mil e quinze",100000:"cem mil",700020:"setecentos mil e vinte",999999:"novecentos e noventa e nove mil, novecentos e noventa e nove",14016:"catorze mil e dezesseis",250300:"duzentos e cinquenta mil e trezentos"};
   for(const [n,s] of Object.entries(t))if(ev3(`porExtenso5(${n})`)!==s)return {ok:false,m:n+" → "+ev3(`porExtenso5(${n})`)};return true});
@@ -3060,7 +3060,7 @@ T("5º ano Lote B: fases 5 (Sólidos e planificações) e 6 (Polígonos) na orde
   const ok=[["a5-solidos","Sólidos e planificações","solidos5"],["a5-poligonos","Polígonos","poligonos5"]].every(([id,t,g],i)=>{const x=f[4+i];return x.id===id&&x.titulo===t&&x.ordem===5+i&&x.area==="Geometria"&&x.gerador===g&&x.macete===g&&x.roteiro[0]===g&&x.topicos.length>=3&&ev3(`typeof ROT['${g}']`)==="function"});
   return ok&&ev3("EM_BREVE[5].length")===18&&ev3("EM_BREVE[5][0]")==="Multiplicar"||{ok:false,m:"fases"}});
 T("5º ano Lote B: index.html e sw.js carregam geradores5b.js e explicacao5b.js depois dos do Lote A; cache v44",()=>{const h=lerArq("index.html"),s=lerArq("sw.js");
-  return h.indexOf("js/motor/geradores5b.js")>h.indexOf("js/motor/geradores5a.js")&&h.indexOf("js/motor/explicacao5b.js")>h.indexOf("js/motor/explicacao5a.js")&&s.includes("js/motor/geradores5b.js")&&s.includes("js/motor/explicacao5b.js")&&/pokemath-v45/.test(s)});
+  return h.indexOf("js/motor/geradores5b.js")>h.indexOf("js/motor/geradores5a.js")&&h.indexOf("js/motor/explicacao5b.js")>h.indexOf("js/motor/explicacao5a.js")&&s.includes("js/motor/geradores5b.js")&&s.includes("js/motor/explicacao5b.js")&&/pokemath-v44/.test(s)});
 T("5º ano Lote B: questões bem formadas em todos os níveis e tipos (cálculo confere, dicas sem números, nomes só em escolher/ligar)",()=>{
   for(const g of Object.values(GB))for(const ex of todosB(g,25)){const w=`${g} ${ex.niv} ${ex.tp}: `;
     if(typeof ex.dica!=="string"||ex.dica.length<10||/\d/.test(ex.dica)||typeof ex.erro!=="string"||ex.erro.length<8)return {ok:false,m:w+"dica/erro "+ex.dica};
@@ -3129,63 +3129,6 @@ T("explicação Polígonos: segmento × reta; régua do 0 ao 5 (5 cm); macete co
   const {E}=RB.poligonos5;return /segmento/.test(E[0].az)&&/reta/.test(E[0].vm)&&E[1].seg==="0-50"&&/AB = 5 cm/.test(E[1].res)&&/comece no zero/.test(E[2].regra)&&E[2].seg==="20-70"&&/7 − 2 = 5 cm/.test(E[2].res)&&E[3].seg==="0-45"&&/45 mm/.test(E[3].res)
     &&/é polígono/.test(E[4].az)&&/curva: não/.test(E[4].vm)&&/triângulo: 3/.test(E[5].vm)&&/octógono: 8/.test(E[5].vm+E[5].az)&&E[6].marcas>=5&&E[7].quad===1&&/quadrado: os dois/.test(E[7].vm)&&/quadrado = retângulo \+ losango/.test(E[7].res)||{ok:false,m:JSON.stringify(E.map(e=>[e.seg,e.az,e.vm,e.res]))}});
 }
-
-/* ========== v45: cenário do 5º ano (Torre Arco-íris) — imagem da Joyce, pedra de musgo como botão, 24 pontos, Ho-Oh voando ========== */
-const abre5Z=(extra)=>ev3("S.cfg.anoEscolar=5;S.tentNivel=null;"+OURO(ev3("fasesDoAno(3).concat(fasesDoAno(4)).map(f=>f.id)"))+";"+(extra||"")+";save();FS.vista='trilha';tela='fases';render()");
-T("v45: os arquivos do cenário do 5º ano existem — ano5.webp 768×1376 (< 250 KB) e pedra5.webp com transparência (< 40 KB)",()=>{
-  const a=dimWebp("img/zonas/ano5.webp"),p=dimWebp("img/zonas/pedra5.webp");
-  return !!a&&a.w===768&&a.h===1376&&a.n<250000&&!!p&&p.alpha&&p.w>=200&&p.n<40000||{ok:false,m:JSON.stringify([a,p])}});
-T("v45: o cenário e a pedra do 5º ano entram no cache offline (sw.js), junto com as imagens do 3º e do 4º ano",()=>{const s=lerArq("sw.js");
-  return ["img/zonas/ano3.webp","img/zonas/ano4.webp","img/zonas/pedra.webp","img/zonas/ano5.webp","img/zonas/pedra5.webp"].every(f=>s.includes('"'+f+'"'))});
-T("v45: a zona 5 tem fundo ano5.webp, aspecto 768/1376, botão pedestal com a pedra (tema.img), cores do tema, Natu e Hoothoot de enfeite e o Ho-Oh voando",()=>{
-  const z=JSON.parse(ev3("JSON.stringify(ZONAS[5])"));const t=z.tema||{};
-  const ok=z.fundo==="img/zonas/ano5.webp"&&z.aspecto==="768/1376"&&z.botao==="pedestal"&&t.img==="img/zonas/pedra5.webp"
-    &&["pd1","pd2","rim","lado","glow","cam","cam2"].every(k=>/^#[0-9a-f]{6}$/i.test(t[k]))&&(t.decor||[]).map(d=>d[0]).join()==="177,163"
-    &&Array.isArray(t.voa)&&t.voa[0]===250&&t.voa[1]>=35&&t.voa[1]<=65&&t.voa[2]>=25&&t.voa[2]<=45&&z.lendario.id===250&&z.nome==="Torre Arco-íris";
-  return ok||{ok:false,m:JSON.stringify(z).slice(0,300)}});
-T("v45: 24 pontos (6 fases + 18 em breve) subindo o caminho de pedras: começam embaixo (y ≥ 90%), terminam perto da torre (y ≤ 55%), nunca descem e não se encostam",()=>{
-  const P=JSON.parse(ev3("JSON.stringify(ZONAS[5].pontos)")),n=ev3("fasesDoAno(5).length+EM_BREVE[5].length"),K=1376/768;
-  if(P.length!==24||n!==24)return {ok:false,m:P.length+" pontos / "+n};
-  if(!P.every(p=>p[0]>=8&&p[0]<=92&&p[1]>=40&&p[1]<=97))return {ok:false,m:"fora"};
-  if(!(P[0][1]>=90&&P[23][1]<=55))return {ok:false,m:"início/fim "+P[0]+" "+P[23]};
-  for(let i=1;i<24;i++)if(P[i][1]>P[i-1][1])return {ok:false,m:"desce em "+i};
-  for(let i=0;i<24;i++)for(let j=i+1;j<24;j++){const dx=Math.abs(P[i][0]-P[j][0]),dy=Math.abs(P[i][1]-P[j][1])*K;if(dx<17&&dy<9)return {ok:false,m:"encostam "+i+","+j}}
-  return true});
-T("v45: no 5º ano a zona vira mapa ilustrado (ilus + mapa + pdimg) com o cenário, o caminho brilhante e cada fase numa pedra, na posição do seu ponto",()=>{
-  abre5Z();const z=U('.zona[data-ano="5"]'),st=z.getAttribute("style")||"",P=JSON.parse(ev3("JSON.stringify(ZONAS[5].pontos)"));
-  const li=[...z.querySelectorAll("ol.caminhoI > li")],b=[...z.querySelectorAll("button.circulo.pedestal")];
-  const pos=li.every((l,i)=>(l.getAttribute("style")||"").replace(/\s/g,"")===`left:${P[i][0]}%;top:${P[i][1]}%`);
-  const fs=b.filter(x=>x.dataset.fase).map(x=>x.dataset.fase).join()===ev3("fasesDoAno(5).map(f=>f.id).join()");
-  return ["ilus","mapa","pdimg"].every(c=>z.classList.contains(c))&&/url\(img\/zonas\/ano5\.webp\)/.test(st)&&/aspect-ratio:\s*768\/1376/.test(st)&&li.length===24&&b.length===24&&pos&&fs
-    &&!!z.querySelector("svg.trilhaSvg")&&z.querySelectorAll("button.circulo.pedestal.embreve[disabled]").length===18||{ok:false,m:[z.className,li.length,b.length,pos,fs].join("|")}});
-T("v45: o Ho-Oh voa no céu da zona 5 (img.voa) e Natu e Hoothoot enfeitam o caminho; as zonas do 3º e do 4º ano não ganham pedra nova nem lendário voando",()=>{
-  abre5Z();const z=U('.zona[data-ano="5"]'),v=z.querySelector("img.decor.voa");
-  const d=[...z.querySelectorAll("img.decor[data-decor]")].map(e=>e.dataset.decor).join();
-  const z3=U('.zona[data-ano="3"]'),z4=U('.zona[data-ano="4"]');
-  return !!v&&v.dataset.voa==="250"&&v.getAttribute("aria-hidden")==="true"&&v.getAttribute("alt")===""&&/left:50%;top:37%/.test((v.getAttribute("style")||"").replace(/\s/g,""))&&d==="177,163"
-    &&!z3.classList.contains("pdimg")&&!z4.classList.contains("pdimg")&&!z3.querySelector(".voa")&&!z4.querySelector(".voa")||{ok:false,m:[!!v,d].join()}});
-T("v45: o Pyri fica na fase atual do 5º ano com as 3 medalhas ao lado, e o JOGAR! continua; depois de concluir a 1ª fase ele anda para a 2ª",()=>{
-  abre5Z();const id1=ev3("fasesDoAno(5)[0].id"),id2=ev3("fasesDoAno(5)[1].id");
-  const l1=U(`.zona[data-ano="5"] button[data-fase="${id1}"]`).closest("li");const a=!!l1.querySelector(".pyriNo")&&!!l1.querySelector(".marcador")&&!!U("#bt-jogar");
-  abre5Z(`S.fases['${id1}']={niveis:{bronze:{ok:true},prata:{ok:true},ouro:{ok:true}},viu:true}`);
-  const b1=U(`.zona[data-ano="5"] button[data-fase="${id1}"]`),l2=U(`.zona[data-ano="5"] button[data-fase="${id2}"]`).closest("li");
-  return a&&b1.classList.contains("concluido")&&!b1.closest("li").querySelector(".pyriNo")&&!!l2.querySelector(".pyriNo")&&U(`.zona[data-ano="5"] button[data-fase="${id2}"]`).classList.contains("disponivel")||{ok:false,m:"pyri"}});
-T("v45: tocar numa pedra do 5º ano abre a folha com Bronze, Prata e Ouro; a pedra tem o nome da fase no rótulo e mostra só o ícone e o número",()=>{
-  abre5Z();const f=ev3("fasesDoAno(5)[0].id"),t=ev3("fasesDoAno(5)[0].titulo"),b=U(`.zona[data-ano="5"] button[data-fase="${f}"]`);
-  const al=b.getAttribute("aria-label")||"",ok1=al.startsWith(t+",")&&!!b.querySelector(".ic")&&b.querySelector(".num").textContent==="1"&&!b.textContent.includes(t);
-  b.click();const n=Q("#folha .nv").length;ev3("fecharFolha()");return ok1&&n===3||{ok:false,m:[al,n].join("|")}});
-T("v45: no 4º ano a zona 5 continua trancada (🔒 e 'Libera quando o ano escolar for 5º'), mesmo com o cenário",()=>{
-  ev3("S.cfg.anoEscolar=4;S.fases={};save();FS.vista='trilha';tela='fases';render()");const z=U('.zona[data-ano="5"]');
-  return z.classList.contains("bloq")&&/🔒/.test(z.querySelector("h2").textContent)&&/Libera quando o ano escolar for 5º/.test(z.textContent)&&Q('.zona[data-ano="5"] button.circulo.pedestal.disponivel').length===0});
-T("v45 CSS: a pedra de musgo é o fundo do botão (../img/zonas/pedra5.webp), sem o disco desenhado, e cada estado tem o seu efeito (verde concluído, cinza trancado e em breve; o brilho de disponível e o laranja de refazer continuam)",()=>{
-  const c=lerArq("css/trilha.css").replace(/\s+/g," ");const r=sel=>{const m=c.match(new RegExp(sel.replace(/[.*+?^${}()|[\]\\]/g,"\\$&")+"\\{([^}]*)\\}"));return m?m[1]:null};
-  const base=r(".zona.pdimg .circulo.pedestal")||"",con=r(".zona.pdimg .circulo.pedestal.concluido")||"",blo=r(".zona.pdimg .circulo.pedestal.bloqueado")||"",emb=r(".zona.pdimg .circulo.pedestal.embreve")||"";
-  return /background:url\(\.\.\/img\/zonas\/pedra5\.webp\)/.test(base)&&/border:0/.test(base)&&/box-shadow:none/.test(base)&&!/animation/.test(base)
-    &&/#4be37d/.test(con)&&/grayscale/.test(blo)&&/grayscale/.test(emb)&&/opacity/.test(emb)
-    &&/\.circulo\.pedestal\.disponivel\{animation:pm-pdBrilho/.test(c)&&/\.circulo\.pedestal\.refazer\{--pdGlow:#ff9a3c;animation:pm-pdBrilho/.test(c)||{ok:false,m:[base,con,blo,emb].join(" || ").slice(0,300)}});
-T("v45 CSS: o Ho-Oh flutua devagar (pm-voa) e para quando a criança pede menos movimento",()=>{
-  const c=lerArq("css/trilha.css").replace(/\s+/g," ");
-  return /\.zona\.mapa \.decor\.voa\{[^}]*animation:pm-voa \d+s/.test(c)&&/@keyframes pm-voa/.test(c)&&/body\.reduzir \.zona\.mapa \.decor\.voa\{animation:none\}/.test(c)&&/prefers-reduced-motion:reduce\)\{\.zona\.mapa \.decor\.voa\{animation:none\}/.test(c)});
 
 sb.w.close();
 }

@@ -311,6 +311,7 @@ function htmlGrupos(v){
 function visEstatico(v){
   if(!v)return"";
   if(v.tipo==="geo")return `<div class="visSvg geo">${svgGeo4(v)}</div>`;
+  if(v.tipo==="regua5")return `<div class="visSvg regua5">${svgRegua5(v)}</div>`;
   if(v.tipo==="cent")return `<div class="visSvg cent">${svgCent4(v.n)}</div>`;
   if(v.tipo==="pizza")return `<div class="visSvg pizza">${svgPizza(v.d,v.n,v)}</div>`;
   if(v.tipo==="barraFr")return `<div class="visSvg barraFr">${svgBarraFr(v.d,v.n)}</div>`;

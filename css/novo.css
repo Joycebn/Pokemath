@@ -276,3 +276,5 @@ nav button{padding:10px 1px;font-size:.7rem}
 .pm-tc4.cab{background:#eef2ff;color:#3b4a8a}.pm-tc4.vm{background:#ffe1df;border-color:#e53935;color:#b71c1c}.pm-tc4.az{background:#dbe8ff;border-color:#1e63d6;color:#0d47a1}
 /* v43 5º ano: algarismo riscado no empréstimo (o novo valor aparece pequeno em cima) */
 .pm-ca.risc{text-decoration:line-through;text-decoration-thickness:3px;text-decoration-color:#e53935}
+/* v44 5º ano: régua (medir segmentos) */
+.visSvg.regua5 svg{max-width:330px;width:100%}
