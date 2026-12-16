@@ -391,3 +391,33 @@ A Joyce pediu para conferir o conteúdo com o livro. O relatório está no proje
   - a Prata sem divisor de 2 algarismos: agora o teste olha só a Prata;
   - a 2ª linha na casa errada: agora o teste confere a posição de cada algarismo (144, 720 e 864 alinhados);
   - a linha não simples sem desenho: agora o teste confere o traçado de cada linha.
+
+## v43 — 5º ano: Lote 0 + Lote A (fases 1 a 4, livro A Conquista Matemática 5, U1 e U2)
+A Joyce mandou o livro do 5º ano e aprovou o plano refeito pela ordem do livro (`claude/ano5_plano.md` e `claude/ano5_lote0a_plano.md`). Decisões: números até 999 999 (sem milhão); arredondar para a dezena, a centena e o milhar.
+- **Lote 0:** `js/conteudo/ano5.js` com 4 fases e 20 "em breve" (24 ao todo, na ordem do livro). `js/conteudo/macetes5.js` (são 51 macetes agora). A zona Torre Arco-íris usa o degradê enquanto a imagem não chega, com o Ho-Oh no portal. Os números grandes aparecem como no livro, com espaço entre as classes (482 315), inclusive nas opções de escolher; a criança digita só os algarismos.
+- **Geradores (`js/motor/geradores5a.js`):**
+  - `numeros5`: valor do algarismo, soma das partes, por extenso (`porExtenso5`), CM…U, decomposição, classes, quantos inteiros, maior e menor número.
+  - `arred5`: comparar, arredondar (5 ou mais sobe), ordenar, sucessor e antecessor, estimar, "qual arredonda para".
+  - `somasub5`: soma até 6 algarismos, subtração pelos zeros, comutativa, 3 parcelas, problemas de 2 etapas, conferir pela inversa.
+  - `expr5`: expressões com e sem parênteses, ☐, igualdade, balança, calculadora com tecla quebrada, problema.
+- **Explicações (`js/motor/explicacao5a.js`):**
+  - `classes5(482315)`, 9 passos: separe de 3 em 3; quadro CM DM UM | C D U; leitura; valor pela casa; decomposição; zero (305 040).
+  - `arred5`, 7 passos: a primeira casa diferente; reta 48 200–48 300; "5 ou mais, sobe"; milhar e dezena; estimar.
+  - `somaA` + `subA` (fase 3 = `dupla`), 18 passos: conta armada colorida até 6 algarismos; na subtração 300 000 − 128 457, o empréstimo passa pelos zeros, riscados como no caderno, com o número novo pequeno em cima.
+  - `igual5`, 8 passos: balança da igualdade; parênteses; calculadora.
+- Arquivos novos: `js/conteudo/ano5.js`, `js/conteudo/macetes5.js`, `js/motor/geradores5a.js`, `js/motor/explicacao5a.js`.
+- Arquivos alterados: `index.html`, `sw.js` (v43), `css/novo.css` (algarismo riscado), `tests/teste_lote1.js`, `tests/teste_nuvem.js`, este LEIA-ME.
+- Testar:
+  - Ponha o ano escolar no 5º ano e limpe o cache.
+  - Na trilha, a zona Torre Arco-íris deve mostrar 4 fases e 20 "em breve".
+  - Jogue as 4 fases (📖 e Bronze, Prata e Ouro) e abra as lâmpadas.
+- Testes:
+  - teste_lote1: 792. Contra a v42, 45 falhavam.
+  - nuvem 199, funções 106, regras 25 e jogo antigo 80.
+  - Todas com FALHARAM: 0.
+- Sabotagens: 20, uma por vez.
+  - 16 foram pegas de primeira.
+  - Uma mutação deu erro de digitação e foi refeita.
+  - Uma, a da tecla quebrada, não mudava nada no código e foi refeita de verdade.
+  - Em 2 casos reforcei o teste: posição das classes no quadro e o "menos de 5, fica".
+  - No fim, as 20 foram pegas.
