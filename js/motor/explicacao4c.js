@@ -22,7 +22,8 @@ Object.assign(ROT,{
   /* ---------- CONTA ARMADA (v37): 156 ÷ 4 na chave — um passo por vez, com o número da vez colorido ----------
      Cores: vermelho (vm) = o que estamos usando agora; azul (az) = o que acabou de ser escrito; cinza (cz) = já usado.
      Macetes: a tabuada do divisor escrita ao lado; "não dá? junte mais um algarismo"; a sobra é sempre menor que o divisor; prova real. */
-  divN(a,b){
+  divN(a,b,sep){
+    const A=sep?String(a).replace(/\B(?=(\d{3})+(?!\d))/g," "):String(a);   /* sep: 5º ano escreve 3 648 com espaço entre as classes (v46) */
     const s=String(a),L=s.length,q0=Math.floor(a/b),r0=a%b,W=300,PS=30,PYY=38,F=F4C(PYY,PS),CW=26,X0=34,Y0=6,CH=36,RH=30;
     const ini=[],cyc=[];let i=0,cur=+s[0];
     while(cur<b&&i<L-1){ini.push({i,cur});i++;cur=cur*10+(+s[i])}
@@ -33,12 +34,12 @@ Object.assign(ROT,{
     const pinta=(els,c)=>els.forEach(e=>{e.classList.remove("vm","az","cz");if(c)e.classList.add(c)});
     const tudoCinza=R=>pinta([...R.box.querySelectorAll(".pm-ca.vm,.pm-ca.az")],"cz");
     const nomeQ=n=>n===1?"vez":"vezes";
-    passos.push(P(`Vamos dividir ${a} por ${b} na chave: o ${a} (dividendo) fica à esquerda e o ${b} (divisor) à direita, depois da chave.`,5000,async(ctx,R)=>{
+    passos.push(P(`Vamos dividir ${A} por ${b} na chave: o ${A} (dividendo) fica à esquerda e o ${b} (divisor) à direita, depois da chave.`,5000,async(ctx,R)=>{
       F.regra(R,"Monte a conta na chave");F.pyri(R,cx(0));
       R.dv=[...s].map((d,k)=>dg(R,d,colX(k),-40));R.dvs=dg(R,String(b),XB+12,-40);
       const lv=criar(R.box,"","pm-ln pm-pop",XB,Y0,3,CH+4),lh=criar(R.box,"","pm-ln pm-pop",XB,Y0+CH+4,W-XB-6,3);
       await voarVarios(ctx,[...R.dv.map((e,k)=>[e,colX(k),Y0]),[R.dvs,XB+12,Y0]],1200,120);R.q=[];R.cur=[];
-      dizer(ctx,`${a} ÷ ${b}`);await F.ir(ctx,R,XB+20,700);await esperar(ctx,600)},
+      dizer(ctx,`${A} ÷ ${b}`);await F.ir(ctx,R,XB+20,700);await esperar(ctx,600)},
       {"dividendo":"o número que vamos repartir ("+a+")","divisor":"o número que divide ("+b+")","chave":"o sinal em forma de L onde se arma a divisão"}));
     passos.push(P(`Macete: antes de começar, escreva a tabuada do ${b} ao lado. Ela mostra na hora quantas vezes o ${b} cabe.`,5000,async(ctx,R)=>{
       F.regra(R,`Macete: tabuada do ${b} ao lado`);await F.ir(ctx,R,TX+50,700);
@@ -78,12 +79,12 @@ Object.assign(ROT,{
           R.cur=[...R.rs.filter(x=>!(c.rem===0&&x.textContent==="0")),e];pinta(R.cur,"vm");if(c.rem===0)R.rs.forEach(x=>x.classList.add("cz"));
           dizer(ctx,`forma ${nx}`);await esperar(ctx,600)}))}
     });
-    passos.push(P(`Acabaram os algarismos: ${a} ÷ ${b} = ${q0}${r0?` e sobra ${r0}`:", sem sobra"}. O ${q0}, embaixo da chave, é o quociente${r0?`; o ${r0} é o resto`:""}.`,4500,async(ctx,R)=>{
+    passos.push(P(`Acabaram os algarismos: ${A} ÷ ${b} = ${q0}${r0?` e sobra ${r0}`:", sem sobra"}. O ${q0}, embaixo da chave, é o quociente${r0?`; o ${r0} é o resto`:""}.`,4500,async(ctx,R)=>{
       F.regra(R,"O resultado fica embaixo da chave");tudoCinza(R);R.tab.forEach(e=>e.classList.remove("az","vm"));pinta(R.q,"az");R.q.forEach(e=>e.classList.add("pm-glow"));
-      await F.ir(ctx,R,qx(Math.floor(R.q.length/2)),700);F.fim(R,`${a} ÷ ${b} = ${q0}${r0?` (resto ${r0})`:""}`,yRes);dizer(ctx,`quociente ${q0}`);await esperar(ctx,800)}));
-    passos.push(P(`Macete da prova real: ${q0} × ${b}${r0?` + ${r0}`:""} = ${a}. Voltou o número do começo, então a divisão está certa!`,4500,async(ctx,R)=>{
+      await F.ir(ctx,R,qx(Math.floor(R.q.length/2)),700);F.fim(R,`${A} ÷ ${b} = ${q0}${r0?` (resto ${r0})`:""}`,yRes);dizer(ctx,`quociente ${q0}`);await esperar(ctx,800)}));
+    passos.push(P(`Macete da prova real: ${q0} × ${b}${r0?` + ${r0}`:""} = ${A}. Voltou o número do começo, então a divisão está certa!`,4500,async(ctx,R)=>{
       F.regra(R,"Macete: confira com a prova real");pinta(R.q,"vm");pinta([R.dvs],"vm");await F.ir(ctx,R,XB+20,700);
-      F.fim(R,`${q0} × ${b}${r0?` + ${r0}`:""} = ${a} ✔`,yRes);pinta(R.dv,"az");dizer(ctx,`${q0} × ${b}${r0?` + ${r0}`:""} = ${a}`);await esperar(ctx,800)}));
+      F.fim(R,`${q0} × ${b}${r0?` + ${r0}`:""} = ${A} ✔`,yRes);pinta(R.dv,"az");dizer(ctx,`${q0} × ${b}${r0?` + ${r0}`:""} = ${A}`);await esperar(ctx,800)}));
     passos.push(P("Guarde os macetes: não dá, junte mais um algarismo; olhe a tabuada do divisor; a sobra é menor que o divisor; faça a prova real.",5000,async(ctx,R)=>{
       F.regra(R,"Os macetes para guardar");F.resumo(ctx,R,["Não dá? Junte mais um algarismo","Tabuada do divisor ao lado: veja quantas vezes cabe","Sobra menor que o divisor e prova real: quociente × divisor + resto"]);await esperar(ctx,2500)}));
     return{montar:montar4c(W,H),passos};

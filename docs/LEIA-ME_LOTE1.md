@@ -475,3 +475,110 @@ A Joyce aprovou o plano (`claude/ano5_lote_b_plano.md`) com os padrões recomend
   - 19 foram pegas de primeira.
   - A da "tabela de contagem errada" escapou. Reforcei o teste para conferir a tabela inteira e repeti; aí foi pega.
   - Total: 20 de 20.
+
+## v45 — Cenário do 5º ano: Torre Arco-íris
+
+**O que mudou**
+- A zona do 5º ano agora usa o cenário enviado pela Joyce: o caminho de pedras subindo até a torre, com o arco-íris ao fundo. A imagem entra inteira, sem corte, com aspecto 768/1376.
+- Cada fase fica numa pedra com musgo, que é a imagem dela com o fundo branco tirado. Em cima da pedra ficam o ícone e o número da fase.
+- Os estados são os mesmos das outras zonas:
+  - disponível: brilho amarelo pulsando;
+  - concluída: brilho verde;
+  - refazer: laranja;
+  - trancada: cinza;
+  - em breve: cinza, com a nuvem por cima.
+- Há 24 pontos (6 fases prontas e 18 em breve). Eles sobem em zigue-zague pelo caminho de pedras, de baixo (95,5%) até perto da torre (50%), três por fileira e sem encostar umas nas outras.
+- Continuam como no 3º e no 4º ano: o caminho brilhante, o Pyri na fase atual com as 3 medalhas, a carta 💡 de macetes, o botão JOGAR! e o topo com ofensiva e moedas.
+- O Ho-Oh voa devagar no céu, perto da torre e do arco-íris, no lugar do passarinho do desenho. Ele para quando "menos movimento" está ligado.
+- Natu e Hoothoot enfeitam os lados do caminho.
+
+**Arquivos**
+- Novos:
+  - `img/zonas/ano5.webp` (cenário);
+  - `img/zonas/pedra5.webp` (pedra com fundo transparente).
+- Alterados:
+  - `js/conteudo/zonas.js`: zona 5 com fundo, aspecto, tema, pontos e o Ho-Oh;
+  - `js/ui/trilha_visual.js`: classe `pdimg` quando o tema tem `img`, e o lendário voando (`tema.voa`);
+  - `css/trilha.css`: pedra como botão e animação `pm-voa`;
+  - `sw.js`: v45, com as 2 imagens no cache offline;
+  - `tests/teste_lote1.js`, `tests/teste_nuvem.js` e este LEIA-ME.
+
+**Testes**
+- teste_lote1: 814 passaram, com 11 testes novos da v45. Rodando os testes novos contra a v44, 29 falhavam.
+- nuvem 199, funções 106, regras 25 e jogo antigo 80.
+- Todas com FALHARAM: 0.
+- Sabotagens: 20, uma por vez. Todas foram pegas de primeira: 20 de 20.
+
+## v46 — 5º ano, Lote C (fases 7 a 10, U4 Multiplicação e divisão)
+
+**Decisões da Joyce ("ok" no plano)**
+- Na fase 10, só parênteses, sem colchetes.
+- Na fase 8, a chance aparece em palavras e como "1 em 6", sem fração. A fração entra na fase 17.
+
+**As 4 fases**
+
+**7. Multiplicar** (`multiplicar5`)
+- Bronze: 3 algarismos × 1, com reserva; ×10, ×100 e ×1000.
+- Prata: 2 algarismos × 2; dezenas redondas; problemas de grupos iguais.
+- Ouro: 3 algarismos × 2; propriedades comutativa, associativa e distributiva; proporção.
+- Explicação (16 passos):
+  - `zeros5(37)`: no quadro de ordens, os algarismos andam de casa e o zero guarda a casa (370, 3 700, 37 000); depois 30 × 40 → 3 × 4 = 12 → 1 200;
+  - em seguida, `multN2(125, 32)` em duas linhas, com o zerinho guardando a casa (4 000).
+
+**8. Possibilidades e chance** (`possib5`)
+- Bronze: árvore de possibilidades desenhada (visual novo `arvore5`).
+- Prata: quadro de dupla entrada, três escolhas, números com e sem repetir, dados e moedas.
+- Ouro: chance "1 em 6", "a em (a + b)", pares e ímpares no dado; urna e roleta com "mais provável", "menos provável", "certo" e "impossível".
+- Explicação `possib5` (8 passos):
+  - árvore galho por galho e "galhos multiplicam";
+  - quadro 3 × 4, que vai se enchendo;
+  - 3 × 4 × 2 = 24;
+  - dado: 1 em 6 e par 3 em 6;
+  - urna.
+
+**9. Dividir** (`dividir5`)
+- Bronze: divisor de 1 algarismo e quociente de 3 algarismos, exata e com resto.
+- Prata: divisor de 2 algarismos, exata e com resto; problemas de grupos.
+- Ouro: quociente de 3 algarismos com divisor de 2 (3 648 ÷ 24 = 152); propriedade da divisão; sobra; prova real.
+- Explicação (34 passos): `divN(936, 4)` + `divN(3648, 24)` na chave, com a tabuadinha do divisor.
+
+**10. Expressões com × e ÷** (`exprx5`)
+- Bronze: as 4 operações sem parênteses, com × e ÷ na ordem em que aparecem.
+- Prata: com parênteses.
+- Ouro: expressões maiores; calculadora (tecla que falta, visor, conferir pela inversa).
+- Explicação `exprx5` (8 passos):
+  - a pirâmide das operações;
+  - as expressões reescritas linha por linha, com a conta da vez em vermelho e o resultado em azul;
+  - 48 ÷ 6 × 2 = 16;
+  - 24 × ☐ = 96, resolvido pela operação inversa.
+
+**Outras mudanças**
+- No 5º ano, os números grandes aparecem com espaço também nas contas armadas: `divN` e `multN2` ganharam o parâmetro `sep`. No 4º ano, nada mudou.
+- 4 macetes novos, num total de 57: "Zero passeia para o fim", "Galhos multiplicam", "Quantas vezes cabe?" e "Pirâmide das operações".
+- Restam 14 fases "em breve".
+
+**Arquivos**
+- Novos:
+  - `js/motor/geradores5c.js`
+  - `js/motor/explicacao5c.js`
+- Alterados:
+  - `js/conteudo/ano5.js`
+  - `js/conteudo/macetes5.js`
+  - `js/motor/trilha.js` (visual `arvore5`)
+  - `js/motor/explicacao4c.js` (`divN` com `sep`)
+  - `js/motor/explicacao4g.js` (`multN2` com `sep`)
+  - `index.html`
+  - `sw.js` (v46)
+  - `tests/teste_lote1.js`
+  - `tests/teste_nuvem.js`
+  - este LEIA-ME
+- `js/motor/geradores5a.js`: correção de um erro raro do 5º ano. Em "Arredondar e comparar" (Bronze), o número vizinho às vezes passava de 999 999. Ganhou um teste com 3 000 questões.
+
+**Testes**
+- teste_lote1: 830 passaram (16 testes novos). Rodando os testes novos contra a v45, 51 falhavam.
+- nuvem 199, funções 106, regras 25 e jogo antigo 80.
+- Todas com FALHARAM: 0.
+- Sabotagens: 27, uma por vez.
+  - 26 foram pegas de primeira.
+  - A do "quadro com 6 sabores apertados" escapou. Reforcei o teste para exigir no máximo 5 colunas com nomes curtos, porque precisam caber no celular, e repeti; aí foi pega.
+  - Total: 27 de 27.

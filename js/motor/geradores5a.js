@@ -51,7 +51,8 @@ const ARR5=[[10,"dezena"],[100,"centena"],[1000,"milhar"]];
 const arred5=(n,q)=>Math.round(n/q)*q;
 function montarArred5(d,tipo,nivel){
   const dica="Para comparar, olhe casa por casa da esquerda para a direita: a primeira casa diferente decide. Para arredondar, olhe o algarismo logo à direita da casa pedida: cinco ou mais, sobe; menos de cinco, fica.";
-  const comparar=()=>{const a=num5(false),mexe=rnd(1,4),b=a+(Math.random()<.5?1:-1)*rnd(1,9)*Math.pow(10,mexe),[x,y]=embaralhar([a,b]),maior=Math.random()<.5,r=maior?Math.max(x,y):Math.min(x,y);
+  const comparar=()=>{const a=num5(false),mexe=rnd(1,4),b=a+(Math.random()<.5?1:-1)*rnd(1,9)*Math.pow(10,mexe);if(b>999999||b<100000)return comparar();   /* v46: o vizinho nunca passa de 999 999 */
+    const [x,y]=embaralhar([a,b]),maior=Math.random()<.5,r=maior?Math.max(x,y):Math.min(x,y);
     return{enunciado:`Escreva o ${maior?"maior":"menor"} número: ${f5(x)} ou ${f5(y)}.`,lac:`Complete: entre ${f5(x)} e ${f5(y)}, o ${maior?"maior":"menor"} é ___`,resposta:r,calc:`Math.${maior?"max":"min"}(${x},${y})`,dica,sim:[maior?Math.min(x,y):Math.max(x,y),r+1,r-1,r+10],erro:`Da esquerda para a direita, a primeira casa diferente decide: o ${maior?"maior":"menor"} é ${f5(r)}.`}};
   const tamanho=()=>{const a=rnd(100000,999999),b=rnd(10000,99999),maior=Math.random()<.5,[x,y]=embaralhar([a,b]),r=maior?a:b;
     return{enunciado:`Escreva o ${maior?"maior":"menor"} número: ${f5(x)} ou ${f5(y)}.`,lac:`Complete: entre ${f5(x)} e ${f5(y)}, o ${maior?"maior":"menor"} é ___`,resposta:r,calc:`Math.${maior?"max":"min"}(${x},${y})`,dica:"Antes de tudo, conte os algarismos: o número com mais algarismos é o maior.",sim:[maior?b:a,r+1,r-1],erro:`${f5(a)} tem 6 algarismos e ${f5(b)} tem 5: o ${maior?"maior":"menor"} é ${f5(r)}.`}};

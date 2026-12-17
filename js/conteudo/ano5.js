@@ -13,7 +13,15 @@ FASES.push(
 {id:"a5-solidos",macete:"solidos5",ano:5,ordem:5,area:"Geometria",icone:"🧊",titulo:"Sólidos e planificações",curto:"Sólidos",resumo:"Faces, arestas, vértices, prismas, pirâmides e planificações",gerador:"solidos5",
  topicos:["Faces, arestas e vértices","Poliedros e corpos redondos; prismas e pirâmides (o nome vem da base)","Planificações (até cilindro e cone)"],roteiro:["solidos5"]},
 {id:"a5-poligonos",macete:"poligonos5",ano:5,ordem:6,area:"Geometria",icone:"🔷",titulo:"Polígonos",resumo:"Reta e segmento, régua, polígonos, triângulos e quadriláteros",gerador:"poligonos5",
- topicos:["Reta e segmento de reta; medir com a régua (cm e mm)","Polígonos: nome pelo número de lados; triângulos pelos lados","Quadriláteros: trapézio, paralelogramo, retângulo, losango e quadrado"],roteiro:["poligonos5"]}
+ topicos:["Reta e segmento de reta; medir com a régua (cm e mm)","Polígonos: nome pelo número de lados; triângulos pelos lados","Quadriláteros: trapézio, paralelogramo, retângulo, losango e quadrado"],roteiro:["poligonos5"]},
+{id:"a5-multiplicar",macete:"multiplicar5",ano:5,ordem:7,area:"Números e operações",icone:"✖️",titulo:"Multiplicar",resumo:"Conta armada com 2 algarismos, ×10/100/1000 e propriedades",gerador:"multiplicar5",
+ topicos:["Multiplicação por 10, 100 e 1000 e por dezenas redondas","Algoritmo com 2 algarismos ou mais (125 × 32)","Propriedades (comutativa, associativa e distributiva) e proporcionalidade"],roteiro:["dupla",["zeros5",37],["multN2",125,32,true]]},
+{id:"a5-possib",macete:"possib5",ano:5,ordem:8,area:"Probabilidade",icone:"🌳",titulo:"Possibilidades e chance",curto:"Possibilidades",resumo:"Árvore, quadro, princípio multiplicativo e chance",gerador:"possib5",
+ topicos:["Árvore de possibilidades e quadro de dupla entrada","Princípio multiplicativo: multiplicar as escolhas","Chance: mais provável, menos provável, certo, impossível e \"1 em 6\""],roteiro:["possib5"]},
+{id:"a5-dividir",macete:"dividir5",ano:5,ordem:9,area:"Números e operações",icone:"➗",titulo:"Dividir",resumo:"Chave com divisor de 2 algarismos e quociente de 3",gerador:"dividir5",
+ topicos:["Divisão exata e não exata: quociente e resto","Algoritmo com divisor de 2 algarismos e quociente de 3 (3 648 ÷ 24 = 152)","Propriedade da divisão, problemas e prova real"],roteiro:["dupla",["divN",936,4],["divN",3648,24,true]]},
+{id:"a5-exprx",macete:"exprx5",ano:5,ordem:10,area:"Álgebra",icone:"🧮",titulo:"Expressões com × e ÷",curto:"Expressões × ÷",resumo:"Ordem das operações, parênteses e calculadora",gerador:"exprx5",
+ topicos:["Expressões com as quatro operações: × e ÷ primeiro, na ordem em que aparecem","Expressões com parênteses","Calculadora: tecla que falta e conferir pela operação inversa"],roteiro:["exprx5"]}
 );
-EM_BREVE[5]=["Multiplicar","Possibilidades e chance","Dividir","Expressões com × e ÷","Comprimento","Área e perímetro","Volume","Capacidade, massa, tempo e temperatura",
+EM_BREVE[5]=["Comprimento","Área e perímetro","Volume","Capacidade, massa, tempo e temperatura",
  "Ideias de fração","Frações equivalentes","Probabilidade e porcentagem","Ângulos","Ampliar e reduzir","Plano cartesiano","Decimais até milésimos","Somar e subtrair decimais","Multiplicar e dividir decimais","Tabelas e gráficos"];
