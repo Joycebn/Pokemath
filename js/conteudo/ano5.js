@@ -21,7 +21,15 @@ FASES.push(
 {id:"a5-dividir",macete:"dividir5",ano:5,ordem:9,area:"Números e operações",icone:"➗",titulo:"Dividir",resumo:"Chave com divisor de 2 algarismos e quociente de 3",gerador:"dividir5",
  topicos:["Divisão exata e não exata: quociente e resto","Algoritmo com divisor de 2 algarismos e quociente de 3 (3 648 ÷ 24 = 152)","Propriedade da divisão, problemas e prova real"],roteiro:["dupla",["divN",936,4],["divN",3648,24,true]]},
 {id:"a5-exprx",macete:"exprx5",ano:5,ordem:10,area:"Álgebra",icone:"🧮",titulo:"Expressões com × e ÷",curto:"Expressões × ÷",resumo:"Ordem das operações, parênteses e calculadora",gerador:"exprx5",
- topicos:["Expressões com as quatro operações: × e ÷ primeiro, na ordem em que aparecem","Expressões com parênteses","Calculadora: tecla que falta e conferir pela operação inversa"],roteiro:["exprx5"]}
+ topicos:["Expressões com as quatro operações: × e ÷ primeiro, na ordem em que aparecem","Expressões com parênteses","Calculadora: tecla que falta e conferir pela operação inversa"],roteiro:["exprx5"]},
+{id:"a5-comprimento",macete:"comprimento5",ano:5,ordem:11,area:"Grandezas e medidas",icone:"📏",titulo:"Comprimento",resumo:"km, m, cm e mm no quadro de transformação",gerador:"comprimento5",
+ topicos:["Unidade adequada: km, m, cm e mm","Conversões no quadro: cada casa × 10 ou ÷ 10 (m ↔ cm, cm ↔ mm, km ↔ m)","Medidas misturadas, comparar e problemas de 2 passos"],roteiro:["compr5",2,350]},
+{id:"a5-area",macete:"area5",ano:5,ordem:12,area:"Grandezas e medidas",icone:"🟨",titulo:"Área e perímetro",curto:"Área e perímetro",resumo:"Malha, cm² e m², figura em L e lado que falta",gerador:"area5",
+ topicos:["Perímetro: o contorno, somando os lados","Área: quadradinhos da malha, linhas × colunas (cm² e m²)","Figura em L, mesma área com perímetros diferentes e lado que falta"],roteiro:["area5",6,4]},
+{id:"a5-volume",macete:"volume5",ano:5,ordem:13,area:"Grandezas e medidas",icone:"🧊",titulo:"Volume",resumo:"Cubinhos, camadas e cm³",gerador:"volume5",
+ topicos:["Contar cubinhos em pilhas e paredes","Camada × número de camadas","Volume de caixas em cm³ (comprimento × largura × altura)"],roteiro:["volume5",3,2,4]},
+{id:"a5-medidas",macete:"medidas5",ano:5,ordem:14,area:"Grandezas e medidas",icone:"⏱️",titulo:"Capacidade, massa, tempo e temperatura",curto:"Massa e tempo",resumo:"L e mL; g, kg e t; h, min e s; °C",gerador:"medidas5",
+ topicos:["Capacidade (L e mL) e massa (g, kg e t): quilo = mil","Tempo: h, min e s; duração e horário de término (60 min = 1 h)","Temperatura em °C: ler o termômetro, subiu e desceu"],roteiro:["dupla",["massacap4",2,300,true],["tempo5"]]}
 );
-EM_BREVE[5]=["Comprimento","Área e perímetro","Volume","Capacidade, massa, tempo e temperatura",
+EM_BREVE[5]=[
  "Ideias de fração","Frações equivalentes","Probabilidade e porcentagem","Ângulos","Ampliar e reduzir","Plano cartesiano","Decimais até milésimos","Somar e subtrair decimais","Multiplicar e dividir decimais","Tabelas e gráficos"];

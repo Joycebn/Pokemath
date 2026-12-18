@@ -582,3 +582,86 @@ A Joyce aprovou o plano (`claude/ano5_lote_b_plano.md`) com os padrões recomend
   - 26 foram pegas de primeira.
   - A do "quadro com 6 sabores apertados" escapou. Reforcei o teste para exigir no máximo 5 colunas com nomes curtos, porque precisam caber no celular, e repeti; aí foi pega.
   - Total: 27 de 27.
+
+## v47 — 5º ano, Lote D (fases 11 a 14, U5 Números e medidas)
+
+**Decisões da Joyce ("ok" no plano)**
+- Só números inteiros nas medidas; a vírgula fica para as fases 21 a 23.
+- Volume no Ouro como comprimento × largura × altura, explicado como "camada × camadas".
+- Temperatura só acima de zero.
+
+**As 4 fases**
+
+**11. Comprimento** (`comprimento5`)
+- Bronze: unidade certa para cada objeto; m ↔ cm e cm ↔ mm.
+- Prata: km ↔ m, m ↔ mm e comparar.
+- Ouro: medidas misturadas, trechos e quanto falta.
+- Explicação `compr5(2, 350)` (9 passos):
+  - a frase sobre o quadro km … mm;
+  - o Pyri anda casa por casa: m → cm (2 casas), cm → mm, km → m (3 casas);
+  - 2 km e 350 m = 2 350 m;
+  - m → km para a esquerda;
+  - 3 m > 280 cm.
+
+**12. Área e perímetro** (`area5`)
+- Bronze: malha (área, perímetro e figura em L) e soma dos lados.
+- Prata: retângulo, quadrado e piso em m².
+- Ouro: L por medidas, lado que falta (pela área ou pelo perímetro) e mesma área.
+- Explicação `area5(6, 4)` (8 passos):
+  - os 4 lados acendem um por um;
+  - as fileiras se pintam (4 × 6 = 24 cm²);
+  - cm × cm²;
+  - 6 × 4 e 12 × 2;
+  - L = 12 + 4;
+  - 36 ÷ 4 = 9.
+
+**13. Volume** (`volume5`)
+- Bronze: camada ou parede, sem cubinhos escondidos (visual novo `cubos5`).
+- Prata: blocos com camadas.
+- Ouro: caixas em cm³, altura que falta e comparar volumes.
+- Explicação `volume5(3, 2, 4)` (7 passos):
+  - 1 cm³;
+  - a 1ª camada;
+  - as camadas subindo;
+  - 6 × 4 = 24 e 3 × 2 × 4 = 24 cm³;
+  - outra caixa com o mesmo volume.
+
+**14. Capacidade, massa, tempo e temperatura** (`medidas5`)
+- Bronze: L ↔ mL, g ↔ kg e h ↔ min.
+- Prata: t ↔ kg, min → s, duração e termômetro.
+- Ouro: medidas misturadas, garrafas, horário de término (60 min viram 1 h) e subiu/desceu.
+- Explicação (16 passos): `massacap4(2, 300, sep)`, o quadro da massa e da capacidade do 4º ano agora com 1 000 e 2 300 com espaço, mais `tempo5`:
+  - 60 em 60;
+  - 3 h = 180 min;
+  - 150 min = 2 h 30 min;
+  - 14 h 20 min + 1 h 50 min = 16 h 10 min;
+  - termômetro 15 → 30 °C.
+
+**Outras mudanças**
+- 4 macetes novos, num total de 61: "Cada casa, × 10", "Linhas × colunas", "Camada × camadas" e "60 minutos viram 1 hora".
+- Restam 10 fases "em breve".
+
+**Arquivos**
+- Novos:
+  - `js/motor/geradores5d.js`
+  - `js/motor/explicacao5d.js`
+- Alterados:
+  - `js/conteudo/ano5.js`
+  - `js/conteudo/macetes5.js`
+  - `js/motor/trilha.js` (visual `cubos5`)
+  - `js/motor/explicacao4c.js` (`massacap4` com `sep`; o 4º ano não muda)
+  - `css/novo.css`
+  - `index.html`
+  - `sw.js` (v47)
+  - `tests/teste_lote1.js`
+  - `tests/teste_nuvem.js`
+  - este LEIA-ME
+
+**Testes**
+- teste_lote1: 846 passaram (16 testes novos). Rodando os testes novos contra a v46, 54 falhavam.
+- nuvem 199, funções 106, regras 25 e jogo antigo 80.
+- Todas com FALHARAM: 0.
+- Sabotagens: 28, uma por vez.
+  - 27 foram pegas de primeira.
+  - A do "macete sem a frase" escapou. Reforcei o teste para conferir a frase no título do quadro do desenho, e repeti; aí foi pega.
+  - Total: 28 de 28.
