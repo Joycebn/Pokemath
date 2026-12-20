@@ -29,7 +29,13 @@ FASES.push(
 {id:"a5-volume",macete:"volume5",ano:5,ordem:13,area:"Grandezas e medidas",icone:"🧊",titulo:"Volume",resumo:"Cubinhos, camadas e cm³",gerador:"volume5",
  topicos:["Contar cubinhos em pilhas e paredes","Camada × número de camadas","Volume de caixas em cm³ (comprimento × largura × altura)"],roteiro:["volume5",3,2,4]},
 {id:"a5-medidas",macete:"medidas5",ano:5,ordem:14,area:"Grandezas e medidas",icone:"⏱️",titulo:"Capacidade, massa, tempo e temperatura",curto:"Massa e tempo",resumo:"L e mL; g, kg e t; h, min e s; °C",gerador:"medidas5",
- topicos:["Capacidade (L e mL) e massa (g, kg e t): quilo = mil","Tempo: h, min e s; duração e horário de término (60 min = 1 h)","Temperatura em °C: ler o termômetro, subiu e desceu"],roteiro:["dupla",["massacap4",2,300,true],["tempo5"]]}
+ topicos:["Capacidade (L e mL) e massa (g, kg e t): quilo = mil","Tempo: h, min e s; duração e horário de término (60 min = 1 h)","Temperatura em °C: ler o termômetro, subiu e desceu"],roteiro:["dupla",["massacap4",2,300,true],["tempo5"]]},
+{id:"a5-fracoes",macete:"fracoes5",ano:5,ordem:15,area:"Números e operações",icone:"🍕",titulo:"Ideias de fração",curto:"Frações",resumo:"Ler, comparar com o inteiro, impróprias e números mistos",gerador:"fracoes5",
+ topicos:["Ler e escrever frações; a parte pintada; comparar com o inteiro","Frações próprias, impróprias e aparentes; fração de uma quantidade","Número misto ↔ fração imprópria; comparar frações"],roteiro:["fracideia5"]},
+{id:"a5-equiv",macete:"equiv5",ano:5,ordem:16,area:"Números e operações",icone:"🟰",titulo:"Frações equivalentes",curto:"Equivalentes",resumo:"Equivalentes, simplificar e irredutíveis",gerador:"equiv5",
+ topicos:["Frações equivalentes no desenho (1/2 = 2/4 = 4/8)","Multiplicar ou dividir em cima e embaixo pelo mesmo número","Simplificar até a irredutível e comparar com denominadores diferentes"],roteiro:["equiv5"]},
+{id:"a5-porcent",macete:"porcent5",ano:5,ordem:17,area:"Probabilidade",icone:"💯",titulo:"Probabilidade e porcentagem",curto:"Porcentagem",resumo:"Chance em fração e 10%, 25%, 50%, 75%, 100%",gerador:"porcent5",
+ topicos:["Chance como fração: casos bons sobre todos os casos","Porcentagem como parte de 100: 10%, 25%, 50%, 75% e 100%","Calcular porcentagens de quantidades e descontos"],roteiro:["porcent5"]}
 );
 EM_BREVE[5]=[
- "Ideias de fração","Frações equivalentes","Probabilidade e porcentagem","Ângulos","Ampliar e reduzir","Plano cartesiano","Decimais até milésimos","Somar e subtrair decimais","Multiplicar e dividir decimais","Tabelas e gráficos"];
+ "Ângulos","Ampliar e reduzir","Plano cartesiano","Decimais até milésimos","Somar e subtrair decimais","Multiplicar e dividir decimais","Tabelas e gráficos"];

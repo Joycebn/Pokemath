@@ -665,3 +665,94 @@ A Joyce aprovou o plano (`claude/ano5_lote_b_plano.md`) com os padrões recomend
   - 27 foram pegas de primeira.
   - A do "macete sem a frase" escapou. Reforcei o teste para conferir a frase no título do quadro do desenho, e repeti; aí foi pega.
   - Total: 28 de 28.
+
+## v48 — 5º ano, Lote E (fases 15 a 17, U6 Frações)
+
+**Decisões da Joyce ("ok" no plano)**
+- Número misto só em escolher e em "complete": falta o inteiro (numa caixinha) ou a fração (nas duas caixinhas).
+- A chance em fração aceita também a simplificada: a questão tem `aceita` e o erro mostra as duas formas (3/6 = 1/2).
+- Porcentagem só com 10%, 25%, 50%, 75% e 100%, de quantidades redondas.
+
+**As 3 fases**
+
+**15. Ideias de fração** (`fracoes5`)
+- Bronze:
+  - parte pintada na pizza ou na barra;
+  - escrever e ler frações, com avos de 11 em diante;
+  - comparar com o inteiro;
+  - quantos quintos formam 2 inteiros.
+- Prata:
+  - própria, imprópria e aparente;
+  - aparente em inteiros;
+  - fração de quantidade;
+  - pizzas com fração imprópria (visual novo `pizzas5`).
+- Ouro:
+  - número misto → imprópria;
+  - imprópria → número misto (escolher);
+  - "complete" com o inteiro ou com a fração;
+  - qual é a maior.
+- Explicação `fracideia5` (9 passos):
+  - "o de baixo divide, o de cima pega" com 3/4;
+  - leitura com avos;
+  - < 1, = 1, > 1;
+  - própria, imprópria e aparente;
+  - 7/3 nas pizzas;
+  - 2 × 3 + 1 = 7;
+  - 3/4 de 20;
+  - comparar.
+
+**16. Frações equivalentes** (`equiv5`)
+- Bronze: barras (visual novo `barras5`) e qual é equivalente.
+- Prata: ?/D, multiplicar em cima e embaixo, com o denominador dado.
+- Ouro: simplificar até a irredutível, qual é irredutível, comparar com denominadores diferentes e dividir.
+- Explicação `equiv5` (7 passos):
+  - 1/2 = 2/4 = 4/8;
+  - × 2 em cima e embaixo;
+  - 2/3 = 8/12;
+  - 12/18 → 6/9 → 2/3;
+  - irredutível;
+  - 8/12 < 9/12.
+
+**17. Probabilidade e porcentagem** (`porcent5`)
+- Bronze: chance em fração no dado e na urna.
+- Prata: quadro de 100 e % ↔ fração.
+- Ouro: % de quantidade, desconto, alunos e urna de 3 cores.
+- Explicação `porcent5` (9 passos):
+  - 1/6;
+  - 3/8 e 5/8;
+  - 3/6 = 1/2;
+  - 25% no quadro;
+  - os 5 macetes;
+  - 25% e 75% de 80;
+  - desconto de 10% em R$ 120.
+
+**Outras mudanças**
+- `js/motor/trilha.js`:
+  - `responderFase` também aceita as respostas da lista `aceita`;
+  - visuais `pizzas5` e `barras5`.
+- 3 macetes novos, num total de 64: "O de baixo divide, o de cima pega", "O que faz em cima, faz embaixo" e "50% é metade, 25% é metade da metade".
+- Restam 7 fases "em breve".
+
+**Arquivos**
+- Novos:
+  - `js/motor/geradores5e.js`
+  - `js/motor/explicacao5e.js`
+- Alterados:
+  - `js/conteudo/ano5.js`
+  - `js/conteudo/macetes5.js`
+  - `js/motor/trilha.js`
+  - `css/novo.css`
+  - `index.html`
+  - `sw.js` (v48)
+  - `tests/teste_lote1.js`
+  - `tests/teste_nuvem.js`
+  - este LEIA-ME
+
+**Testes**
+- teste_lote1: 860 passaram (14 testes novos). Rodando os testes novos contra a v47, 55 falhavam.
+- nuvem 199, funções 106, regras 25 e jogo antigo 80.
+- Todas com FALHARAM: 0.
+- Sabotagens: 27, uma por vez.
+  - A "unitária também certa" escapou: 1/d podia ter duas respostas certas, "própria" e "unitária". Reforcei o teste para não aceitar duas opções certas e repeti; aí foi pega.
+  - Uma mutação mal escrita quebrava o próprio código. Troquei por "fração de quantidade sem multiplicar"; foi pega.
+  - Total: 27 de 27.

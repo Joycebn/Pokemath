@@ -311,6 +311,8 @@ function htmlGrupos(v){
 function visEstatico(v){
   if(!v)return"";
   if(v.tipo==="geo")return `<div class="visSvg geo">${svgGeo4(v)}</div>`;
+  if(v.tipo==="pizzas5")return `<div class="visSvg pizzas5v">${svgPizzas5(v.d,v.n)}</div>`;
+  if(v.tipo==="barras5")return `<div class="visSvg barras5v">${svgBarras5(v.linhas)}</div>`;
   if(v.tipo==="cubos5")return `<div class="visSvg cubos5">${svgCubos5(v)}</div>`;
   if(v.tipo==="arvore5")return `<div class="visSvg arvore5">${svgArvore5(v)}</div>`;
   if(v.tipo==="regua5")return `<div class="visSvg regua5">${svgRegua5(v)}</div>`;
@@ -434,7 +436,7 @@ function htmlExerc(){
 }
 function responderFase(v){
   const s=FS.ses;if(!s||s.estado!=="pergunta"||v===""||v==null)return;
-  const ex=s.fila[0],certo=((ex.din||ex.dec)&&ex.tipo!=="escolha"?parseDin(v):Number(v))===ex.resposta;      /* dinheiro digitado: 2,30 → 230 centavos */
+  const ex=s.fila[0],vv=(ex.din||ex.dec)&&ex.tipo!=="escolha"?parseDin(v):Number(v),certo=vv===ex.resposta||!!(ex.aceita&&ex.aceita.includes(vv));      /* v48: `aceita` = outras respostas certas (a fração simplificada da chance) */      /* dinheiro digitado: 2,30 → 230 centavos */
   if(certo){
     if(!ex.rep){s.acertosPrimeira++;const g=ganhar(S.cfg.moedaAcerto);s.moedas+=g;ganharXP(1);efeito(g>0?"+"+g+" 🪙":"⭐")}
     s.feitas++;conta();bip([660,880]);s.estado="certo";s.msg=`<b>${pick(["Mandou bem!","Isso aí!","Acertou!","Boa, treinadora!"])}</b> `;
