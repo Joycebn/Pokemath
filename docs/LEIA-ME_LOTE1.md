@@ -1054,3 +1054,77 @@ Pedido da Joyce: trocar o desenho dos baús pelas ilustrações que ela enviou (
 - lote1 933 (1 teste novo e 1 ajustado), nuvem 199, funções 106, regras 34 e jogo antigo 81. Todas com FALHARAM: 0.
 - Contra a v52, 27 falhavam.
 - Sabotagens: 5 de 5 pegas.
+
+---
+
+## v54 — Etapa 4, Lote B: fome, energia, loja nova e habitats
+
+Plano em `claude/etapa4_plano.md`, aprovado pela Joyce. Decisão importante: **sem castigo**.
+
+**Fome e energia** (`js/ui/cuidados.js`)
+- Cada Pokémon tem a sua barriga 🍎 e a sua energia ⚡, de 0 a 100, guardadas em `S.vital`. Começam em 70 e 80.
+- A barriga desce 25 por dia sem comer (nunca abaixo de 0). A energia descansa +40 por dia (no máximo 100).
+- Cada brincadeira gasta ⚡ 15. Sem energia, o Pokémon pede para descansar e não brinca; isso não gasta a brincadeira do dia.
+- Com fome (abaixo de 30), a cara muda (🥺) e ele pede comida. Com sono, a cara muda (💤) e ele pede para descansar. A fala aparece também embaixo do nome.
+- **Nunca perde amizade, nível nem vai embora.**
+- A tela Cuidar mostra as barras de barriga e energia.
+
+**O que cada comida faz** (além da amizade que já dava)
+
+| Comida | Efeito |
+|---|---|
+| Petisco | 🍎 +15 |
+| Fruta fresca | 🍎 +20 |
+| Oran | 🍎 +5 e ⚡ +30 |
+| Pecha | 🍎 +35 |
+| Cheri | 🍎 +10 |
+| Rawst | 🍎 +10 e +10 XP |
+| Poffin | 🍎 +20 |
+| Sitrus (só de baú) | 🍎 +10 e energia cheia |
+| Lum (só de baú) | barriga e energia cheias |
+
+Vale tanto tocando quanto arrastando a comida até a boca.
+
+**Loja nova**
+
+| Item | Preço |
+|---|---|
+| Frutas Oran, Pecha, Cheri e Rawst | 🪙 15 |
+| Poffin | 🪙 40 |
+| Poké Block (+20 XP, na seção Evolução) | 🪙 60 |
+| Habitats floresta, oceano, caverna e vulcão | 🪙 90 |
+| Frisbee | 🪙 40 |
+| Corda de pular | 🪙 35 |
+| Balanço | 🪙 60 |
+
+- As descrições mostram o que cada item faz.
+- Sitrus, Lum e a Pokébola de pelúcia continuam só de baú.
+
+**Habitat com bônus de tipo**
+- Os tipos que combinam com cada habitat:
+  - floresta: Planta e Inseto;
+  - oceano: Água e Gelo;
+  - caverna: Pedra, Terra, Aço, Fantasma e Sombrio;
+  - vulcão: Fogo e Dragão.
+- Se o fundo combina com o tipo do companheiro, cada carinho, comida ou brincadeira dá +1 de amizade a mais. A lista de cenários mostra "⭐ combina com …".
+- Os tipos são buscados na PokéAPI uma vez e guardados no Pokémon. O Pyri é Fogo.
+
+Não precisou de SQL: tudo fica no estado que já vai para a nuvem.
+
+**Arquivos**
+- Novo:
+  - `js/ui/cuidados.js`
+- Alterados:
+  - `js/legado/jogo.js` (amizade com bônus, comer, brincar e tela Cuidar)
+  - `css/trilha.css`
+  - `index.html`
+  - `sw.js` (v54)
+  - `tests/teste_lote1.js`
+  - `tests/teste_nuvem.js`
+  - este LEIA-ME
+
+**Testes**
+- teste_lote1: 946 (13 testes novos e 2 ajustados para a loja nova). Contra a v53, 40 falhavam.
+- nuvem 199, funções 106, regras 34 e jogo antigo 81.
+- Todas com FALHARAM: 0.
+- Sabotagens: 23 de 23 pegas, incluindo uma que coloca castigo (a fome tirar amizade).

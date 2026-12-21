@@ -250,11 +250,11 @@ pedra("Pedra d'Água","Evolui o Poliwhirl"),pedra("Pedra Folha","Evolui o Gloom"
 let msgC="Seu companheiro está feliz em ver você!";
 function comprar(x){const i=LOJA[x];if(S.coins<i.preco)return;S.coins-=i.preco;S.inv[i.id]=(S.inv[i.id]||0)+1;save();bip([880,1100]);toast(i.emoji+" "+i.nome+" comprado!");render()}
 function usoDia(k,max){const h=hoje();if(S.uso[k]?.dia!==h)S.uso[k]={dia:h,n:0};if(S.uso[k].n>=max)return false;S.uso[k].n++;return true}
-function amizade(n){const c=ent(S.comp);c.amizade=Math.min(100,c.amizade+n);save()}
+function amizade(n){const c=ent(S.comp);if(n>0&&typeof bonusHabitat==="function")n+=bonusHabitat();c.amizade=Math.min(100,c.amizade+n);save()}   // v54: habitat que combina dá +1
 function agrado(){if(usoDia("car",5)){amizade(1);return "♥ Eu gosto de estudar com você!"}return "♥ Já ganhei muito carinho hoje!"}
 function reagir(){const e=$("#cena");if(e){e.classList.remove("pulo");void e.offsetWidth;e.classList.add("pulo")}}
-function alimentar(x){const i=LOJA[x];if(!S.inv[i.id])return;S.inv[i.id]--;amizade(i.amz);msgC=`Nham! Adorei o ${i.nome.toLowerCase()}. ❤ +${i.amz}`;bip([660,784]);render();reagir()}
-function brincar(x){const i=LOJA[x];if(!usoDia("brin",3)){msgC="Já brincamos bastante hoje! Amanhã tem mais.";return render()}amizade(i.amz);msgC=`Que divertido! ❤ +${i.amz}`;bip([523,659]);render();reagir()}
+function alimentar(x){const i=LOJA[x];if(!S.inv[i.id])return;S.inv[i.id]--;amizade(i.amz);msgC=`Nham! Adorei o ${i.nome.toLowerCase()}. ❤ +${i.amz}`+(typeof aoComer==="function"?aoComer(i):"");bip([660,784]);render();reagir()}
+function brincar(x){const i=LOJA[x];if(typeof podeBrincar==="function"){const m=podeBrincar();if(m){msgC=m;return render()}}if(!usoDia("brin",3)){msgC="Já brincamos bastante hoje! Amanhã tem mais.";return render()}amizade(i.amz);if(typeof aoBrincar==="function")aoBrincar();msgC=`Que divertido! ❤ +${i.amz} · ⚡ −15`;bip([523,659]);render();reagir()}
 function doce(x){const i=LOJA[x];if(!S.inv[i.id])return;S.inv[i.id]--;msgC="Que energia! +"+i.xp+" XP";ganharXP(i.xp,true);render();reagir()}
 const CEN={grama:"linear-gradient(#bfe6ff 0 55%,#8fd36b 55%)",praia:"linear-gradient(#bfe6ff 0 50%,#4fc3e8 50% 70%,#f2d98b 70%)",noite:"linear-gradient(#16224a 0 55%,#2d5a3d 55%)",neve:"linear-gradient(#cfe8f5 0 55%,#fff 55%)"};
 const DECO={planta:[8,62,"2.4rem"],tenda:[70,46,"4rem"],arco:[28,2,"4.5rem"],arvore:[1,36,"4.5rem"],fonte:[82,66,"3rem"],casa:[58,8,"3.6rem"]};
@@ -264,16 +264,17 @@ function equipCen(k){S.cen=S.cen===k?null:k;save();render()}
 function equipar(id){S.acc=S.acc===id?null:id;save();render()}
 function cuidar(){
   const c=ent(S.comp);if(!c)return `<p class="aviso">Escolha um companheiro na tela Início.</p>`;
+  if(!c.tipos&&typeof buscarTiposComp==="function")setTimeout(buscarTiposComp,0);     // v54: tipos para o bônus do habitat
   const meus=f=>LOJA.map((i,x)=>({i,x})).filter(o=>S.inv[o.i.id]&&f(o.i));
   const lista=(l,fn)=>l.length?l.map(o=>`<button class="lin" ${fn==="alimentar"?`onpointerdown="arrastarComida(event,${o.x})" style="touch-action:none"`:`onclick="${fn}(${o.x})"`}>${o.i.emoji} ${o.i.nome}${o.i.cat==="Comida"||o.i.xp?" ×"+S.inv[o.i.id]:""}</button>`).join(""):`<p>Nada por aqui ainda. Visite a loja!</p>`;
   const acc=LOJA.find(i=>i.id===S.acc),decos=LOJA.filter(i=>i.cat==="Decoração"&&S.inv[i.id]).map(i=>i.emoji).join(" ");
-  return `<div class="tela"><div class="cena2" style="background:${CEN[S.cen||"grama"]}">${LOJA.filter(i=>i.cat==="Decoração"&&S.inv[i.id]).map(i=>{const q=DECO[i.id]||[10,10,"2.5rem"];return `<span class="dec" style="left:${q[0]}%;top:${q[1]}%;font-size:${q[2]}">${i.emoji}</span>`}).join("")}<div class="cena" id="cena" onpointerdown="carinhoDown(event)"><img src="${IMG(S.comp)}" alt="${c.nome}"><span class="acc">${acc?acc.emoji:""}</span></div></div><div class="nome">${c.nome}</div><div>${msgC}</div></div>
-  <div class="info"><p>❤ Amizade: ${c.amizade} de 100</p><div class="barra"><i style="width:${c.amizade}%"></i></div></div>
+  return `<div class="tela"><div class="cena2" style="background:${CEN[S.cen||"grama"]}">${LOJA.filter(i=>i.cat==="Decoração"&&S.inv[i.id]).map(i=>{const q=DECO[i.id]||[10,10,"2.5rem"];return `<span class="dec" style="left:${q[0]}%;top:${q[1]}%;font-size:${q[2]}">${i.emoji}</span>`}).join("")}<div class="cena${typeof classeVital==="function"?classeVital():""}" id="cena" onpointerdown="carinhoDown(event)"><img src="${IMG(S.comp)}" alt="${c.nome}"><span class="acc">${acc?acc.emoji:""}</span></div></div><div class="nome">${c.nome}</div><div class="msgC">${msgC==="Seu companheiro está feliz em ver você!"&&typeof falaVital==="function"&&falaVital()?falaVital():msgC}</div></div>
+  <div class="info"><p>❤ Amizade: ${c.amizade} de 100</p><div class="barra"><i style="width:${c.amizade}%"></i></div></div>${typeof htmlVital==="function"?htmlVital():""}
   <h2>Carinho</h2><button class="lin" onclick="carinhoC()">🤚 Fazer carinho</button>
   <h2>Alimentar</h2><p style="font-size:.85rem;opacity:.85;margin:0 0 6px">Arraste a comida até a boca do Pokémon, ou só toque nela.</p>${lista(meus(i=>i.cat==="Comida"),"alimentar")}
   <h2>Brincar</h2>${lista(meus(i=>i.cat==="Brinquedo"),"brincar")}
   <h2>Energia (XP)</h2>${lista(meus(i=>i.xp),"doce")}
-  <h2>Cenários</h2>${meus(i=>i.cat==="Cenário").length?meus(i=>i.cat==="Cenário").map(o=>`<button class="lin" onclick="equipCen('${o.i.id.slice(4)}')">${o.i.emoji} ${o.i.nome.replace("Cenário: ","")}${S.cen===o.i.id.slice(4)?" ✔":""}</button>`).join(""):"<p>Compre cenários na loja para mudar o fundo.</p>"}
+  <h2>Cenários</h2>${meus(i=>i.cat==="Cenário").length?meus(i=>i.cat==="Cenário").map(o=>`<button class="lin" onclick="equipCen('${o.i.id.slice(4)}')">${o.i.emoji} ${o.i.nome.replace("Cenário: ","")}${typeof habCombina==="function"&&habCombina(o.i.id.slice(4))?" ⭐ combina com "+c.nome:""}${S.cen===o.i.id.slice(4)?" ✔":""}</button>`).join(""):"<p>Compre cenários na loja para mudar o fundo.</p>"}
   <h2>Acessórios</h2>${meus(i=>i.cat==="Acessório").length?meus(i=>i.cat==="Acessório").map(o=>`<button class="lin" onclick="equipar('${o.i.id}')">${o.i.emoji} ${o.i.nome}${S.acc===o.i.id?" ✔":""}</button>`).join(""):"<p>Nada por aqui ainda. Visite a loja!</p>"}`;
 }
 function loja(){
@@ -404,13 +405,13 @@ function arrastarComida(e,x){
 }
 function comer(x,g,boca,pt){
   const i=LOJA[x];if(comendo||!i||!S.inv[i.id]){g.remove();if(boca)boca.remove();return}
-  comendo=true;S.inv[i.id]--;amizade(i.amz);save();bip([660,784]);
+  comendo=true;S.inv[i.id]--;amizade(i.amz);const extra=typeof aoComer==="function"?aoComer(i):"";save();bip([660,784]);
   g.style.transition="left .35s,top .35s,transform .35s";g.style.left=pt.x+"px";g.style.top=pt.y+"px";g.style.transform="translate(-50%,-50%) scale(.3)";
   if(!boca)boca=criarBoca(pt.x,pt.y);
   setTimeout(()=>{g.remove();boca.classList.add("mastiga");animCena("nham",1100);expressao("😋")},350);
   setTimeout(()=>{boca.classList.remove("mastiga");boca.classList.add("fecha")},1450);
   setTimeout(()=>{
-    boca.remove();msgC=`Nham! Adorei o ${i.nome.toLowerCase()}. ❤ +${i.amz}`;animCena("festa",800);expressao("😍");
+    boca.remove();msgC=`Nham! Adorei o ${i.nome.toLowerCase()}. ❤ +${i.amz}`+extra;animCena("festa",800);expressao("😍");
     particula("❤️",pt.x-20,pt.y-20);particula("✨",pt.x+24,pt.y-30);particula("💕",pt.x,pt.y-40);
     setTimeout(()=>{comendo=false;if(tela==="cuidar")render()},900);
   },1650);

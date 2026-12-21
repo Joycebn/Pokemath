@@ -287,3 +287,16 @@ body.reduzir .bau,body.reduzir .bauBtn .bau{animation:none!important}
 .bauImg.premium{filter:hue-rotate(75deg) saturate(1.8)}
 .bauBtn .bau{font-size:2.6rem;line-height:1}
 .bauOv .bau .bauImg{height:auto;width:min(62vw,250px)}
+
+/* v54 — fome e energia do companheiro (sem castigo: só a cara muda) */
+.vital .barra.fome i{background:#ff9a3c}
+.vital .barra.energia i{background:#ffd54a}
+.falaVital{font-weight:800;margin:6px 0 0}
+.cena.comFome img{filter:saturate(.75);animation:pedeComida 1.6s ease-in-out infinite}
+.cena.comSono img{filter:brightness(.85) saturate(.8);animation:cochila 3s ease-in-out infinite}
+.cena.comFome::after{content:"🥺";position:absolute;top:0;right:8%;font-size:1.6rem}
+.cena.comSono::after{content:"💤";position:absolute;top:0;right:8%;font-size:1.6rem}
+@keyframes pedeComida{0%,100%{transform:none}50%{transform:translateY(-4px)}}
+@keyframes cochila{0%,100%{transform:none}50%{transform:rotate(-4deg) translateY(2px)}}
+body.reduzir .cena.comFome img,body.reduzir .cena.comSono img{animation:none}
+@media (prefers-reduced-motion:reduce){.cena.comFome img,.cena.comSono img{animation:none}}
