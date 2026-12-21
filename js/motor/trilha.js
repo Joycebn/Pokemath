@@ -311,6 +311,10 @@ function htmlGrupos(v){
 function visEstatico(v){
   if(!v)return"";
   if(v.tipo==="geo")return `<div class="visSvg geo">${svgGeo4(v)}</div>`;
+  if(v.tipo==="ang5")return `<div class="visSvg ang5">${svgAng5(v.ab)}</div>`;
+  if(v.tipo==="transf5")return `<div class="visSvg transf5">${svgTransf5(v.ab)}</div>`;
+  if(v.tipo==="figs5")return `<div class="visSvg figs5v">${svgFigs5(v)}</div>`;
+  if(v.tipo==="plano5")return `<div class="visSvg plano5">${svgPlano5(v)}</div>`;
   if(v.tipo==="pizzas5")return `<div class="visSvg pizzas5v">${svgPizzas5(v.d,v.n)}</div>`;
   if(v.tipo==="barras5")return `<div class="visSvg barras5v">${svgBarras5(v.linhas)}</div>`;
   if(v.tipo==="cubos5")return `<div class="visSvg cubos5">${svgCubos5(v)}</div>`;

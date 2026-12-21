@@ -281,3 +281,5 @@ nav button{padding:10px 1px;font-size:.7rem}
 .visSvg.cubos5 svg{max-width:260px;width:100%}
 .pizzas5{display:flex;flex-wrap:wrap;justify-content:center;gap:6px}.pizzas5 svg{width:96px;height:96px}
 .barras5{display:flex;flex-direction:column;align-items:center;gap:6px}.barras5 svg{width:100%;max-width:260px}
+.figs5{display:flex;flex-wrap:wrap;justify-content:center;align-items:flex-end;gap:10px}.fig5{margin:0;text-align:center}.fig5 figcaption{font-weight:800;font-size:.85rem}
+.visSvg.plano5 svg{max-width:260px;width:100%}.visSvg.transf5 svg{max-width:280px;width:100%}.visSvg.ang5 svg{max-width:240px;width:100%}

@@ -756,3 +756,76 @@ A Joyce aprovou o plano (`claude/ano5_lote_b_plano.md`) com os padrões recomend
   - A "unitária também certa" escapou: 1/d podia ter duas respostas certas, "própria" e "unitária". Reforcei o teste para não aceitar duas opções certas e repeti; aí foi pega.
   - Uma mutação mal escrita quebrava o próprio código. Troquei por "fração de quantidade sem multiplicar"; foi pega.
   - Total: 27 de 27.
+
+## v49 — 5º ano, Lote F (fases 18 a 20, U7 Mais sobre Geometria)
+
+**Decisões da Joyce ("ok" no plano)**
+- Transferidor de 10° em 10°.
+- O par ordenado (3, 2) aparece só em escolher (código x × 10 + y, rótulo "(3, 2)"). Ao digitar, a criança responde uma coordenada por vez.
+- Área da ampliação só no Ouro, contando os quadradinhos.
+
+**As 3 fases**
+
+**18. Ângulos** (`angulos5`)
+- Bronze:
+  - nome do ângulo desenhado (visual novo `ang5`, que mostra até o raso);
+  - graus do reto, do raso e da volta;
+  - quantos retos tem cada figura.
+- Prata: ler o transferidor (visual novo `transf5`) e o nome pelos graus.
+- Ouro: triângulos retângulo, acutângulo e obtusângulo; quanto falta para 90° ou 180°; o relógio (30° por hora).
+- Explicação `angulos5` (8 passos):
+  - o canto do caderno (90°);
+  - agudo 40° e obtuso 130°;
+  - raso 180°;
+  - transferidor 50° e 120°;
+  - os triângulos;
+  - 90 − 35 = 55°.
+
+**19. Ampliar e reduzir** (`ampl5`)
+- Bronze: qual é o dobro ou a metade (visual novo `figs5`, todas as figuras com o mesmo quadradinho) e a medida dos lados.
+- Prata: lados × k ou ÷ 2 e os ângulos que não mudam.
+- Ouro: perímetro × k, área × 4 na malha e qual NÃO tem a mesma forma.
+- Explicação `ampl5` (8 passos):
+  - 3 × 2 → 6 × 4;
+  - lados × 2 e ângulos iguais;
+  - 6 × 2 não é ampliação;
+  - a redução;
+  - perímetro 10 → 20;
+  - área 6 → 24.
+
+**20. Plano cartesiano e trajetos** (`plano5`)
+- Bronze: casa da malha (como no 4º ano), passos das setas e a mesma linha.
+- Prata: par ordenado do objeto (visual novo `plano5`), com o par trocado sempre entre as opções; coordenada x ou y; objeto no ponto.
+- Ouro: ponto de chegada, vértice que falta do retângulo e ida e volta.
+- Explicação `plano5` (7 passos):
+  - os eixos x e y;
+  - (3, 2): primeiro no chão, depois sobe;
+  - (3, 2) × (2, 3);
+  - trajeto (1, 1) → (4, 3);
+  - 4 passos na mesma linha;
+  - o quarto vértice (1, 3).
+
+**Outras mudanças**
+- 3 macetes novos, num total de 67: "O canto do caderno decide", "Todos os lados vezes o mesmo número" e "Primeiro no chão, depois sobe".
+- Restam 4 fases "em breve".
+
+**Arquivos**
+- Novos:
+  - `js/motor/geradores5f.js`
+  - `js/motor/explicacao5f.js`
+- Alterados:
+  - `js/conteudo/ano5.js`
+  - `js/conteudo/macetes5.js`
+  - `js/motor/trilha.js` (visuais `ang5`, `transf5`, `figs5` e `plano5`)
+  - `css/novo.css`
+  - `index.html`
+  - `sw.js` (v49)
+  - `tests/teste_lote1.js`
+  - `tests/teste_nuvem.js`
+  - este LEIA-ME
+
+**Testes**
+- teste_lote1: 873 passaram (13 testes novos). Rodando os testes novos contra a v48, 57 falhavam.
+- nuvem 199, funções 106, regras 25 e jogo antigo 80.
+- Todas com FALHARAM: 0.
+- Sabotagens: 27, uma por vez. Todas foram pegas: 27 de 27. A do "par ordenado invertido" estava mal escrita na primeira vez; foi refeita e pega.

@@ -35,7 +35,13 @@ FASES.push(
 {id:"a5-equiv",macete:"equiv5",ano:5,ordem:16,area:"Números e operações",icone:"🟰",titulo:"Frações equivalentes",curto:"Equivalentes",resumo:"Equivalentes, simplificar e irredutíveis",gerador:"equiv5",
  topicos:["Frações equivalentes no desenho (1/2 = 2/4 = 4/8)","Multiplicar ou dividir em cima e embaixo pelo mesmo número","Simplificar até a irredutível e comparar com denominadores diferentes"],roteiro:["equiv5"]},
 {id:"a5-porcent",macete:"porcent5",ano:5,ordem:17,area:"Probabilidade",icone:"💯",titulo:"Probabilidade e porcentagem",curto:"Porcentagem",resumo:"Chance em fração e 10%, 25%, 50%, 75%, 100%",gerador:"porcent5",
- topicos:["Chance como fração: casos bons sobre todos os casos","Porcentagem como parte de 100: 10%, 25%, 50%, 75% e 100%","Calcular porcentagens de quantidades e descontos"],roteiro:["porcent5"]}
+ topicos:["Chance como fração: casos bons sobre todos os casos","Porcentagem como parte de 100: 10%, 25%, 50%, 75% e 100%","Calcular porcentagens de quantidades e descontos"],roteiro:["porcent5"]},
+{id:"a5-angulos",macete:"angulos5",ano:5,ordem:18,area:"Geometria",icone:"📐",titulo:"Ângulos",resumo:"Reto, agudo, obtuso e raso; transferidor; triângulos",gerador:"angulos5",
+ topicos:["Ângulo reto, agudo, obtuso e raso (o canto do caderno)","Medir com o transferidor (graus)","Triângulos retângulo, acutângulo e obtusângulo; quanto falta para 90° e 180°"],roteiro:["angulos5"]},
+{id:"a5-ampliar",macete:"ampl5",ano:5,ordem:19,area:"Geometria",icone:"🔍",titulo:"Ampliar e reduzir",curto:"Ampliar",resumo:"Figuras na malha: lados × o mesmo número, ângulos iguais",gerador:"ampl5",
+ topicos:["Ampliar e reduzir figuras na malha","Todos os lados multiplicados (ou divididos) pelo mesmo número; os ângulos não mudam","Perímetro e área da figura ampliada"],roteiro:["ampl5"]},
+{id:"a5-plano",macete:"plano5",ano:5,ordem:20,area:"Geometria",icone:"📍",titulo:"Plano cartesiano e trajetos",curto:"Plano cartesiano",resumo:"Pares ordenados, 1º quadrante e trajetos",gerador:"plano5",
+ topicos:["Localizar na malha e seguir trajetos","Plano cartesiano: par ordenado (x, y) no 1º quadrante","Vértices, distâncias e trajetos de ida e volta"],roteiro:["plano5"]}
 );
 EM_BREVE[5]=[
- "Ângulos","Ampliar e reduzir","Plano cartesiano","Decimais até milésimos","Somar e subtrair decimais","Multiplicar e dividir decimais","Tabelas e gráficos"];
+ "Decimais até milésimos","Somar e subtrair decimais","Multiplicar e dividir decimais","Tabelas e gráficos"];
