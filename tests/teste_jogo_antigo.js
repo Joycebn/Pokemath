@@ -56,18 +56,21 @@ s=await sessao();ev=s.ev;await ev("escolher(25)");ev("S.cfg.meta=10;S.cfg.tz='Am
 now=Date.UTC(2026,10,10,2,50);meta();now=Date.UTC(2026,10,10,3,10);meta();
 t("estudar 23h50 e 00h10 (fuso) conta 2 dias",ev("S.streak")===2,ev("S.streak"));s.w.close();
 
-// 3 lendário
-s=await sessao();ev=s.ev;await ev("escolher(25)");ev("S.cfg.meta=10");const L=[];
-for(let d=1;d<=15;d++){meta();await ev("entregas()");if(d===7){await ev("entregas()");}L.push(lend(ev));now+=DIA}
-t("lendário no dia 7 (uma vez, mesmo chamando 2x)",L[6]===1&&L[5]===0,L.join());
-t("nenhum lendário extra entre os dias 8 e 13",L.slice(7,13).every(x=>x===1),L.join());
-t("segundo lendário no dia 14",L[13]===2&&L[14]===2,L.join());
+// 3 ofensiva → baús (v52: o lendário sorteado dos 7 dias acabou; lendário só no fim do ano)
+s=await sessao();ev=s.ev;await ev("escolher(25)");ev("S.cfg.meta=10");const L=[],B=[];
+const nb=ev=>ev("Object.values(S.baus||{}).map(b=>b.tipo).join(',')");
+for(let d=1;d<=15;d++){meta();await ev("entregas()");if(d===7){await ev("entregas()");ev("ganharBausOfensiva()")}L.push(lend(ev));B.push(nb(ev));now+=DIA}
+t("dia 7: baú de madeira (uma vez, mesmo chamando 2x) e nenhum lendário sorteado",B[6]==="madeira"&&B[5]===""&&L.every(x=>x===0),B.join("|"));
+t("nada extra entre os dias 8 e 13",B.slice(7,13).every(x=>x==="madeira"),B.join("|"));
+t("dia 14: baú de prata",B[13]==="madeira,prata"&&B[14]==="madeira,prata",B.join("|"));
 s.w.close();
 s=await sessao();ev=s.ev;await ev("escolher(25)");ev("S.cfg.meta=10");
 for(let d=1;d<=7;d++){meta();if(d<7)now+=DIA}
-t("dia 7 deixa recompensa pendente",ev("S.pendLeg")===true);
-s=await reabrir(s);ev=s.ev;await ev("entregas()");await ev("entregas()");
-t("reabrir/atualizar não duplica o lendário",lend(ev)===1&&ev("S.pendLeg")===false,lend(ev));s.w.close();
+t("dia 7 deixa o baú guardado, sem lendário pendente",ev("S.pendLeg")===false&&nb(ev)==="madeira");
+s=await reabrir(s);ev=s.ev;await ev("entregas()");ev("ganharBausOfensiva()");
+t("reabrir/atualizar não duplica o baú",nb(ev)==="madeira"&&lend(ev)===0,nb(ev));s.w.close();
+s=await sessao();ev=s.ev;await ev("escolher(25)");ev("S.pendLeg=true;S.legFor='2026-11-01:7';save()");await ev("entregas()");await ev("entregas()");
+t("versão antiga com lendário pendente: vira um baú de madeira, uma vez só",ev("S.pendLeg")===false&&nb(ev)==="madeira"&&lend(ev)===0,nb(ev));s.w.close();
 
 // 4 captura e limites
 s=await sessao();ev=s.ev;ev("S.cfg.teto=0;S.cfg.dificuldade='dificil';save()");await ev("escolher(25)");

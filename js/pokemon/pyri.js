@@ -13,7 +13,7 @@ const TUT_PASSOS=[
   {fala:"Para ir para a próxima fase, termine os 3 níveis. Você pode tentar cada nível 3 vezes por dia.",ico:"➡️🏁"},
   {fala:"Terminou o Ouro sem perder nenhuma vida? Você ganha um Pokémon de presente!",ico:"🎁⚡"},
   {fala:"Todo dia tem um desafio que dá XP. Com ele o seu Pokémon cresce e evolui!",ico:"🏆✨"},
-  {fala:"E tem a ofensiva: estude todo dia e o foguinho fica aceso. Em 7 dias seguidos vem um Pokémon lendário!",ico:"🔥📅"},
+  {fala:"E tem a ofensiva: estude todo dia e o foguinho fica aceso. Com 7 dias seguidos você ganha um baú de presentes, e com 90 dias, um Pokémon especial!",ico:"🔥📅"},
   {fala:"Se precisar de ajuda, é só tocar em “Pyri, me explica”. Vamos começar?",ico:"🚀"}
 ];
 let TUT=null;

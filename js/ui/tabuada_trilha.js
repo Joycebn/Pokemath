@@ -72,11 +72,13 @@ function tabFim(){
     if(T.acertos<TAB_MIN[T.n])motivos.push(`Para ${NOME_N[T.n]} são precisos ${TAB_MIN[T.n]} de 10 de primeira (você fez ${T.acertos}).`);
     if(T.n!=="bronze"&&media>tabMeta(T.id,T.n))motivos.push(`A meta de tempo da ${NOME_N[T.n]} é ${fmtMeta(tabMeta(T.id,T.n))} por conta (média); a sua foi ${fmtMed(media)}.`);
   }
+  const sorte=r.ok&&T.acertos===T.qs.length&&typeof podeCaixaSorte==="function"&&podeCaixaSorte();if(typeof SORTE_OK!=="undefined")SORTE_OK=sorte;   // v52: caixa de sorte (1 por dia, sem erros)
   const prox=NIVEIS[NIVEIS.indexOf(T.n)+1],podeProx=r.ok&&prox&&tabEstadoNivel(T.id,prox)!=="bloqueado";
   app.innerHTML=`<div class="info tabFim"><h2>${r.ok?`${ICN[T.n]} ${NOME_N[T.n]} conquistado!`:"⭐ Quase lá!"}</h2>
   <p><b>${T.acertos} de 10</b> de primeira</p><p>Tempo médio: <b>${fmtMed(media)}</b> por conta</p>
   ${r.ok?`<p>Medalha ${NOME_N[T.n]} ${antes?"mantida":"na conta"}${premio?` · +${premio} moedas`:""}</p>`:""}
   ${motivos.map(m=>`<p class="dica">${m}</p>`).join("")}
+  ${sorte?`<button class="grande sorteBtn" onclick="abrirCaixaSorte(this)">🎁 Sem erros! Abrir a caixa de sorte</button>`:""}
   ${htmlEvolucao(T.id)}
   ${podeProx?`<button class="grande" onclick="tabIniciar('${T.id}','${prox}')">Próximo nível: ${ICN[prox]} ${NOME_N[prox]} ▶</button>`:""}
   <button class="${podeProx?"sec":"grande"}" onclick="tabIniciar('${T.id}','${T.n}')">Tentar de novo</button>

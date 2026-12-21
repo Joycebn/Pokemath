@@ -263,3 +263,25 @@ body.reduzir .zona.mapa .decor.voa{animation:none}
 .lendCard small{font-size:.7em;line-height:1.15}
 .card .seloLend{font-size:.65em;padding:2px 6px}
 .zona.mapa .portal .sil[src*="pyron"]{width:32cqw;height:17cqw;margin-top:5cqw}   /* v51: o Pyron é largo (asas abertas): mais largo e mais baixo, sem cobrir o título */
+
+/* v52 — baús da ofensiva, premium e caixa de sorte */
+.ofensivaBar p{margin:0 0 6px}
+.meusBaus h3{margin:0 0 6px}
+.bauBtn{display:flex;align-items:center;gap:10px;width:100%;margin:6px 0;padding:10px 12px;border-radius:14px;border:3px solid var(--bau,#f2c230);background:rgba(255,255,255,.08);color:inherit;font-weight:800;font-size:1rem;text-align:left;cursor:pointer}
+.bauBtn .bau{font-size:2rem;animation:bauPula 1.6s ease-in-out infinite}
+.bauOv .bau{font-size:6rem;line-height:1;filter:drop-shadow(0 0 14px var(--bau,#f2c230))}
+.bauOv .bau.balanca{animation:bauBalanca .45s ease-in-out 3}
+.bauOv .bau.aberto{animation:bauAbre .6s ease-out}
+.bauLista{list-style:none;padding:0;margin:8px 0;font-weight:800;font-size:1.1rem}
+.bauLista li{margin:4px 0}
+.premLista{display:flex;gap:10px;justify-content:center;flex-wrap:wrap}
+.premCard{display:flex;flex-direction:column;align-items:center;gap:4px;width:108px;padding:8px;border-radius:14px;border:3px solid #c58cff;background:rgba(255,255,255,.1);color:#fff;font-weight:800;cursor:pointer}
+.premCard img{width:84px;height:84px;object-fit:contain}
+.sorteBtn{background:linear-gradient(90deg,#ff7ac8,#ffb347)}
+@keyframes bauBalanca{0%,100%{transform:rotate(0)}25%{transform:rotate(-12deg)}75%{transform:rotate(12deg)}}
+@keyframes bauAbre{from{transform:scale(.6)}60%{transform:scale(1.2)}to{transform:none}}
+@keyframes bauPula{0%,100%{transform:none}50%{transform:translateY(-4px)}}
+body.reduzir .bau,body.reduzir .bauBtn .bau{animation:none!important}
+@media (prefers-reduced-motion:reduce){.bau,.bauBtn .bau{animation:none!important}}
+.bauSvg{width:1em;height:.9em;display:inline-block;vertical-align:middle}
+.bauBtn .bau{font-size:2.6rem;line-height:1}

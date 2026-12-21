@@ -41,7 +41,7 @@ function inicio(){
   ${S.perdeu&&!aceso?`<p class="aviso">Vamos recomeçar? Cada dia novo é uma chance de acender o foguinho de novo. Seus Pokémon e moedas continuam todos aqui.</p>`:""}
   <div class="tela"><button class="pet" id="pet" onclick="carinho()"><img src="${IMG(S.comp)}" alt="Seu companheiro"></button>
   <div class="nome">${S.caught[S.comp]?.nome||""}</div>${S.comp!==PYRI_ID?`<button class="mini" onclick="comp(PYRI_ID)">Voltar a ter o Pyri como companheiro</button>`:""}<div id="fala">${aceso?"Foguinho aceso! Você está arrasando.":"Seu companheiro está pronto para mais uma aventura de tabuada!"}</div></div>
-  <div class="info"><p><b>Meta de hoje:</b> ${n} de ${S.cfg.meta} contas</p><div class="barra"><i style="width:${n/S.cfg.meta*100}%"></i></div></div>
+  <div class="info"><p><b>Meta de hoje:</b> ${n} de ${S.cfg.meta} contas</p><div class="barra"><i style="width:${n/S.cfg.meta*100}%"></i></div></div>${typeof htmlOfensivaBaus==="function"?htmlOfensivaBaus():""}
   <div class="info">${painelXP()}</div>${S.diario===hoje()?`<p class="aviso">Desafio diário concluído hoje ✔ Volte amanhã!</p>`:`<button class="grande" onclick="iniciar('diario',0)">Desafio diário (XP extra)</button>`}<button class="grande" onclick="ir('fases')">Estudar agora</button><p style="opacity:.7;font-size:.8rem;text-align:center">💾 O progresso fica salvo neste aparelho.</p>`;
 }
 async function escolher(id){const d=await dados(id);S.caught[id]={nome:d.nome,n:1,nivel:1,xp:0,rar:"raro"};S.comp=id;save();render()}
@@ -108,7 +108,8 @@ function conta(){
   if(S.last!==h&&S.feitas.n>=S.cfg.meta){
     S.streak=(S.last&&dif(S.last,h)===1)?S.streak+1:1;if(S.streak===1)S.inicio=h;
     S.last=h;S.perdeu=false;S.coins+=S.cfg.bonusMeta;toast(`🔥 Foguinho aceso! ${S.streak} ${S.streak===1?"dia":"dias"} seguidos. +${S.cfg.bonusMeta} moedas`);
-    if(S.streak%7===0&&S.legFor!==S.inicio+":"+S.streak){S.legFor=S.inicio+":"+S.streak;S.pendLeg=true}
+    /* v52: o lendário sorteado dos 7 dias acabou (lendário é o prêmio do fim do ano, v51); a ofensiva agora dá baús */
+    if(typeof ganharBausOfensiva==="function"){const nv=ganharBausOfensiva();if(nv.length)setTimeout(()=>toast(`🎁 Você ganhou um ${BAU_TIPOS[S.baus[nv[nv.length-1]].tipo].nome}! Abra na tela inicial.`),600)}
   }
   save();
 }
@@ -136,7 +137,8 @@ async function fim(ok,ex){
 }
 
 /* ---------- captura ---------- */
-async function entregas(){if(S.pendLeg){S.pendLeg=false;save();await capturar("7 dias seguidos! Um lendário apareceu!","lendario")}}
+/* v52: quem tinha um lendário dos 7 dias pendente (versão antiga) recebe um baú de madeira no lugar */
+async function entregas(){if(S.pendLeg){S.pendLeg=false;S.baus=S.baus||{};const k="antigo:"+(S.legFor||hoje())+":madeira";if(!S.baus[k])S.baus[k]={tipo:"madeira",dia:7,ganho:hoje(),aberto:null};save();if(tela==="inicio")render()}}
 async function capturar(tit,rar){
   const sorteio=await sortear(rar);rar=sorteio.rar;
   const id=sorteio.id,d=await dados(id),dup=!!S.caught[id];
@@ -162,7 +164,7 @@ async function revelar(id,d,tit,dup,rar){
 
 /* ---------- XP, nível e evolução ---------- */
 const EVO={10:[11,7],11:[12,10],13:[14,7],14:[15,10],16:[17,18],17:[18,36],19:[20,20],21:[22,20],41:[42,22],42:[169,"amizade"],43:[44,21],44:[45,"Pedra Folha"],46:[47,24],52:[53,28],54:[55,33],60:[61,25],61:[62,"Pedra d'Água"],66:[67,28],67:[68,"troca"],72:[73,30],74:[75,25],75:[76,"troca"],79:[80,37],92:[93,25],93:[94,"troca"],96:[97,26],116:[117,32],129:[130,20],161:[162,15],1:[2,16],2:[3,32],4:[5,16],5:[6,36],7:[8,16],8:[9,36],25:[26,"Pedra do Trovão"],37:[38,"Pedra de Fogo"],39:[40,"Pedra da Lua"],58:[59,"Pedra de Fogo"],63:[64,16],64:[65,"troca"],133:[null,"pedras ou amizade (várias formas)"],147:[148,30],148:[149,55],152:[153,16],153:[154,32],155:[156,14],156:[157,36],158:[159,18],159:[160,30]};
-const K={comum:1,raro:1.5,lendario:2.5};
+const K={comum:1,raro:1.5,lendario:2.5,premium:2};   // v52: premium (Pikachu, Lucario, Haxorus) dos baús de 90 dias
 const raridadeDe=id=>Object.keys(POOL).find(r=>POOL[r].includes(id))||"comum";
 function ent(id){const c=S.caught[id];if(!c)return null;c.nivel=c.nivel||1;c.xp=c.xp||0;c.amizade=c.amizade||0;c.rar=c.rar||raridadeDe(id);return c}
 const precisa=c=>Math.round(K[c.rar]*(20+2*c.nivel));
@@ -276,7 +278,7 @@ function cuidar(){
 }
 function loja(){
   const cats=["Comida","Brinquedo","Acessório","Decoração","Cenário","Evolução"];
-  return `<div class="topo"><h2 style="margin:0">Loja</h2><div class="moedas">🪙 ${S.coins}</div></div>`+cats.map(cat=>`<h2>${cat}</h2>`+LOJA.map((i,x)=>({i,x})).filter(o=>o.i.cat===cat).map(({i,x})=>{
+  return `<div class="topo"><h2 style="margin:0">Loja</h2><div class="moedas">🪙 ${S.coins}</div></div>`+cats.map(cat=>`<h2>${cat}</h2>`+LOJA.map((i,x)=>({i,x})).filter(o=>o.i.cat===cat&&!o.i.so).map(({i,x})=>{
     const tem=S.inv[i.id]||0,unico=cat==="Acessório"||cat==="Decoração"||cat==="Cenário";
     return `<div class="item"><span style="font-size:2rem">${i.emoji}</span><b>${i.nome}<br><small>${i.desc}${tem?" · você tem "+tem:""}</small></b>${unico&&tem?"✔":`<button onclick="comprar(${x})" ${S.coins<i.preco?"disabled":""}>🪙 ${i.preco}</button>`}</div>`}).join("")).join("");
 }

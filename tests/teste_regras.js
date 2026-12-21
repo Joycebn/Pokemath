@@ -40,4 +40,14 @@ const L2=R.mesclar({_ts:5,caught:{},fases:{}},{_ts:2,caught:{},fases:{},lendZona
 t("lendário da zona: o lado mais novo sem lendZona não apaga a entrega do outro",L2.lendZona&&L2.lendZona[4]==="2026-12-21",L2.lendZona);
 t("lendário da zona: ninguém recebeu → o campo não aparece",!("lendZona" in R.mesclar({_ts:1,caught:{},fases:{}},{_ts:2,caught:{},fases:{}})));
 t("lendário da zona: juntar de novo não muda nada",R.igual(R.mesclar(L,L),L));}
+/* v52: baús da ofensiva — nenhum some; aberto em qualquer aparelho conta (vale a abertura mais antiga) */
+{const A={_ts:1,caught:{},fases:{},baus:{"i:7:madeira":{tipo:"madeira",dia:7,ganho:"2026-12-01",aberto:"2026-12-02",premio:{moedas:30}},"i:14:prata":{tipo:"prata",dia:14,ganho:"2026-12-08",aberto:null}}};
+const B={_ts:2,caught:{},fases:{},baus:{"i:7:madeira":{tipo:"madeira",dia:7,ganho:"2026-12-01",aberto:null},"i:14:prata":{tipo:"prata",dia:14,ganho:"2026-12-08",aberto:"2026-12-09",premio:{moedas:60}},"i:28:ouro":{tipo:"ouro",dia:28,ganho:"2026-12-22",aberto:null}}};
+const M=R.mesclar(A,B);
+t("baús: os dos dois aparelhos ficam (3)",Object.keys(M.baus).length===3,Object.keys(M.baus));
+t("baús: aberto em qualquer aparelho conta como aberto, com o prêmio",M.baus["i:7:madeira"].aberto==="2026-12-02"&&M.baus["i:7:madeira"].premio.moedas===30&&M.baus["i:14:prata"].aberto==="2026-12-09",M.baus);
+const M2=R.mesclar({_ts:1,caught:{},fases:{},baus:{"i:7:madeira":{tipo:"madeira",dia:7,aberto:"2026-12-05"}}},{_ts:2,caught:{},fases:{},baus:{"i:7:madeira":{tipo:"madeira",dia:7,aberto:"2026-12-03"}}});
+t("baús: aberto nos dois, vale a abertura mais antiga",M2.baus["i:7:madeira"].aberto==="2026-12-03");
+t("baús: ninguém tem baú → o campo não aparece",!("baus" in R.mesclar({_ts:1,caught:{},fases:{}},{_ts:2,caught:{},fases:{}})));
+t("baús: juntar de novo não muda nada",R.igual(R.mesclar(M,M),M));}
 console.log(`PASSARAM: ${ok}   FALHARAM: ${bad.length}`);if(bad.length)console.log(bad.map(x=>" ✗ "+x).join("\n"));process.exit(bad.length?1:0);

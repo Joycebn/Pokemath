@@ -955,3 +955,76 @@ Com "reduzir movimento", a cerimônia é curta e sem flash. O som segue o botão
 - Sabotagens: 23, uma por vez, e todas foram pegas (23 de 23).
   - Na primeira rodada escaparam 2: "flash mesmo em reduzir movimento" e "Continuar não traz a próxima zona".
   - Reforcei os dois testes: um vigia o flash durante toda a cerimônia e o outro fecha a cerimônia fora da trilha. Repetidas, as 2 foram pegas.
+
+---
+
+## v52 — Etapa 4, Lote A: ofensiva com baús, premium e caixa de sorte
+
+Plano em `claude/etapa4_plano.md`, aprovado pela Joyce com "ok", seguindo as recomendações.
+
+**O que mudou**
+- **O lendário sorteado a cada 7 dias acabou.** Os lendários agora são o prêmio do fim de cada ano (v51).
+  - Quem tinha um lendário dos 7 dias pendente da versão antiga recebe um baú de madeira no lugar, uma vez só.
+  - A fala do Pyri no tutorial mudou para: "Com 7 dias seguidos você ganha um baú de presentes, e com 90 dias, um Pokémon especial!"
+- **Baús da ofensiva** (`js/ui/baus.js`):
+
+  | Dias seguidos | Baú | O que vem dentro |
+  |---|---|---|
+  | 7 | madeira | 🪙 30 + 2 frutas comuns |
+  | 14 | prata | 🪙 60 + Poffin + 1 fruta rara |
+  | 28 | ouro | 🪙 100 + 2 frutas raras + Poké Block + 1 Pokémon sorteado |
+  | 56 | diamante | 🪙 200 + Pokébola de pelúcia + 1 habitat que ainda não tinha (se já tem todos, mais 🪙 100) |
+  | 84, 112, 140... | ouro | o mesmo do baú de ouro |
+  | 90, 180, 270 | premium | a criança escolhe Pikachu, Lucario ou Haxorus |
+
+  - O baú premium só oferece os que ela ainda não tem. Com os três, ele vira um baú de ouro.
+  - O baú premium só conta como aberto depois da escolha.
+  - O prêmio é sorteado na hora de abrir. O desenho do baú é próprio, em SVG, numa cor para cada tipo.
+  - Cada baú vem uma vez só por ofensiva. Quem já tinha ofensiva antes da v52 recebe os baús dos dias que já passou.
+  - Fica guardado em `S.baus`. Na nuvem, nenhum baú some e um baú aberto em qualquer aparelho conta como aberto (vale a abertura mais antiga). Não precisou de SQL.
+- **Tela inicial:**
+  - barrinha "🔥 16 dias seguidos · faltam 12 dias para o 🥇 baú de ouro";
+  - prateleira "Meus baús", com os baús fechados.
+- **Caixa de sorte:** aparece ao terminar um nível da trilha da tabuada sem nenhum erro, uma vez por dia (`usoDia("sorte",1)`).
+
+  | Chance | Prêmio |
+  |---|---|
+  | 60% | 🪙 10 a 30 |
+  | 25% | fruta comum |
+  | 10% | Poffin |
+  | 5% | fruta rara |
+
+- **Itens novos**, que por enquanto só saem de baú ou da caixa de sorte (`so:"bau"`; a loja não os vende):
+  - frutas Oran, Pecha, Cheri e Rawst (comuns), Sitrus e Lum (raras);
+  - Poffin, Poké Block (+20 XP) e Pokébola de pelúcia;
+  - habitats floresta, oceano, caverna e vulcão.
+
+  Tudo aparece na aba Cuidar. A fome, a energia e a venda na loja ficam para o Lote 4B.
+- **Pokémon premium:** raridade "premium", com custo de XP entre o raro e o lendário.
+
+**Arquivos**
+- Novo:
+  - `js/ui/baus.js`
+- Alterados:
+  - `js/legado/jogo.js` (fim do lendário dos 7 dias, tela inicial, loja e raridade premium)
+  - `js/ui/tabuada_trilha.js` (caixa de sorte)
+  - `js/pokemon/pyri.js` (fala do tutorial)
+  - `js/nuvem/regras.js`
+  - `css/trilha.css`
+  - `index.html`
+  - `sw.js` (v52)
+  - `tests/teste_lote1.js`
+  - `tests/teste_nuvem.js`
+  - `tests/teste_regras.js`
+  - `tests/teste_jogo_antigo.js` (os testes do lendário dos 7 dias viraram testes dos baús)
+  - este LEIA-ME
+
+**Testes**
+- teste_lote1: 932 passaram (23 testes novos). Contra a v51, 47 falhavam.
+- teste_regras: 34 (5 novos). Contra a v51, 1 falhava.
+- teste_jogo_antigo: 81 (os 5 testes do lendário dos 7 dias viraram 6 testes de baús). Na v51 ele trava.
+- nuvem 199 e funções 106.
+- Todas com FALHARAM: 0.
+- Sabotagens: 26, uma por vez, e todas foram pegas (26 de 26).
+  - Uma tinha escapado na primeira rodada: "caixa de sorte sem limite no dia".
+  - Reforcei o teste, que agora tenta abrir uma segunda caixa mesmo liberada. Repetida, a sabotagem foi pega.

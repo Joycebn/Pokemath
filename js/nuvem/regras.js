@@ -82,6 +82,10 @@
     /* v51: lendário da zona — entregue em qualquer aparelho conta; vale a data mais antiga (nunca entrega duas vezes) */
     const lz={};for(const o of [local.lendZona,nuvem.lendZona])if(ehObj(o))for(const k of Object.keys(o))if(o[k]&&(!lz[k]||String(o[k])<String(lz[k])))lz[k]=String(o[k]);
     if(Object.keys(lz).length)r.lendZona=lz;else delete r.lendZona;
+    /* v52: baús da ofensiva — nenhum baú some; aberto em qualquer aparelho conta como aberto (vale a abertura mais antiga, com o prêmio dela) */
+    const bz={};for(const o of [local.baus,nuvem.baus])if(ehObj(o))for(const k of Object.keys(o)){const b=o[k];if(!ehObj(b))continue;const a=bz[k];
+      if(!a||(b.aberto&&(!a.aberto||String(b.aberto)<String(a.aberto))))bz[k]=clone(b)}
+    if(Object.keys(bz).length)r.baus=bz;else delete r.baus;
     /* ofensiva: o lado com estudo mais recente leva junto os campos ligados a ela */
     const ult=s=>String(s.last||"");
     const lado=ult(local)>ult(nuvem)?local:ult(nuvem)>ult(local)?nuvem:base;
