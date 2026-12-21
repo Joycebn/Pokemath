@@ -829,3 +829,66 @@ A Joyce aprovou o plano (`claude/ano5_lote_b_plano.md`) com os padrões recomend
 - nuvem 199, funções 106, regras 25 e jogo antigo 80.
 - Todas com FALHARAM: 0.
 - Sabotagens: 27, uma por vez. Todas foram pegas: 27 de 27. A do "par ordenado invertido" estava mal escrita na primeira vez; foi refeita e pega.
+
+---
+
+## v50 — 5º ano, Lote G (fases 21 a 24): o 5º ano fica completo
+
+Livro A Conquista Matemática 5: unidades 8 e 9 e as seções de Estatística. Com este lote as 24 fases do 5º ano estão prontas e não sobra nenhuma "em breve".
+
+**Decisões da Joyce (plano aprovado)**
+- Resposta com milésimos: a criança digita com vírgula, até 3 casas (2,345). 2,3, 2,30 e 2,300 valem o mesmo (também aceita ponto). Por dentro o número fica guardado em milésimos (`dec3`, função `parseDec3` em `trilha.js`); a caixinha mostra 0,000.
+- Só decimal × número natural e decimal ÷ número natural.
+- Gráfico de linhas e média só no Ouro.
+- 4 macetes novos.
+
+**21. Decimais até milésimos** (`decimais5`)
+- Bronze: fração decimal ↔ número decimal, número por extenso e quadro de ordens U , d c m.
+- Prata: valor do algarismo pela casa, quantos milésimos ao todo, decomposição (2 + 0,3 + 0,04 + 0,005) e ponto na reta de 0 a 1.
+- Ouro: o maior número, zeros no fim (0,5 = 0,500, mas 0,05 é outro número) e o do meio em ordem crescente.
+- Explicação `decimais5` (8 passos): décimo (3/10 = 0,3), centésimo (45/100), milésimo (125/1000), quadro de ordens com 2,345, o 4 vale 0,04, macete "iguale as casas com zeros" (0,5 = 0,50 > 0,45), zero no fim não muda o valor, resumo.
+
+**22. Somar e subtrair decimais** (`somasubdec5`)
+- Bronze: somas.
+- Prata: subtrações (com empréstimo passando pelos zeros) e troco em reais.
+- Ouro: duas operações, compras com troco e metro + centímetro.
+- Explicação em dupla com a conta armada nova `armDec5`, montada como no caderno e colorida passo a passo (vermelho = da vez, azul = recém-escrito, cinza = já usado):
+  - 2,75 + 1,48 = 4,23 (sobe 1 duas vezes);
+  - 5 − 2,75: primeiro completa com zeros (5,00), depois o empréstimo passa pelos zeros (4 9 10) e dá 2,25;
+  - a vírgula desce no mesmo lugar e a conta é conferida pela operação inversa.
+
+**23. Multiplicar e dividir decimais** (`multdivdec5`)
+- Bronze: × e ÷ por 10, 100 e 1 000 (a vírgula anda).
+- Prata: decimal × número natural, decimal ÷ número natural e medidas (m↔cm, g→kg, L→mL, km→m).
+- Ouro: porcentagem (10%, 25%, 50%), preço × quantidade e partilha desigual.
+- Explicação `multdec5` (8 passos): 2,35 × 10, × 100 e × 1 000; ÷ anda para a esquerda; 2,35 × 3 = 7,05 (faz sem a vírgula e conta as casas); 7,5 ÷ 3 = 2,5; medidas; 10% de 45 e partilha; resumo.
+
+**24. Tabelas e gráficos** (`graficos5`, área Estatística)
+- Bronze: tabela, pictograma e o mais capturado.
+- Prata: tabela de dupla entrada, total de uma coluna e diferença no gráfico de colunas ou barras.
+- Ouro: gráfico de linhas (visual novo `linhas5`: valor do dia e quanto subiu ou desceu), média e qual o melhor gráfico.
+- Explicação `graficos5` (7 passos): título, eixos e legenda; diferença 25 − 10; pictograma (cada ícone vale 2); dupla entrada; gráfico de linhas 22 °C → 28 °C; média 24 ÷ 3 = 8; resumo.
+
+**Outras mudanças**
+- 4 macetes novos, num total de 71: "Iguale as casas com zeros", "Vírgula embaixo de vírgula", "A vírgula anda" e "Título, eixos, legenda".
+- `EM_BREVE[5]` ficou vazio: a Torre Arco-íris mostra as 24 pedras.
+
+**Arquivos**
+- Novos:
+  - `js/motor/geradores5g.js`
+  - `js/motor/explicacao5g.js`
+- Alterados:
+  - `js/conteudo/ano5.js`
+  - `js/conteudo/macetes5.js`
+  - `js/motor/trilha.js` (resposta `dec3` e visual `linhas5`)
+  - `index.html`
+  - `sw.js` (v50)
+  - `tests/teste_lote1.js`
+  - `tests/teste_nuvem.js`
+  - este LEIA-ME
+
+**Testes**
+- teste_lote1: 892 passaram (19 testes novos). Rodando os testes novos contra a v49, 66 falhavam.
+- nuvem 199, funções 106, regras 25 e jogo antigo 80.
+- Todas com FALHARAM: 0.
+- Sabotagens: 31, uma por vez. Todas foram pegas: 31 de 31.

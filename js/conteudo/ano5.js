@@ -41,7 +41,14 @@ FASES.push(
 {id:"a5-ampliar",macete:"ampl5",ano:5,ordem:19,area:"Geometria",icone:"🔍",titulo:"Ampliar e reduzir",curto:"Ampliar",resumo:"Figuras na malha: lados × o mesmo número, ângulos iguais",gerador:"ampl5",
  topicos:["Ampliar e reduzir figuras na malha","Todos os lados multiplicados (ou divididos) pelo mesmo número; os ângulos não mudam","Perímetro e área da figura ampliada"],roteiro:["ampl5"]},
 {id:"a5-plano",macete:"plano5",ano:5,ordem:20,area:"Geometria",icone:"📍",titulo:"Plano cartesiano e trajetos",curto:"Plano cartesiano",resumo:"Pares ordenados, 1º quadrante e trajetos",gerador:"plano5",
- topicos:["Localizar na malha e seguir trajetos","Plano cartesiano: par ordenado (x, y) no 1º quadrante","Vértices, distâncias e trajetos de ida e volta"],roteiro:["plano5"]}
+ topicos:["Localizar na malha e seguir trajetos","Plano cartesiano: par ordenado (x, y) no 1º quadrante","Vértices, distâncias e trajetos de ida e volta"],roteiro:["plano5"]},
+{id:"a5-decimais",macete:"decimais5",ano:5,ordem:21,area:"Números e operações",icone:"🔟",titulo:"Decimais até milésimos",curto:"Decimais",resumo:"Décimos, centésimos e milésimos; comparar e ordenar",gerador:"decimais5",
+ topicos:["Décimos, centésimos e milésimos; quadro de ordens U , d c m","Fração decimal ↔ número decimal; decimais maiores que 1 e a reta","Comparar e ordenar (iguale as casas com zeros)"],roteiro:["decimais5"]},
+{id:"a5-somadec",macete:"somadec5",ano:5,ordem:22,area:"Números e operações",icone:"➕",titulo:"Somar e subtrair decimais",curto:"Somar decimais",resumo:"Vírgula embaixo de vírgula",gerador:"somasubdec5",
+ topicos:["Adição com decimais: vírgula embaixo de vírgula","Subtração com trocas e zeros; dinheiro e troco","Problemas de 2 passos e medidas"],roteiro:["dupla",["armDec5",2750,1480,"+"],["armDec5",5000,2750,"-"]]},
+{id:"a5-multdec",macete:"multdec5",ano:5,ordem:23,area:"Números e operações",icone:"✖️",titulo:"Multiplicar e dividir decimais",curto:"× e ÷ decimais",resumo:"A vírgula anda; decimal × e ÷ número natural",gerador:"multdivdec5",
+ topicos:["× e ÷ por 10, 100 e 1 000: a vírgula anda","Decimal × número natural e decimal ÷ número natural; transformar medidas","Porcentagem com decimais, preços e partilha em partes desiguais"],roteiro:["multdec5"]},
+{id:"a5-graficos",macete:"graficos5",ano:5,ordem:24,area:"Estatística",icone:"📊",titulo:"Tabelas e gráficos",curto:"Gráficos",resumo:"Tabelas, colunas, barras, pictograma, linhas e média",gerador:"graficos5",
+ topicos:["Tabela simples e de dupla entrada; pictograma com legenda","Gráficos de colunas e de barras: maior, menor, diferença e total","Gráfico de linhas, média e qual gráfico usar"],roteiro:["graficos5"]}
 );
-EM_BREVE[5]=[
- "Decimais até milésimos","Somar e subtrair decimais","Multiplicar e dividir decimais","Tabelas e gráficos"];
+EM_BREVE[5]=[];   /* v50: as 24 fases do 5º ano estão prontas */
