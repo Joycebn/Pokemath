@@ -283,5 +283,7 @@ body.reduzir .zona.mapa .decor.voa{animation:none}
 @keyframes bauPula{0%,100%{transform:none}50%{transform:translateY(-4px)}}
 body.reduzir .bau,body.reduzir .bauBtn .bau{animation:none!important}
 @media (prefers-reduced-motion:reduce){.bau,.bauBtn .bau{animation:none!important}}
-.bauSvg{width:1em;height:.9em;display:inline-block;vertical-align:middle}
+.bauImg{height:1em;width:auto;display:inline-block;vertical-align:middle}   /* v53: ilustrações dos baús */
+.bauImg.premium{filter:hue-rotate(75deg) saturate(1.8)}
 .bauBtn .bau{font-size:2.6rem;line-height:1}
+.bauOv .bau .bauImg{height:auto;width:min(62vw,250px)}

@@ -33,13 +33,11 @@ const BAU_TIPOS={
   ouro:{nome:"baú de ouro",emoji:"🥇",cor:"#f2c230"},
   diamante:{nome:"baú de diamante",emoji:"💎",cor:"#7fd8f5"},
   premium:{nome:"baú premium",emoji:"🌟",cor:"#c58cff"}};
-/* desenho do baú (SVG próprio): madeira, prata, ouro, diamante ou premium; aberto = tampa levantada e brilho */
-function svgBau(tipo,aberto){
-  const c=BAU_TIPOS[tipo].cor,tampa=aberto?`<g transform="rotate(-28 14 40)"><path d="M14 40 Q14 16 50 16 Q86 16 86 40 Z" fill="${c}" stroke="#3b2414" stroke-width="3"/></g>`:`<path d="M14 40 Q14 16 50 16 Q86 16 86 40 Z" fill="${c}" stroke="#3b2414" stroke-width="3"/>`;
-  return `<svg class="bauSvg" data-tipo="${tipo}" viewBox="${aberto?"-8 -24 116 114":"0 0 100 90"}" aria-hidden="true">${aberto?`<circle cx="50" cy="38" r="30" fill="#fff6b0" opacity=".75"/>`:""}
-  <rect x="14" y="40" width="72" height="42" rx="6" fill="${c}" stroke="#3b2414" stroke-width="3"/>${tampa}
-  <rect x="14" y="54" width="72" height="6" fill="#3b2414" opacity=".35"/><rect x="44" y="${aberto?48:34}" width="12" height="16" rx="3" fill="#ffd54a" stroke="#3b2414" stroke-width="2"/>
-  ${tipo==="madeira"?`<path d="M30 46v32M70 46v32" stroke="#3b2414" stroke-width="2" opacity=".4"/>`:`<path d="M24 66l4-4 4 4-4 4z M68 66l4-4 4 4-4 4z" fill="#fff" opacity=".8"/>`}</svg>`;
+/* v53: desenho do baú — ilustrações enviadas pela Joyce (madeira, prata, ouro, diamante), fechado e aberto de frente.
+   O premium usa o de diamante com um tom roxo (classe premium), até chegar uma ilustração própria. */
+const ARQ_BAU={madeira:"madeira",prata:"prata",ouro:"ouro",diamante:"diamante",premium:"diamante"};
+function desenhoBau(tipo,aberto){
+  return `<img class="bauImg${tipo==="premium"?" premium":""}" data-tipo="${tipo}" src="img/baus/${ARQ_BAU[tipo]}_${aberto?"aberto":"fechado"}.webp" alt="">`;
 }
 const PREMIUM=[{id:25,nome:"Pikachu"},{id:448,nome:"Lucario"},{id:612,nome:"Haxorus"}];
 
@@ -81,13 +79,13 @@ async function abrirBau(id){
   try{
     const p=premioBau(b.tipo),T=BAU_TIPOS[b.tipo];
     const ov=document.createElement("div");ov.className="ov bauOv";ov.dataset.bau=id;ov.style.setProperty("--bau",T.cor);
-    ov.innerHTML=`<h2>🔥 ${b.dia} dias seguidos!</h2><div class="bau balanca">${svgBau(b.tipo,false)}</div><p>Abrindo o ${T.nome}...</p>`;
+    ov.innerHTML=`<h2>🔥 ${b.dia} dias seguidos!</h2><div class="bau balanca">${desenhoBau(b.tipo,false)}</div><p>Abrindo o ${T.nome}...</p>`;
     document.body.append(ov);bip([392,523]);
     await esp(1300);
     if(p.premium){ov.innerHTML=htmlEscolhaPremium(id);return}             // premium: só conta como aberto depois da escolha
     aplicarPremio(p);b.aberto=hoje();b.premio=p;save();
     bip([523,659,784,1046]);
-    ov.innerHTML=`<div class="reveal bauReveal"><div class="bau aberto">${svgBau(p.premium?"premium":b.tipo,true)}</div><h2>Você abriu o ${T.nome}!</h2>
+    ov.innerHTML=`<div class="reveal bauReveal"><div class="bau aberto">${desenhoBau(p.premium?"premium":b.tipo,true)}</div><h2>Você abriu o ${T.nome}!</h2>
       <ul class="bauLista">${listaPremio(p).map(x=>`<li>${x}</li>`).join("")}</ul>
       <p class="dica">Use as frutas e os brinquedos na aba Cuidar.</p>
       <button class="grande" data-acao="ok" onclick="fecharBau(this,${p.pokemon})">Que legal!</button></div>`;
@@ -119,7 +117,7 @@ function htmlOfensivaBaus(){
   let h="";
   if(px){const ant=[...Array(px.dia).keys()].reverse().find(k=>k>0&&k<=n&&bausDoDia(k).length)||0,pct=Math.round((n-ant)/(px.dia-ant)*100);
     h+=`<div class="info ofensivaBar" data-prox="${px.dia}"><p>🔥 <b>${n}</b> ${n===1?"dia":"dias"} seguidos · ${px.faltam===1?"falta 1 dia":`faltam ${px.faltam} dias`} para o ${BAU_TIPOS[px.tipo].emoji} ${BAU_TIPOS[px.tipo].nome}</p><div class="barra"><i style="width:${pct}%"></i></div></div>`}
-  if(fe.length)h+=`<div class="info meusBaus"><h3>🎁 Meus baús</h3>`+fe.map(k=>{const b=S.baus[k],T=BAU_TIPOS[b.tipo];return `<button class="bauBtn" data-bau="${k}" style="--bau:${T.cor}" onclick="abrirBau('${k}')"><span class="bau">${svgBau(b.tipo,false)}</span>Abrir ${T.nome} (${b.dia} dias)</button>`}).join("")+`</div>`;
+  if(fe.length)h+=`<div class="info meusBaus"><h3>🎁 Meus baús</h3>`+fe.map(k=>{const b=S.baus[k],T=BAU_TIPOS[b.tipo];return `<button class="bauBtn" data-bau="${k}" style="--bau:${T.cor}" onclick="abrirBau('${k}')"><span class="bau">${desenhoBau(b.tipo,false)}</span>Abrir ${T.nome} (${b.dia} dias)</button>`}).join("")+`</div>`;
   return h;
 }
 

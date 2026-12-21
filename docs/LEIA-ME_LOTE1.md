@@ -1028,3 +1028,29 @@ Plano em `claude/etapa4_plano.md`, aprovado pela Joyce com "ok", seguindo as rec
 - Sabotagens: 26, uma por vez, e todas foram pegas (26 de 26).
   - Uma tinha escapado na primeira rodada: "caixa de sorte sem limite no dia".
   - Reforcei o teste, que agora tenta abrir uma segunda caixa mesmo liberada. Repetida, a sabotagem foi pega.
+
+---
+
+## v53 — Ilustrações dos baús
+
+Pedido da Joyce: trocar o desenho dos baús pelas ilustrações que ela enviou (madeira, ouro, prata e diamante).
+
+- De cada folha usei as vistas "de frente (fechado)" e "aberto de frente". Tirei o fundo branco, mantive a sombrinha e salvei em `img/baus/<tipo>_fechado.webp` e `img/baus/<tipo>_aberto.webp` (8 arquivos).
+- `desenhoBau(tipo, aberto)` em `js/ui/baus.js` substitui o desenho em SVG da v52.
+- O baú premium (90 dias) ainda não tem ilustração própria: usa a de diamante com um tom roxo (classe `premium`). Basta mandar uma imagem que eu troco.
+- `sw.js` (v53) guarda as 8 imagens para funcionar offline.
+
+**Arquivos**
+- Novos: as 8 imagens em `img/baus/`.
+- Alterados:
+  - `js/ui/baus.js`
+  - `css/trilha.css`
+  - `sw.js`
+  - `tests/teste_lote1.js`
+  - `tests/teste_nuvem.js`
+  - este LEIA-ME
+
+**Testes**
+- lote1 933 (1 teste novo e 1 ajustado), nuvem 199, funções 106, regras 34 e jogo antigo 81. Todas com FALHARAM: 0.
+- Contra a v52, 27 falhavam.
+- Sabotagens: 5 de 5 pegas.
