@@ -235,3 +235,31 @@ nav{z-index:35}
 @keyframes pm-voa{0%,100%{transform:translate(-50%,-50%)}50%{transform:translate(-50%,-62%) rotate(-3deg)}}
 body.reduzir .zona.mapa .decor.voa{animation:none}
 @media (prefers-reduced-motion:reduce){.zona.mapa .decor.voa{animation:none}}
+
+/* v51 — entrega do lendário ao fim da zona */
+.portal.recebido{cursor:pointer;pointer-events:auto}
+.zona.mapa .portal.recebido{pointer-events:auto}
+.portal.recebido span{border:2px solid #ffd54a}
+.lendOv{background:radial-gradient(circle at 50% 45%,var(--z1,#ffb347) 0%,var(--z2,#3a1a5a) 55%,#0c0a1a 100%)}
+.lendOv h2{color:#fff;text-shadow:0 2px 6px rgba(0,0,0,.6)}
+.lendPortal{width:min(78vw,340px);aspect-ratio:1;border-radius:50%;display:flex;align-items:center;justify-content:center;border:6px solid rgba(255,255,255,.35);box-shadow:0 0 30px rgba(255,255,255,.25) inset;transition:box-shadow 1.2s,border-color 1.2s}
+.lendPortal.aberto{border-color:#ffe27a;box-shadow:0 0 60px #ffe27a,0 0 120px var(--z1,#ffb347) inset;animation:lendGira 2.4s ease-out}
+.lendSil{width:86%;height:86%;object-fit:contain;transition:filter 1.2s}
+.lendSil.escura{filter:brightness(0) opacity(.8)}
+.lendTxt,.lendMsg{color:#fff;font-weight:700;max-width:340px}
+.lendReveal img{width:min(80vw,300px);max-height:42vh;object-fit:contain;filter:drop-shadow(0 0 18px #ffe27a)}
+.seloLend{display:inline-block;background:#ffd54a;color:#4a3300;font-weight:900;border-radius:999px;padding:4px 12px;font-size:.85em}
+.lendReveal .grande.sec{background:rgba(255,255,255,.18);color:#fff;margin-top:6px}
+@keyframes lendGira{from{transform:scale(.85) rotate(-8deg)}to{transform:none}}
+.lendOv.red .lendPortal,body.reduzir .lendPortal{animation:none}
+@media (prefers-reduced-motion:reduce){.lendPortal{animation:none}}
+.lendDex{margin:8px 0 12px}
+.lendDex h3{margin:4px 0 6px}
+.lendLista{display:flex;gap:8px;overflow-x:auto;padding-bottom:4px}
+.lendCard{flex:none;width:96px;display:flex;flex-direction:column;align-items:center;gap:2px;background:rgba(255,255,255,.08);border-radius:12px;padding:6px;text-align:center}
+.lendCard img{width:72px;height:72px;object-fit:contain}
+.lendCard img.escura{filter:brightness(0) opacity(.6)}
+.lendCard.ok{border:2px solid #ffd54a}
+.lendCard small{font-size:.7em;line-height:1.15}
+.card .seloLend{font-size:.65em;padding:2px 6px}
+.zona.mapa .portal .sil[src*="pyron"]{width:32cqw;height:17cqw;margin-top:5cqw}   /* v51: o Pyron é largo (asas abertas): mais largo e mais baixo, sem cobrir o título */

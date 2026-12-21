@@ -1,5 +1,5 @@
 const $=s=>document.querySelector(s), app=$("#app");
-const IMG=id=>id===PYRI_ID?PYRI_FOTO:id>=PYRI_ID?PYRI_IMG:`https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/${id}.png`;
+const IMG=id=>id===PYRI_ID?PYRI_FOTO:id===PYRON_ID?PYRON_FOTO:id>=PYRI_ID?PYRI_IMG:`https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/${id}.png`;
 const POOL={comum:[10,13,16,19,21,41,43,46,52,54,60,66,72,74,79,92,96,116,129,161],
   raro:[1,4,7,25,37,39,58,63,133,143,147,152,155,158],lendario:[144,145,146,150,243,244,245]};
 const ALL=[...POOL.comum,...POOL.raro,...POOL.lendario], INICIAIS=[1,4,7,25,133,152,155,158,252,255,258,387,390,393,495,498,501,650,653,656,722,725,728,810,813,816,906,909,912];
@@ -434,10 +434,10 @@ function carinhoDown(e){
 /* ---------- pokédex ---------- */
 function dex(){
   const [a,b]=GERS[gerAtual-1],total=Object.keys(S.caught).length,tem=Object.keys(S.caught).filter(i=>i>=a&&i<=b).length;
-  let h=`<h2>Pokédex: ${total} de 1025</h2><select onchange="gerAtual=+this.value;render()">${GERS.map((g,i)=>`<option value="${i+1}" ${gerAtual===i+1?"selected":""}>Geração ${i+1} (nº ${g[0]} a ${g[1]})</option>`).join("")}</select>
+  let h=`<h2>Pokédex: ${total} de 1025</h2>${typeof htmlLendariosDex==="function"?htmlLendariosDex():""}<select onchange="gerAtual=+this.value;render()">${GERS.map((g,i)=>`<option value="${i+1}" ${gerAtual===i+1?"selected":""}>Geração ${i+1} (nº ${g[0]} a ${g[1]})</option>`).join("")}</select>
   <label><input type="checkbox" style="width:auto" ${soTem?"checked":""} onchange="soTem=this.checked;render()"> Mostrar só os conquistados</label><p>Nesta geração: ${tem} de ${b-a+1}</p><div class="grade">`;
   for(let i=a;i<=b;i++){const c=S.caught[i];if(soTem&&!c)continue;
-    h+=`<div class="card ${c?"":"bloq"}"><img loading="lazy" src="${IMG(i)}" alt=""><span>${c?c.nome:"nº "+i}</span>${c?`<small>Nível ${c.nivel||1}</small> `+(S.comp==i?"<small>Companheiro</small>":`<button class="mini" onclick="comp(${i})">Escolher</button>`):""}</div>`}
+    h+=`<div class="card ${c?"":"bloq"}"><img loading="lazy" src="${IMG(i)}" alt=""><span>${c?c.nome:"nº "+i}</span>${c&&typeof zonaDoLendario==="function"&&zonaDoLendario(i)?`<small class="seloLend">🏆 Lendário do ${zonaDoLendario(i)}º ano</small>`:""}${c?`<small>Nível ${c.nivel||1}</small> `+(S.comp==i?"<small>Companheiro</small>":`<button class="mini" onclick="comp(${i})">Escolher</button>`):""}</div>`}
   return h+"</div>";
 }
 

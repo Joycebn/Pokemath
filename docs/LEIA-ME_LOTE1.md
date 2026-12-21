@@ -892,3 +892,66 @@ Livro A Conquista Matemática 5: unidades 8 e 9 e as seções de Estatística. C
 - nuvem 199, funções 106, regras 25 e jogo antigo 80.
 - Todas com FALHARAM: 0.
 - Sabotagens: 31, uma por vez. Todas foram pegas: 31 de 31.
+
+---
+
+## v51 — Entrega do lendário ao fim da zona
+
+Primeiro item da lista "o que falta antes do 6º ano". Plano aprovado pela Joyce com "ok", seguindo as recomendações. Ela também mandou a ilustração do Pyron.
+
+**Como funciona**
+- Quando todas as fases de um ano estão com o Ouro, o portal da zona se abre e o lendário daquele ano é entregue: 3º ano Pyron, 4º Lugia, 5º Ho-Oh.
+- A entrega acontece logo depois do último Ouro, quando a tela de captura (se houver) fecha.
+- Quem já tinha completado o ano antes da v51 recebe ao abrir a trilha.
+- Se mais de um ano estiver completo, vem um lendário por vez, do ano menor para o maior.
+- Cada zona entrega uma vez só. A data fica em `S.lendZona` (ex.: `{4:"2026-12-21"}`).
+
+**A cerimônia** (`js/ui/lendario.js`) é diferente do sorteio de pokébolas:
+- o portal brilha nas cores da zona;
+- a silhueta clareia e vem o flash;
+- o lendário aparece com o selo 🏆 "Lendário do Xº ano", o nome, os tipos e a fala do Pyri;
+- no fim, os botões "Ver na Pokédex" e "Continuar".
+
+Com "reduzir movimento", a cerimônia é curta e sem flash. O som segue o botão de som.
+
+**Pokédex**
+- O lendário entra com raridade "lendario", no nível 1.
+- No alto da Pokédex aparece a faixa "Lendários das zonas": os que já chegaram ficam coloridos, com a data; os outros aparecem em silhueta "???" com "Complete o Xº ano".
+- O card do lendário na geração também ganha o selo.
+
+**Se a criança já tinha o lendário** (por exemplo, da ofensiva): não duplica e o nível dele continua o mesmo. Ele ganha o selo e a criança ganha 🪙 50.
+
+**Portal depois da entrega:** mostra "🏆 Lugia é seu! Recebido em dd/mm", com a imagem colorida. Tocar no portal abre a Pokédex.
+
+**Nuvem:** `regras.js` junta o `lendZona` dos dois aparelhos e vale a data mais antiga. Não precisou de SQL.
+
+**Pyron:** a ilustração enviada pela Joyce, com o fundo retirado, está em `img/pokemon/pyron.webp`. Os dados ficam no próprio app (Fogo/Voador), sem depender da PokéAPI.
+
+**O que não mudou:** o lendário dos 7 dias de ofensiva continua como estava (fica para a Etapa 4), assim como as fases, as vidas e as medalhas.
+
+**Arquivos**
+- Novos:
+  - `js/ui/lendario.js`
+  - `img/pokemon/pyron.webp`
+- Alterados:
+  - `js/ui/trilha_visual.js` (portal)
+  - `js/motor/trilha.js` (chamadas da entrega)
+  - `js/legado/jogo.js` (imagem do Pyron e Pokédex)
+  - `js/pokemon/pyri.js` (`PYRON_FOTO`)
+  - `js/nuvem/regras.js`
+  - `css/trilha.css`
+  - `index.html`
+  - `sw.js` (v51)
+  - `tests/teste_lote1.js`
+  - `tests/teste_nuvem.js`
+  - `tests/teste_regras.js`
+  - este LEIA-ME
+
+**Testes**
+- teste_lote1: 909 passaram (17 testes novos e 3 antigos ajustados para a imagem do Pyron e a v51). Contra a v50, 43 falhavam.
+- teste_regras: 29 (4 novos). Contra a v50, 2 falhavam.
+- nuvem 199, funções 106 e jogo antigo 80.
+- Todas com FALHARAM: 0.
+- Sabotagens: 23, uma por vez, e todas foram pegas (23 de 23).
+  - Na primeira rodada escaparam 2: "flash mesmo em reduzir movimento" e "Continuar não traz a próxima zona".
+  - Reforcei os dois testes: um vigia o flash durante toda a cerimônia e o outro fecha a cerimônia fora da trilha. Repetidas, as 2 foram pegas.

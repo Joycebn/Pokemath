@@ -79,9 +79,11 @@ const varsTema=t=>t?`;--pd1:${t.pd1};--pd2:${t.pd2};--pdRim:${t.rim};--pdLado:${
 function hudTrilha(){const aceso=S.last===hoje();return `<div class="topo hudTrilha"><div class="fogo ${aceso?"on":""}">🔥<b>${S.streak||0}</b><small>${S.streak===1?"dia":"dias"}</small></div><div class="moedas">🪙 ${S.coins||0}</div></div>`}
 
 function portalZona(a){
-  const z=ZONAS[a],ok=anoCompleto(a);
+  const z=ZONAS[a],ok=anoCompleto(a),rec=(S.lendZona||{})[a];
+  if(rec)return `<div class="portal recebido" data-lendario="${z.lendario.id}" data-completo="1" data-recebido="${rec}" role="button" tabindex="0" aria-label="Ver ${z.lendario.nome} na Pokédex" onclick="ir('dex')"><img class="sil" src="${IMG(z.lendario.id)}" alt="" loading="lazy" onerror="this.style.visibility='hidden'">
+  <span>🏆 <b>${z.lendario.nome}</b> é seu! Recebido em ${dataBR(rec)}.</span></div>`;      // v51: lendário já entregue
   return `<div class="portal" data-lendario="${z.lendario.id}" data-completo="${ok?1:0}"><img class="sil ${ok?"":"escura"}" src="${IMG(z.lendario.id)===PYRI_IMG?PYRI_FOTO:IMG(z.lendario.id)}" alt="" loading="lazy" onerror="this.style.visibility='hidden'">
-  <span>${ok?`✅ Zona concluída! Em breve <b>${z.lendario.nome}</b> será seu.`:`Conclua todas as fases do ano para receber <b>${z.lendario.nome}</b>.`}</span></div>`;
+  <span>${ok?`✅ Zona concluída! O portal está se abrindo para <b>${z.lendario.nome}</b>.`:`Conclua todas as fases do ano para receber <b>${z.lendario.nome}</b>.`}</span></div>`;
 }
 function htmlZona(a){
   const z=ZONAS[a],lib=anoLiberado(a),fs=fasesDoAno(a),brev=EM_BREVE[a]||[];

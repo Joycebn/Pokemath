@@ -46,6 +46,7 @@ function fases(){
 }
 function posFases(){
   if(FS.vista==="trilha"&&typeof rolarTrilha==="function")rolarTrilha();
+  if(FS.vista==="trilha"&&typeof checarLendarioQuandoLivre==="function")checarLendarioQuandoLivre();     // v51: zona completa → entrega do lendário
   if(FS.vista==="explica")mostrarPasso();
   if(FS.vista==="exerc"){const i=$("#resp");if(i)i.focus();carregarFalaSessao()}
 }
@@ -469,6 +470,7 @@ async function concluirSessao(){
   r.ok=!!(r.niveis.bronze&&r.niveis.bronze.ok);r.vezes=(r.vezes||0)+1;
   s.bonus=0;if(primeiraConclusaoDaFase){s.bonus=cfgF("bonusFase");S.coins+=s.bonus}
   s.perfeita=perfeita;save();FS.vista="fim";render();
+  if(n==="ouro"&&typeof checarLendarioQuandoLivre==="function")checarLendarioQuandoLivre();   // v51: se este Ouro completou o ano, o lendário vem (depois da captura, se houver)
   if(n==="ouro"&&perfeita)await capturar("Ouro sem perder nenhuma vida! Você ganhou um Pokémon!");
 }
 function htmlFim(){

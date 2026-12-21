@@ -79,6 +79,9 @@
     for(const c of ["feitas","coinsHoje"])r[c]=porDia(local[c],nuvem[c],["n"]);
     r.cap=mesclaCap(local.cap,nuvem.cap);
     r.uso=mesclaUso(local.uso,nuvem.uso);
+    /* v51: lendário da zona — entregue em qualquer aparelho conta; vale a data mais antiga (nunca entrega duas vezes) */
+    const lz={};for(const o of [local.lendZona,nuvem.lendZona])if(ehObj(o))for(const k of Object.keys(o))if(o[k]&&(!lz[k]||String(o[k])<String(lz[k])))lz[k]=String(o[k]);
+    if(Object.keys(lz).length)r.lendZona=lz;else delete r.lendZona;
     /* ofensiva: o lado com estudo mais recente leva junto os campos ligados a ela */
     const ult=s=>String(s.last||"");
     const lado=ult(local)>ult(nuvem)?local:ult(nuvem)>ult(local)?nuvem:base;

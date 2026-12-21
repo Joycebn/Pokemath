@@ -33,4 +33,11 @@ t("tabuadas até: só 10 ou 12",c.max===undefined&&R.configDaLinha({extras:{max:
 t("texto no lugar de número é ignorado",c.moedaAcerto===undefined);
 const est={cfg:{tempo:60,x:1}};t("aplicar muda só o necessário e avisa",R.aplicarConfig(est,{tempo:45})===true&&est.cfg.tempo===45&&est.cfg.x===1&&R.aplicarConfig(est,{tempo:45})===false);
 t("linha vazia não mexe em nada",Object.keys(R.configDaLinha(null)).length===0&&R.aplicarConfig({cfg:{}},{})===false);
+/* v51: lendário da zona — junta os dois aparelhos, vale a data mais antiga, nunca some */
+{const L=R.mesclar({_ts:1,caught:{},fases:{},lendZona:{3:"2026-12-20",4:"2026-12-22"}},{_ts:2,caught:{},fases:{},lendZona:{4:"2026-12-21",5:"2026-12-23"}});
+t("lendário da zona: entregue em qualquer aparelho conta; vale a data mais antiga",JSON.stringify(L.lendZona)===JSON.stringify({3:"2026-12-20",4:"2026-12-21",5:"2026-12-23"}),L.lendZona);
+const L2=R.mesclar({_ts:5,caught:{},fases:{}},{_ts:2,caught:{},fases:{},lendZona:{4:"2026-12-21"}});
+t("lendário da zona: o lado mais novo sem lendZona não apaga a entrega do outro",L2.lendZona&&L2.lendZona[4]==="2026-12-21",L2.lendZona);
+t("lendário da zona: ninguém recebeu → o campo não aparece",!("lendZona" in R.mesclar({_ts:1,caught:{},fases:{}},{_ts:2,caught:{},fases:{}})));
+t("lendário da zona: juntar de novo não muda nada",R.igual(R.mesclar(L,L),L));}
 console.log(`PASSARAM: ${ok}   FALHARAM: ${bad.length}`);if(bad.length)console.log(bad.map(x=>" ✗ "+x).join("\n"));process.exit(bad.length?1:0);
