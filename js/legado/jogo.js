@@ -10,7 +10,7 @@ const PADRAO={cfg:{tempo:60,meta:10,max:10,teto:40,tetoXP:30,moedaAcerto:2,bonus
   coins:0,streak:0,last:null,inicio:null,legFor:null,pendLeg:false,perdeu:false,feitas:{dia:null,n:0},coinsHoje:{dia:null,n:0},caught:{},comp:null,stats:{},hist:{},inv:{},acc:null,uso:{},cap:{dia:null,n:0,tab:{}}};
 let S;
 try{const j=JSON.parse(localStorage.getItem(KEY));S=j?{...PADRAO,...j,cfg:{...PADRAO.cfg,...j.cfg}}:JSON.parse(JSON.stringify(PADRAO))}catch{S=JSON.parse(JSON.stringify(PADRAO))}
-const save=()=>{if(window.Nuvem)Nuvem.antes(S);try{localStorage.setItem(KEY,JSON.stringify(S))}catch{}if(window.Nuvem)Nuvem.depois()};
+const save=()=>{if(typeof carimbarDesde==="function")carimbarDesde();if(window.Nuvem)Nuvem.antes(S);try{localStorage.setItem(KEY,JSON.stringify(S))}catch{}if(window.Nuvem)Nuvem.depois()};
 let tela="inicio",Q=null;
 
 function hoje(){try{return new Date().toLocaleDateString("sv-SE",{timeZone:S.cfg.tz})}catch{return new Date().toLocaleDateString("sv-SE")}}
@@ -437,10 +437,11 @@ function carinhoDown(e){
 /* ---------- pokédex ---------- */
 function dex(){
   const [a,b]=GERS[gerAtual-1],total=Object.keys(S.caught).length,tem=Object.keys(S.caught).filter(i=>i>=a&&i<=b).length;
-  let h=`<h2>Pokédex: ${total} de 1025</h2>${typeof htmlLendariosDex==="function"?htmlLendariosDex():""}<select onchange="gerAtual=+this.value;render()">${GERS.map((g,i)=>`<option value="${i+1}" ${gerAtual===i+1?"selected":""}>Geração ${i+1} (nº ${g[0]} a ${g[1]})</option>`).join("")}</select>
+  let h=`<h2>Pokédex</h2>${typeof htmlBuscaDex==="function"?htmlBuscaDex(total):""}${typeof htmlBestiario==="function"?htmlBestiario():""}${typeof htmlLendariosDex==="function"?htmlLendariosDex():""}<select onchange="gerAtual=+this.value;render()">${GERS.map((g,i)=>`<option value="${i+1}" ${gerAtual===i+1?"selected":""}>Geração ${i+1} (nº ${g[0]} a ${g[1]})</option>`).join("")}</select>
   <label><input type="checkbox" style="width:auto" ${soTem?"checked":""} onchange="soTem=this.checked;render()"> Mostrar só os conquistados</label><p>Nesta geração: ${tem} de ${b-a+1}</p><div class="grade">`;
   for(let i=a;i<=b;i++){const c=S.caught[i];if(soTem&&!c)continue;
-    h+=`<div class="card ${c?"":"bloq"}"><img loading="lazy" src="${IMG(i)}" alt=""><span>${c?c.nome:"nº "+i}</span>${c&&typeof zonaDoLendario==="function"&&zonaDoLendario(i)?`<small class="seloLend">🏆 Lendário do ${zonaDoLendario(i)}º ano</small>`:""}${c?`<small>Nível ${c.nivel||1}</small> `+(S.comp==i?"<small>Companheiro</small>":`<button class="mini" onclick="comp(${i})">Escolher</button>`):""}</div>`}
+    const vis=typeof passaFiltroDex!=="function"||passaFiltroDex(i);
+    h+=`<div class="card ${c?"":"bloq"}" data-id="${i}" role="button" tabindex="0" onclick="abrirFicha(${i})"${vis?"":' style="display:none"'}><img loading="lazy" src="${IMG(i)}" alt=""><span>${c?c.nome:"nº "+i}</span>${c&&typeof zonaDoLendario==="function"&&zonaDoLendario(i)?`<small class="seloLend">🏆 Lendário do ${zonaDoLendario(i)}º ano</small>`:""}${c?`<small>Nível ${c.nivel||1}</small> `+(S.comp==i?"<small>⭐ Companheiro</small>":""):""}</div>`}
   return h+"</div>";
 }
 

@@ -1128,3 +1128,57 @@ Não precisou de SQL: tudo fica no estado que já vai para a nuvem.
 - nuvem 199, funções 106, regras 34 e jogo antigo 81.
 - Todas com FALHARAM: 0.
 - Sabotagens: 23 de 23 pegas, incluindo uma que coloca castigo (a fome tirar amizade).
+
+---
+
+## v55 — Etapa 8: Pokédex completa
+
+Plano em `claude/etapa8_pokedex_plano.md`. A Joyce mandou as descrições de todos os Pokémon e o leitor `descricoes.js`. Com isso, a descrição, o habitat e a história do bestiário são os textos dela, e não frases montadas.
+
+**Dados**
+- `dados/descricoes/descricoes_*.json` tem 10 arquivos: um por geração e um com a família Pyron.
+- São 1025 Pokémon + Pyri, Pyrelis e Pyron. Cada um tem nome, tipos, altura, peso, descrição, personalidade, habitat, evolução e se é lendário ou mítico. Os três do bestiário também têm a mitologia.
+- `js/pokemon/descricoes.js` (da Joyce) lê o arquivo da geração só quando precisa.
+- O `sw.js` guarda os 10 arquivos para funcionar sem internet.
+
+**Ficha** (`js/ui/ficha.js`), aberta ao tocar no card
+- Imagem, número e geração, nome, tipos (com a cor de cada um), selos (🏆 lendário do ano, ✨ lendário, 🌟 mítico, 🌟 premium, ⭐ companheiro), descrição, altura, peso, habitat e jeito.
+- Evolução: de quem ele evolui e para quem evolui, com o como.
+- Para os Pokémon que a criança tem: nível, XP, amizade, barriga, energia e desde quando ela o tem.
+- Pokémon que falta: silhueta, número, geração e "Ainda não encontrado", sem nome, tipo nem descrição.
+- O Pyrelis ainda não tem ilustração e aparece em silhueta "em breve", mas com a história.
+
+**Companheiro**
+- Escolhe-se só pela ficha (o botão saiu da grade): "⭐ Escolher como companheiro" → "Trocar o companheiro para X?" → Sim ou Agora não.
+- Com a ficha aberta, o botão "Pyri, me explica" se esconde.
+
+**Pokédex**
+- Contador "📖 X de 1025 Pokémon" com barrinha.
+- Busca por nome (só entre os conquistados) ou por número.
+- Filtro por tipo.
+- Faixa "🔥 Bestiário do Pyri": Pyri → Pyrelis → Pyron.
+
+**Data de chegada:** o app passou a guardar o dia em que cada Pokémon chega (`desde`). Os que a criança já tinha antes da v55 aparecem como "desde antes".
+
+**Pyri e Pyrelis** são Fogo e Voador, como no bestiário.
+
+**Arquivos**
+- Novos:
+  - `js/ui/ficha.js`
+  - `js/pokemon/descricoes.js`
+  - `dados/descricoes/` (10 JSON)
+- Alterados:
+  - `js/legado/jogo.js` (Pokédex e `save`)
+  - `js/ui/lendario.js`
+  - `css/trilha.css`
+  - `index.html`
+  - `sw.js` (v55)
+  - `tests/teste_lote1.js`
+  - `tests/teste_nuvem.js`
+  - este LEIA-ME
+
+**Testes**
+- teste_lote1: 962 (17 testes novos). Contra a v54, 44 falhavam.
+- nuvem 199, funções 106, regras 34 e jogo antigo 81.
+- Todas com FALHARAM: 0.
+- Sabotagens: 25 de 25 pegas.

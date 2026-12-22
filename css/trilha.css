@@ -300,3 +300,43 @@ body.reduzir .bau,body.reduzir .bauBtn .bau{animation:none!important}
 @keyframes cochila{0%,100%{transform:none}50%{transform:rotate(-4deg) translateY(2px)}}
 body.reduzir .cena.comFome img,body.reduzir .cena.comSono img{animation:none}
 @media (prefers-reduced-motion:reduce){.cena.comFome img,.cena.comSono img{animation:none}}
+
+/* v55 — Pokédex completa: ficha, bestiário, busca */
+.fichaOv{align-items:center;overflow-y:auto}
+.ficha{position:relative;background:#fffdf6;color:#2a2340;border-radius:20px;border:6px solid var(--tipo,#e3c46b);max-width:420px;width:92vw;padding:18px 16px 16px;text-align:left;box-shadow:0 10px 40px rgba(0,0,0,.45);max-height:88vh;overflow-y:auto}
+.ficha h2{margin:2px 0 6px;text-align:center}
+.ficha h3{margin:10px 0 4px;font-size:1rem}
+.fichaX{position:absolute;top:6px;right:8px;background:none;border:0;font-size:1.4rem;cursor:pointer;color:#2a2340}
+.fichaImg{display:block;width:min(60vw,200px);height:min(60vw,200px);object-fit:contain;margin:0 auto;background:radial-gradient(circle,rgba(0,0,0,.06),transparent 70%)}
+.fichaImg.escura,.bestCard img.escura{filter:brightness(0);opacity:.5}
+.fichaNum{text-align:center;font-weight:800;opacity:.7}
+.fichaTipos,.fichaSelos{display:flex;gap:6px;justify-content:center;flex-wrap:wrap;margin:4px 0}
+.tipoCor{color:#fff;border-radius:999px;padding:3px 10px;font-weight:800;font-size:.85rem}
+.seloEsp{display:inline-block;background:#efe3ff;color:#4b2a7a;font-weight:900;border-radius:999px;padding:3px 10px;font-size:.8rem}
+.seloEsp.comp{background:#fff1b8;color:#6a4b00}
+.fichaDesc{font-size:1.02rem;line-height:1.4}
+.fichaDados{display:grid;grid-template-columns:auto 1fr;gap:4px 12px;margin:8px 0}
+.fichaDados dt{font-weight:900}
+.fichaDados dd{margin:0}
+.fichaMito{background:#fff3dc;border-radius:12px;padding:6px 10px}
+.fichaEvo ul{margin:0;padding-left:18px}
+.fichaMeu{background:#eef6ff;border-radius:12px;padding:6px 10px;margin-top:8px}
+.fichaFalta{text-align:center;font-weight:700}
+.fichaEscolha .confirmaBox{display:none}
+.fichaEscolha.confirma>button{display:none}
+.fichaEscolha.confirma .confirmaBox{display:block;text-align:center}
+.fichaEscolha .grande.sec{background:#ddd;color:#333;margin-top:6px}
+.fichaComp{text-align:center;font-weight:900}
+.card[data-id]{cursor:pointer}
+.bestiario{margin:8px 0 12px}
+.bestiario h3{margin:4px 0 6px}
+.bestLista{display:flex;align-items:center;gap:6px}
+.bestSeta{font-size:1.4rem;opacity:.7}
+.bestCard{flex:1;display:flex;flex-direction:column;align-items:center;gap:2px;background:rgba(255,255,255,.08);border:2px solid rgba(255,255,255,.2);border-radius:12px;padding:6px;color:inherit;cursor:pointer}
+.bestCard.ok{border-color:#ff9a3c}
+.bestCard img{width:72px;height:72px;object-fit:contain}
+.bestCard small{font-size:.7em}
+.dexBusca{display:flex;gap:6px;margin:8px 0}
+.dexBusca input{flex:2 1 0;min-width:0;width:auto}
+.dexBusca select{flex:1 1 0;min-width:0;width:auto}
+body:has(.fichaOv) #pyri-ajuda{display:none}   /* o botão do Pyri não cobre o botão de escolher da ficha */

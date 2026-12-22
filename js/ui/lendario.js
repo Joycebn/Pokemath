@@ -7,7 +7,7 @@
    - O selo 🏆 "Lendário do Xº ano" aparece na Pokédex (lido de S.lendZona; nada é guardado dentro de S.caught).
    - Em "reduzir movimento" a cerimônia é curta e sem flash; o som segue o botão de som (bip). */
 const BONUS_LEND_REPETIDO=50;
-const DADOS_PROPRIOS={[PYRON_ID]:{nome:"Pyron",tipos:["Fogo","Voador"]}};   // o Pyron não existe na PokéAPI
+const DADOS_PROPRIOS={[PYRI_ID]:{nome:"Pyri",tipos:["Fogo","Voador"]},[PYRELIS_ID]:{nome:"Pyrelis",tipos:["Fogo","Voador"]},[PYRON_ID]:{nome:"Pyron",tipos:["Fogo","Voador"]}};   // v55: tipos do bestiário da Joyce   // o Pyron não existe na PokéAPI
 let LEND_ABERTO=false,LEND_ESPERA=null;
 
 /* qual zona completa ainda não entregou o lendário (a de ano menor primeiro) */
