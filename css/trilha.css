@@ -352,3 +352,65 @@ body:has(.fichaOv) #pyri-ajuda{display:none}   /* o botão do Pyri não cobre o 
 @keyframes balaoEntra{from{opacity:0;transform:translate(-50%,6px)}to{opacity:1;transform:translateX(-50%)}}
 body.reduzir .balaoPk{animation:none}
 @media (prefers-reduced-motion:reduce){.balaoPk{animation:none}}
+
+/* v60 — Pokédex do anime: aparelho vermelho, tela verde em pixel art, abas clicáveis (fontes OFL em fonts/) */
+@font-face{font-family:"VT323";src:url(../fonts/VT323-Regular.woff2) format("woff2");font-display:swap}
+@font-face{font-family:"PressStart";src:url(../fonts/PressStart2P-Regular.woff2) format("woff2");font-display:swap}
+.ficha.dexAnime{--lcd1:#c4d89a;--lcd2:#9bbc0f;--lcd3:#306230;--lcd4:#0f380f;background:linear-gradient(#e3203d,#b5102a);border:4px solid #5c0614;border-radius:18px 18px 18px 46px;padding:12px 12px 14px;color:#fff;max-width:440px;max-height:92vh;overflow:auto;box-shadow:0 8px 0 #5c0614,0 14px 30px rgba(0,0,0,.45);text-align:left}
+.dexAnime .fichaX{background:#5c0614;color:#fff;border-radius:6px}
+.dexTopo{display:flex;align-items:center;gap:8px;margin:0 0 10px 2px}
+.dexLente{width:46px;height:46px;border-radius:50%;background:radial-gradient(circle at 35% 35%,#bfe9ff 0 18%,#2aa7f0 40%,#0b5fa8 75%);border:4px solid #fff;box-shadow:0 0 0 3px #5c0614}
+.dexLed{width:13px;height:13px;border-radius:50%;border:2px solid #5c0614;align-self:flex-start;margin-top:2px}
+.dexLed.r{background:#ff3b3b}.dexLed.a{background:#ffd23f}.dexLed.v{background:#3fd35c;animation:dexPisca 1.6s steps(1) infinite}
+@keyframes dexPisca{50%{background:#1b6b2a}}
+.dexTela{background:var(--lcd1);background-image:repeating-linear-gradient(0deg,rgba(15,56,15,.06) 0 2px,transparent 2px 4px);color:var(--lcd4);border:8px solid #dedede;border-radius:8px 8px 8px 30px;box-shadow:inset 0 0 0 3px var(--lcd3);padding:10px 10px 14px;font-family:"VT323",monospace;font-size:1.25rem;line-height:1.15}
+.dexTela h2{font-family:"PressStart",monospace;font-size:1rem;margin:4px 0 6px;color:var(--lcd4);letter-spacing:.5px}
+.dexTela h2 small{font-family:"VT323",monospace;font-size:1rem}
+.dexTela h3{font-family:"PressStart",monospace;font-size:.62rem;margin:12px 0 6px;color:var(--lcd3);text-transform:uppercase}
+.dexTela .fichaNum{font-family:"PressStart",monospace;font-size:.6rem;color:var(--lcd3)}
+.dexVisor{position:relative;background:var(--lcd2);border:4px solid var(--lcd3);box-shadow:inset 0 0 0 2px var(--lcd1);display:flex;justify-content:center;padding:6px;margin:4px 0 10px}
+.dexAnime .fichaImg{width:150px;height:150px;object-fit:contain;filter:drop-shadow(3px 3px 0 rgba(15,56,15,.45))}
+.dexAnime .fichaImg.escura{filter:brightness(0)}
+.dexVisor .ouvirBtn{position:absolute;right:6px;bottom:6px;font-family:"VT323",monospace;font-size:1.05rem;background:var(--lcd4);color:var(--lcd1);border:2px solid var(--lcd1);border-radius:0;padding:2px 8px}
+.dexAbas{display:flex;gap:4px;margin:0 0 8px}
+.dexAba{flex:1;font-family:"PressStart",monospace;font-size:.5rem;padding:9px 2px;background:var(--lcd2);color:var(--lcd4);border:3px solid var(--lcd3);border-radius:0;box-shadow:inset -3px -3px 0 rgba(15,56,15,.35);cursor:pointer}
+.dexAba.on{background:var(--lcd4);color:var(--lcd1);box-shadow:inset 3px 3px 0 rgba(0,0,0,.4)}
+.dexPag[hidden]{display:none}
+.dexTela .fichaDesc{margin:4px 0 8px}
+.dexTela dl.fichaDados{display:grid;grid-template-columns:auto 1fr;gap:2px 10px;margin:6px 0;padding:6px 8px;border:3px dashed var(--lcd3);background:rgba(155,188,15,.35)}
+.dexTela dl.fichaDados dt{color:var(--lcd3)}.dexTela dl.fichaDados dd{margin:0}
+.dexTela .tipoCor{font-family:"VT323",monospace;font-size:1.05rem;border-radius:0;border:2px solid var(--lcd4);box-shadow:2px 2px 0 var(--lcd4);padding:1px 8px;margin:0 6px 6px 0;color:#fff;text-shadow:1px 1px 0 rgba(0,0,0,.4)}
+.dexFraq,.dexTela .fichaTipos{display:flex;flex-wrap:wrap}
+.sx{font-family:"PressStart",monospace;font-size:.8rem}.sx.m{color:#1d4ed8}.sx.f{color:#c0266d}
+.dexStats{display:grid;grid-template-columns:repeat(6,1fr);gap:4px;background:rgba(48,98,48,.18);padding:6px;border:3px solid var(--lcd3)}
+.stCol{display:flex;flex-direction:column;align-items:center}
+.stBar{display:grid;grid-template-rows:repeat(15,5px);gap:2px;width:100%}
+.stBar i{background:var(--lcd1);border:1px solid rgba(15,56,15,.25)}.stBar i.on{background:var(--lcd4);border-color:var(--lcd4)}
+.stCol small{font-size:.78rem;text-align:center;line-height:1;margin-top:4px;min-height:1.6em}
+.dexHabs{display:grid;grid-template-columns:repeat(2,1fr);gap:6px}
+.dexHabs figure{margin:0;border:3px solid var(--lcd3);background:var(--lcd2)}
+.dexHabs img{width:100%;aspect-ratio:16/10;object-fit:cover;display:block;image-rendering:pixelated}
+.dexHabs figcaption{font-size:1rem;padding:1px 4px}
+.dexCorr{display:flex;align-items:center;justify-content:center;gap:4px;flex-wrap:wrap;margin:4px 0 8px}
+.corrCol{display:flex;flex-direction:column;gap:6px}
+.corrSeta{font-family:"PressStart",monospace;font-size:1.4rem;color:var(--lcd3)}
+.corrNo{display:flex;flex-direction:column;align-items:center;background:none;border:none;color:var(--lcd4);font-family:"VT323",monospace;font-size:1.05rem;cursor:pointer;padding:2px;max-width:110px}
+.corrImg{width:72px;height:72px;border-radius:50%;border:4px solid var(--lcd4);background:var(--lcd2);display:flex;align-items:center;justify-content:center;overflow:hidden}
+.corrImg img{width:62px;height:62px;object-fit:contain}.corrImg img.escura{filter:brightness(0);opacity:.6}
+.corrNo.atual .corrImg{border-color:#c0266d;box-shadow:0 0 0 3px var(--lcd1),0 0 0 6px #c0266d}
+.corrNo small{color:var(--lcd3)}.corrNo em{font-style:normal;font-size:.95rem;color:var(--lcd3);text-align:center}
+.corrTipos .tipoCor{font-size:.85rem;padding:0 4px;margin:2px 2px 0 0;box-shadow:none}
+.dexTela .fichaEvo ul{margin:0;padding-left:18px}
+.dexTela .fichaMito{border-top:3px dashed var(--lcd3);margin-top:8px}
+.dexBase{margin-top:12px}.dexBase .fichaMeu{background:rgba(0,0,0,.22);border-radius:10px;padding:6px 10px}
+.dexBase .fichaMeu h3{margin:2px 0}.dexBase .fichaMeu p{margin:2px 0}
+.dexAnime .dexCarregando{font-family:"PressStart",monospace;font-size:.7rem;padding:30px 10px;text-align:center}
+.ficha.dexAnime.bloq .dexTela{text-align:center}
+body.reduzir .dexLed.v{animation:none}
+@media (prefers-reduced-motion:reduce){.dexLed.v{animation:none}}
+.dexCorr{flex-wrap:nowrap;overflow-x:auto}
+.dexCorr.ramo{flex-direction:column}
+.dexCorr.ramo .corrCol{flex-direction:row;flex-wrap:wrap;justify-content:center}
+.corrNo{max-width:96px}.corrImg{width:64px;height:64px}.corrImg img{width:54px;height:54px}
+.ov.fichaOv{z-index:70;padding-bottom:24px}
+body:has(.fichaOv) #somBtn{display:none}
