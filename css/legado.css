@@ -137,3 +137,36 @@ body.reduzir .habPeca,body.reduzir .habFundo{animation:none!important;translate:
 .habMini.sel{border-color:#ffd23f}.habMini.lenda{background:linear-gradient(#5b3a8c,#2a1a4a)}
 .dicaHab{font-size:.8rem;opacity:.85;margin:2px 0 6px}
 .icoItem[src*="img/habitats/"]{width:3.4rem;height:2.2rem;object-fit:cover;border-radius:6px}
+
+/* v61 — Desafio diário em batalha (arena no habitat escolhido) */
+.arena{position:relative;height:250px;border-radius:14px;overflow:hidden;border:3px solid #0c1433;background-size:cover;background-position:50% 60%;margin:8px 0}
+.arena::after{content:"";position:absolute;inset:0;background:linear-gradient(transparent 55%,rgba(0,0,0,.25));pointer-events:none}
+.lutador{position:absolute;z-index:2}
+.lutador img{object-fit:contain;filter:drop-shadow(0 6px 2px rgba(0,0,0,.35))}
+.lutador.rival{right:4%;top:6%;display:flex;flex-direction:column;align-items:flex-end}
+.lutador.rival img{width:110px;height:110px}
+.lutador.comp{left:3%;bottom:30px;display:flex;align-items:flex-end;gap:6px}
+.lutador.comp img{width:120px;height:120px;transform:scaleX(-1)}
+.hpBox{background:rgba(255,253,246,.94);color:#2a2340;border:3px solid #2a2340;border-radius:10px 2px 10px 2px;padding:3px 8px;font-size:.8rem;min-width:118px;text-align:left;box-shadow:3px 3px 0 rgba(0,0,0,.3)}
+.hpBox b{font-size:.85rem}
+.hp{height:9px;background:#3b3b3b;border-radius:5px;overflow:hidden;margin-top:2px;border:1px solid #2a2340}
+.hp i{display:block;height:100%;background:#3fd35c;transition:width .7s ease}
+.hp.meio i{background:#f2c230}.hp.baixo i{background:#e74c3c}
+.hpNum{display:block;text-align:right;font-size:.7rem}
+.arenaMsg{position:absolute;left:0;right:0;bottom:0;z-index:3;background:rgba(12,20,51,.88);color:#fff;font-size:.88rem;padding:6px 10px;text-align:left;min-height:30px}
+.comp.ataca img{animation:bAvanca .5s ease-in-out}
+@keyframes bAvanca{40%{transform:scaleX(-1) translate(-60px,-30px)}}
+.rival.leva img{animation:bLeva .55s steps(2) 1}
+@keyframes bLeva{0%,50%{opacity:.2;transform:translateX(6px)}100%{opacity:1}}
+.rival.avanca img{animation:bRival .5s ease-in-out}
+@keyframes bRival{40%{transform:translate(-50px,30px)}}
+.comp.leva img{animation:bLevaC .45s steps(2) 1}
+@keyframes bLevaC{0%,50%{opacity:.25}100%{opacity:1}}
+.rival.desmaiou img{animation:bDesmaia .8s ease-in forwards}
+@keyframes bDesmaia{to{transform:translateY(40px);opacity:0}}
+.golpeFx{position:absolute;z-index:4;right:12%;top:16%;width:90px;height:90px;border-radius:50%;background:radial-gradient(circle,#fff 0 15%,var(--cor,#fff) 40%,transparent 70%);opacity:0;animation:bFx .7s ease-out .2s forwards;pointer-events:none}
+.golpeFx.sup{width:130px;height:130px;right:8%;top:10%}
+@keyframes bFx{0%{opacity:0;transform:scale(.3)}40%{opacity:1}100%{opacity:0;transform:scale(1.4)}}
+body.reduzir .arena *{animation:none!important}
+@media (prefers-reduced-motion:reduce){.arena *{animation:none!important}}
+body.reduzir .rival.desmaiou img{opacity:.25;filter:grayscale(1)}

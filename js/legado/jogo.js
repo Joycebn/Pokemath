@@ -71,6 +71,7 @@ function iniciar(modo,t){
     f=f.map(x=>[x,Math.random()*(1+(S.stats[chave(Math.min(...x),Math.max(...x))]?.err||0)*3)]).sort((p,q)=>q[1]-p[1]).slice(0,10).map(x=>x[0])}
   f=embaralhar(f).map(([a,b])=>Math.random()<.5?[a,b]:[b,a]);
   Q={modo,t,f,i:0,tent:0,certas:0,ganho:0,fim:Date.now()+S.cfg.tempo*1000};
+  if(modo==="diario"&&typeof prepararBatalha==="function")prepararBatalha(Q);   // v61: desafio diário em batalha
   if(modo==="desafio")Q.timer=setInterval(tick,250);
   perguntar();
 }
@@ -95,7 +96,7 @@ function dicaTexto(a,b){return `💡 ${a} × ${b} é o ${a} somado ${b} ${b===1?
 function perguntar(){
   const [a,b]=Q.f[Q.i],d=S.cfg.dificuldade,escolher=d!=="dificil";Q.tent=0;
   app.innerHTML=`<div class="info"><div class="topq"><span>${Q.i+1} de ${Q.f.length}</span><span id="tm">${Q.modo==="desafio"?"":"Sem pressa"}</span></div><div class="barra"><i style="width:${Q.i/Q.f.length*100}%"></i></div></div>
-  <div class="bal"><button class="pet pq ${pulaPet?"pulo":""}" aria-label="Seu companheiro"><img src="${IMG(S.comp)}" alt=""></button><div class="fala" id="balao">${balao}</div></div>
+  ${Q.bat&&typeof htmlArena==="function"?htmlArena(Q.bat):`<div class="bal"><button class="pet pq ${pulaPet?"pulo":""}" aria-label="Seu companheiro"><img src="${IMG(S.comp)}" alt=""></button><div class="fala" id="balao">${balao}</div></div>`}
   <div class="tela"><div class="conta">${a} × ${b}</div>
   ${escolher?`<div class="ops">${opcoes(a,b).map(o=>`<button class="op" data-v="${o}" onclick="responder(${o})">${o}</button>`).join("")}</div>`
    :`<input id="r" type="number" inputmode="numeric" autocomplete="off" aria-label="Sua resposta"><button class="grande" onclick="responder()">Responder</button>`}
@@ -104,6 +105,7 @@ function perguntar(){
   pulaPet=false;
   if($("#r")){$("#r").focus();$("#r").onkeydown=e=>{if(e.key==="Enter")responder()}}
   if(Q.modo==="desafio")tick();
+  if(Q.bat&&typeof animarBatalha==="function")animarBatalha(Q);
 }
 function conta(){
   const h=hoje();if(S.feitas.dia!==h)S.feitas={dia:h,n:0};S.feitas.n++;S.hist[h]=(S.hist[h]||0)+1;
@@ -120,9 +122,11 @@ function responder(val){
   if(Q.modo==="desafio"&&Date.now()>Q.fim)return fim(false,"O tempo acabou! Respire fundo e tente de novo.");
   if(+v===a*b){bip([660,880]);balao=acertoMsg();pulaPet=true;
     if(Q.tent===0){Q.certas++;reg(a,b,true);const g=ganhar(S.cfg.moedaAcerto);Q.ganho+=g;ganharXP(1);efeito(g>0?"+"+g+" 🪙":"⭐")}
+    if(Q.bat&&typeof batalhaAcerto==="function")batalhaAcerto(Q);
     conta();Q.i++;if(Q.i>=Q.f.length)return fim(true);perguntar();
   }else{
     bip([220]);balao=erroMsg();const bl=$("#balao");if(bl)bl.textContent=balao;document.querySelectorAll(".op").forEach(x=>{if(x.dataset.v===String(v))x.disabled=true});if(Q.tent===0)reg(a,b,false);
+    if(Q.bat&&typeof batalhaErro==="function")batalhaErro(Q);
     const ex=`${a} × ${b} é ${b} grupos de ${a}: ${Array(b).fill(a).join(" + ")} = ${a*b}.`;
     if(Q.modo==="desafio")return fim(false,"Errou "+a+" × "+b+". "+ex);
     Q.tent++;save();$("#fb").innerHTML=`<p class="erro">${ex} Agora tente de novo.</p>`;if($("#r")){$("#r").value="";$("#r").focus()}
@@ -131,7 +135,8 @@ function responder(val){
 async function fim(ok,ex){
   clearInterval(Q.timer);const q=Q;Q=null;save();
   const m=q.modo==="desafio",rec=recompensaDiaria(q,ok)+(ok?" "+msgFim(q):"");
-  app.innerHTML=`<div class="tela"><div class="nome">${ok?(m?"Tabuada perfeita!":"Treino concluído!"):"Ainda não foi desta vez"}</div>
+  const venceu=ok&&q.bat&&typeof htmlFimBatalha==="function";   // v61: o rival desmaia
+  app.innerHTML=`${venceu?htmlFimBatalha(q):""}<div class="tela"><div class="nome">${ok?(m?"Tabuada perfeita!":venceu?"Vitória!":"Treino concluído!"):"Ainda não foi desta vez"}</div>
   <p>${ok?`Você acertou de primeira ${q.certas} de ${q.f.length} e ganhou 🪙 ${q.ganho}. ${rec}`:ex+" Cada tentativa ajuda você a aprender. Vamos de novo?"}</p>
   <button class="grande" onclick="ir('estudar')">Continuar</button></div>`;
   if(ok&&m&&!q.mot){const h=hoje();S.cap={dia:h,n:(S.cap.dia===h?S.cap.n:0)+1,tab:{...S.cap.tab,[q.t]:h}};save();await capturar("Você capturou um Pokémon!")}
