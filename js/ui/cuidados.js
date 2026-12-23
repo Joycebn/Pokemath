@@ -65,5 +65,5 @@ async function buscarTiposComp(){
   const id=S.comp,c=S.caught[id];if(!c||c.tipos||id>=PYRI_ID||BUSCANDO_TIPOS===id)return;
   BUSCANDO_TIPOS=id;const d=await dados(id);BUSCANDO_TIPOS=null;if(d&&Array.isArray(d.tipos)&&d.tipos.length&&!/^Pokémon #/.test(d.nome)){c.tipos=d.tipos;save();if(tela==="cuidar")render()}
 }
-const habCombina=h=>!!(h&&HAB_TIPO[h]&&tiposComp().some(t=>HAB_TIPO[h].includes(t)));
+const habCombina=h=>!!(h&&((typeof HAB_LENDA!=="undefined"&&HAB_LENDA[h]&&HAB_LENDA[h]===+S.comp)||(HAB_TIPO[h]&&tiposComp().some(t=>HAB_TIPO[h].includes(t)))));   // v59: o lendário se sente em casa no habitat dele
 function bonusHabitat(){return habCombina(S.cen)?1:0}
