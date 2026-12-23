@@ -64,13 +64,14 @@ function premioBau(tipo){
   if(tipo==="premium"&&!premiumQueFalta().length)tipo="ouro";            // já tem os três: vira baú de ouro
   if(tipo==="madeira"){p.moedas=30;add(sorteia(ITENS_GRUPO("comum")));add(sorteia(ITENS_GRUPO("comum")))}
   else if(tipo==="prata"){p.moedas=60;add("poffin");add(sorteia(ITENS_GRUPO("rara")))}
-  else if(tipo==="ouro"){p.moedas=100;add(sorteia(ITENS_GRUPO("rara")));add(sorteia(ITENS_GRUPO("rara")));add("pokeblock");p.pokemon=true}
-  else if(tipo==="diamante"){p.moedas=200;add("pelupoke");const h=ITENS_GRUPO("habitat").filter(id=>!S.inv[id]);if(h.length)add(sorteia(h));else p.moedas+=100}
+  else if(tipo==="ouro"){p.moedas=100;add(sorteia(ITENS_GRUPO("rara")));add(sorteia(ITENS_GRUPO("rara")));add("pokeblock");p.pokemon=true;if(ITENS_GRUPO("especial").length)add(sorteia(ITENS_GRUPO("especial")))}   // v58: + 1 fruta especial
+  else if(tipo==="diamante"){p.moedas=200;add("pelupoke");if(ITENS_GRUPO("dourada").length)add(sorteia(ITENS_GRUPO("dourada")));   // v58: + 1 fruta dourada
+    const h=ITENS_GRUPO("habitat").filter(id=>!S.inv[id]);if(h.length)add(sorteia(h));else p.moedas+=100}
   else if(tipo==="premium"){p.premium=true}
   return p;
 }
 function aplicarPremio(p){S.coins=(S.coins||0)+p.moedas;for(const [id,n] of Object.entries(p.itens))S.inv[id]=(S.inv[id]||0)+n}
-const listaPremio=p=>[p.moedas?`🪙 ${p.moedas} moedas`:""].concat(Object.entries(p.itens).map(([id,n])=>{const i=itemPor(id);return `${i.emoji} ${n>1?n+" × ":""}${i.nome}`})).concat(p.pokemon?["⚪ 1 Pokémon raro"]:[]).filter(Boolean);
+const listaPremio=p=>[p.moedas?`🪙 ${p.moedas} moedas`:""].concat(Object.entries(p.itens).map(([id,n])=>{const i=itemPor(id);return `${typeof iconeItem==="function"?iconeItem(i,"mini"):i.emoji} ${n>1?n+" × ":""}${i.nome}`})).concat(p.pokemon?["⚪ 1 Pokémon raro"]:[]).filter(Boolean);
 
 let BAU_ABRINDO=false;
 async function abrirBau(id){

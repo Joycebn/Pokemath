@@ -271,10 +271,9 @@ function cuidar(){
   const meus=f=>LOJA.map((i,x)=>({i,x})).filter(o=>S.inv[o.i.id]&&f(o.i));
   const lista=(l,fn)=>l.length?l.map(o=>`<button class="lin" ${fn==="alimentar"?`onpointerdown="arrastarComida(event,${o.x})" style="touch-action:none"`:`onclick="${fn}(${o.x})"`}>${o.i.emoji} ${o.i.nome}${o.i.cat==="Comida"||o.i.xp?" ×"+S.inv[o.i.id]:""}</button>`).join(""):`<p>Nada por aqui ainda. Visite a loja!</p>`;
   const acc=LOJA.find(i=>i.id===S.acc),decos=LOJA.filter(i=>i.cat==="Decoração"&&S.inv[i.id]).map(i=>i.emoji).join(" ");
-  return `<div class="tela"><div class="cena2" style="background:${CEN[S.cen||"grama"]}">${LOJA.filter(i=>i.cat==="Decoração"&&S.inv[i.id]).map(i=>{const q=DECO[i.id]||[10,10,"2.5rem"];return `<span class="dec" style="left:${q[0]}%;top:${q[1]}%;font-size:${q[2]}">${i.emoji}</span>`}).join("")}<div class="cena${typeof classeVital==="function"?classeVital():""}" id="cena" onpointerdown="carinhoDown(event)">${typeof htmlBalaoPk==="function"?htmlBalaoPk():""}<img src="${IMG(S.comp)}" alt="${c.nome}"><span class="acc">${acc?acc.emoji:""}</span></div></div><div class="nome">${c.nome}</div><div class="msgC">${msgC==="Seu companheiro está feliz em ver você!"&&typeof falaVital==="function"&&falaVital()?falaVital():msgC}</div></div>
+  return `<div class="tela"><div class="cena2" style="background:${CEN[S.cen||"grama"]}">${LOJA.filter(i=>i.cat==="Decoração"&&S.inv[i.id]).map(i=>{const q=DECO[i.id]||[10,10,"2.5rem"];return `<span class="dec" style="left:${q[0]}%;top:${q[1]}%;font-size:${q[2]}">${i.emoji}</span>`}).join("")}<div class="cena${typeof classeVital==="function"?classeVital():""}" id="cena" onpointerdown="carinhoDown(event)">${typeof htmlBalaoPk==="function"?htmlBalaoPk():""}<img src="${IMG(S.comp)}" alt="${c.nome}"><span class="acc">${acc?acc.emoji:""}</span></div></div>${typeof htmlBandeja==="function"?htmlBandeja():""}<div class="nome">${c.nome}</div><div class="msgC">${msgC==="Seu companheiro está feliz em ver você!"&&typeof falaVital==="function"&&falaVital()?falaVital():msgC}</div></div>
   <div class="info"><p>❤ Amizade: ${c.amizade} de 100</p><div class="barra"><i style="width:${c.amizade}%"></i></div></div>${typeof htmlVital==="function"?htmlVital():""}
   <h2>Carinho</h2><button class="lin" onclick="carinhoC()">🤚 Fazer carinho</button>
-  <h2>Alimentar</h2><p style="font-size:.85rem;opacity:.85;margin:0 0 6px">Arraste a comida até a boca do Pokémon, ou só toque nela.</p>${lista(meus(i=>i.cat==="Comida"),"alimentar")}
   <h2>Brincar</h2>${lista(meus(i=>i.cat==="Brinquedo"),"brincar")}
   <h2>Energia (XP)</h2>${lista(meus(i=>i.xp),"doce")}
   <h2>Cenários</h2>${meus(i=>i.cat==="Cenário").length?meus(i=>i.cat==="Cenário").map(o=>`<button class="lin" onclick="equipCen('${o.i.id.slice(4)}')">${o.i.emoji} ${o.i.nome.replace("Cenário: ","")}${typeof habCombina==="function"&&habCombina(o.i.id.slice(4))?" ⭐ combina com "+c.nome:""}${S.cen===o.i.id.slice(4)?" ✔":""}</button>`).join(""):"<p>Compre cenários na loja para mudar o fundo.</p>"}
@@ -284,7 +283,7 @@ function loja(){
   const cats=["Comida","Brinquedo","Acessório","Decoração","Cenário","Evolução"];
   return `<div class="topo"><h2 style="margin:0">Loja</h2><div class="moedas">🪙 ${S.coins}</div></div>`+cats.map(cat=>`<h2>${cat}</h2>`+LOJA.map((i,x)=>({i,x})).filter(o=>o.i.cat===cat&&!o.i.so).map(({i,x})=>{
     const tem=S.inv[i.id]||0,unico=cat==="Acessório"||cat==="Decoração"||cat==="Cenário";
-    return `<div class="item"><span style="font-size:2rem">${i.emoji}</span><b>${i.nome}<br><small>${i.desc}${tem?" · você tem "+tem:""}</small></b>${unico&&tem?"✔":`<button onclick="comprar(${x})" ${S.coins<i.preco?"disabled":""}>🪙 ${i.preco}</button>`}</div>`}).join("")).join("");
+    return `<div class="item"><span style="font-size:2rem">${typeof iconeItem==="function"?iconeItem(i):i.emoji}</span><b>${i.nome}<br><small>${i.desc}${tem?" · você tem "+tem:""}</small></b>${unico&&tem?"✔":`<button onclick="comprar(${x})" ${S.coins<i.preco?"disabled":""}>🪙 ${i.preco}</button>`}</div>`}).join("")).join("");
 }
 let AC;
 function bip(seq){if(!S.cfg.som)return;if(typeof pararSom==="function")pararSom();try{AC=AC||new(window.AudioContext||window.webkitAudioContext)();if(AC.state==="suspended")AC.resume();let t=AC.currentTime;for(const f of seq){const o=AC.createOscillator(),g=AC.createGain();o.type="triangle";o.frequency.value=f;g.gain.setValueAtTime(.15,t);g.gain.exponentialRampToValueAtTime(.001,t+.15);o.connect(g);g.connect(AC.destination);o.start(t);o.stop(t+.16);(window.BIP_NOS=window.BIP_NOS||[]).push(o);t+=.12}}catch{}}   // v56: um som por vez   // v57: acorda o áudio suspenso
@@ -378,7 +377,7 @@ function aplicar(txt){
 }
 function importar(f){if(f)f.text().then(aplicar)}
 
-/* ---------- expressões do Pokémon (boca, carinho) ---------- */
+/* ---------- expressões do Pokémon (comida, carinho) ---------- */
 const semMov=()=>S.cfg.reduzir||sysReduz;
 let comendo=false;
 function posCena(){const e=$("#cena img");return e?e.getBoundingClientRect():null}
@@ -386,38 +385,34 @@ function dentro(ev,r,m=14){return !!r&&ev.clientX>=r.left-m&&ev.clientX<=r.right
 function particula(txt,x,y){const p=document.createElement("div");p.className="part";p.textContent=txt;p.style.left=x+"px";p.style.top=y+"px";document.body.append(p);setTimeout(()=>p.remove(),1100)}
 function expressao(emoji){const c=$("#cena");if(!c)return;c.querySelectorAll(".expr").forEach(x=>x.remove());const e=document.createElement("span");e.className="expr";e.textContent=emoji;c.append(e);setTimeout(()=>e.remove(),1800)}
 function animCena(cls,ms){const c=$("#cena");if(!c)return;c.classList.remove("nham","festa","feliz2");void c.offsetWidth;c.classList.add(cls);setTimeout(()=>c.classList.remove(cls),ms)}
-function criarBoca(x,y){const r=posCena(),w=Math.max(46,(r?r.width:180)*.3),b=document.createElement("div");b.className="boca";b.style.cssText=`left:${x}px;top:${y}px;width:${w}px;height:${Math.round(w*.72)}px`;b.innerHTML="<u></u>";document.body.append(b);return b}
+/* v58: alimentar tipo Pou — sem a boca (a Joyce achou estranha). A criança arrasta a fruta da bandeja até o Pokémon;
+   quando a fruta chega perto ele fica com vontade (😋 e se inclina), ao soltar a fruta encolhe e "entra" nele,
+   saem migalhas, corações e o balão "alimentado". Tocar na fruta (sem arrastar) também dá a comida. */
 function arrastarComida(e,x){
   e.preventDefault();const i=LOJA[x];if(comendo||!i||!S.inv[i.id])return;
-  const g=document.createElement("div");g.className="ghost2";g.textContent=i.emoji||"🍎";document.body.append(g);
-  const x0=e.clientX,y0=e.clientY;let mov=0,boca=null;
-  const pos=ev=>{
-    g.style.left=ev.clientX+"px";g.style.top=ev.clientY+"px";mov=Math.max(mov,Math.hypot(ev.clientX-x0,ev.clientY-y0));
-    const n=dentro(ev,posCena());
-    if(n&&!boca){boca=criarBoca(ev.clientX,ev.clientY+14);expressao("😮")}
-    if(boca){if(n){boca.style.left=ev.clientX+"px";boca.style.top=(ev.clientY+14)+"px"}else{boca.remove();boca=null}}
-  };
+  const g=document.createElement("div");g.className="ghost2"+(i.img?" fru":"");g.innerHTML=typeof iconeItem==="function"?iconeItem(i):i.emoji||"🍎";document.body.append(g);
+  const x0=e.clientX,y0=e.clientY;let mov=0,perto=false;
+  const vontade=v=>{if(v===perto)return;perto=v;const c=$("#cena");if(c)c.classList.toggle("querComer",v);if(v)expressao("😋")};
+  const pos=ev=>{g.style.left=ev.clientX+"px";g.style.top=ev.clientY+"px";mov=Math.max(mov,Math.hypot(ev.clientX-x0,ev.clientY-y0));if(mov>=10)vontade(dentro(ev,posCena()))};
   const fim=ev=>{
-    window.removeEventListener("pointermove",pos);window.removeEventListener("pointerup",fim);window.removeEventListener("pointercancel",fim);
-    const r=posCena();if(!r){g.remove();if(boca)boca.remove();return}
-    if(mov<10){comer(x,g,null,{x:r.left+r.width/2,y:r.top+r.height*.42});return}
-    if(dentro(ev,r))comer(x,g,boca,{x:ev.clientX,y:ev.clientY+14});
-    else{g.remove();if(boca)boca.remove();toast("Leve a comida até a boca do Pokémon!")}
+    window.removeEventListener("pointermove",pos);window.removeEventListener("pointerup",fim);window.removeEventListener("pointercancel",fim);vontade(false);
+    const r=posCena();if(!r){g.remove();return}
+    const alvo={x:r.left+r.width/2,y:r.top+r.height*.5};
+    if(mov<10||dentro(ev,r))comer(x,g,null,alvo);
+    else{g.remove();toast("Leve a comida até o Pokémon!")}
   };
   pos(e);window.addEventListener("pointermove",pos);window.addEventListener("pointerup",fim);window.addEventListener("pointercancel",fim);
 }
-function comer(x,g,boca,pt){
-  const i=LOJA[x];if(comendo||!i||!S.inv[i.id]){g.remove();if(boca)boca.remove();return}
+function comer(x,g,_,pt){
+  const i=LOJA[x];if(comendo||!i||!S.inv[i.id]){g.remove();return}
   comendo=true;S.inv[i.id]--;amizade(i.amz);const extra=typeof aoComer==="function"?aoComer(i):"";save();bip([660,784]);
-  g.style.transition="left .35s,top .35s,transform .35s";g.style.left=pt.x+"px";g.style.top=pt.y+"px";g.style.transform="translate(-50%,-50%) scale(.3)";
-  if(!boca)boca=criarBoca(pt.x,pt.y);
-  setTimeout(()=>{g.remove();boca.classList.add("mastiga");animCena("nham",1100);expressao("😋")},350);
-  setTimeout(()=>{boca.classList.remove("mastiga");boca.classList.add("fecha")},1450);
+  g.style.transition="left .35s,top .35s,transform .35s,opacity .35s";g.style.left=pt.x+"px";g.style.top=pt.y+"px";g.style.transform="translate(-50%,-50%) scale(.25)";g.style.opacity=".2";
+  setTimeout(()=>{g.remove();animCena("nham",1100);expressao("😋");if(typeof migalhas==="function")migalhas(pt.x,pt.y)},350);
   setTimeout(()=>{
-    boca.remove();msgC=`Nham! Adorei o ${i.nome.toLowerCase()}. ❤ +${i.amz}`+extra;if(typeof falarComp==="function")setTimeout(()=>falarComp("alimentado"),50);animCena("festa",800);expressao("😍");
+    msgC=`Nham! Adorei ${i.fruta||i.id==="fruta"?"a":"o"} ${i.nome.toLowerCase()}. ❤ +${i.amz}`+extra;if(typeof falarComp==="function")setTimeout(()=>falarComp("alimentado"),50);animCena("festa",800);expressao("😍");
     particula("❤️",pt.x-20,pt.y-20);particula("✨",pt.x+24,pt.y-30);particula("💕",pt.x,pt.y-40);
     setTimeout(()=>{comendo=false;if(tela==="cuidar")render()},900);
-  },1650);
+  },1450);
 }
 function carinhoDown(e){
   if(e.button>0||comendo)return;e.preventDefault();const r=posCena(),c=$("#cena");if(!r||!c)return;
