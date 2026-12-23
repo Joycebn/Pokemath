@@ -8,7 +8,7 @@ const FALAS_FIXAS={capturado:["Que alegria conhecer você!"],companheiro:["Eu go
 function parsearFalas(txt){
   const m={};let cur=null;
   for(const l of txt.split("\n")){
-    const a=l.match(/^(\d+) (.+?) \| (.+?) \| grito:/);if(a){cur=m[+a[1]]={nome:a[2],tipos:a[3],f:{}};continue}
+    const a=l.match(/^(\d+) (.+?) \| (.+?) \| grito:\s*"?([^"]*)"?/);if(a){cur=m[+a[1]]={nome:a[2],tipos:a[3],grito:(a[4]||"").trim(),f:{}};continue}   // v56: guarda o grito escrito
     const b=l.match(/^\s+\[(\w+)\] "(.*)"\s*$/);if(b&&cur)(cur.f[b[1]]=cur.f[b[1]]||[]).push(b[2]);
   }
   return m;

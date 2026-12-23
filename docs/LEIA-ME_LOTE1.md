@@ -1182,3 +1182,52 @@ Plano em `claude/etapa8_pokedex_plano.md`. A Joyce mandou as descrições de tod
 - nuvem 199, funções 106, regras 34 e jogo antigo 81.
 - Todas com FALHARAM: 0.
 - Sabotagens: 25 de 25 pegas.
+
+---
+
+## v56 — Etapa 5: sons e balões
+
+Plano em `claude/etapa5_sons_plano.md`, aprovado pela Joyce com "ok", seguindo as recomendações.
+
+**Grito de verdade** (`js/ui/sons.js`, `tocarGrito(id)`)
+- O som original vem do repositório público da PokéAPI: `cries/pokemon/latest/<nº>.ogg`.
+- Ele é guardado no aparelho na primeira vez que toca. Ao abrir a Pokédex com internet, os gritos dos Pokémon da criança são guardados na caixa `pokemath-gritos`, até 40 por vez e sem repetir. Essa caixa não é apagada quando o app muda de versão.
+- iPhone e iPad não tocam .ogg: lá toca só um bipe curto, e o grito escrito aparece no balão.
+- Pyri, Pyrelis e Pyron têm um piado de fênix feito no próprio aparelho: mais agudo no Pyri e mais grave no Pyron.
+- O mesmo grito não repete em menos de 1,5 s.
+
+**Um som por vez:** `pararSom()` para o som anterior quando outro começa, inclusive os bipes (`bip` passa pelo mesmo tocador).
+
+**Botão 🔊/🔇:** fica fixo em todas as telas (embaixo, à esquerda) e usa o mesmo "Sons ligados" das Configurações. Desligado, não toca nada: nem grito, nem piado, nem bipe. Os balões continuam aparecendo.
+
+**Balões com o grito escrito** (dos arquivos de falas da Joyce; `falas.js` agora também guarda o grito) **e a fala do momento**
+- Aba Cuidar: ao chegar (companheiro, ou fome se estiver com fome), ao comer (alimentado) e no carinho. O balão fica em cima do Pokémon e some depois de 6 s.
+- Ficha da Pokédex: botão "🔊 Ouvir", só para quem a criança tem, com a fala "pokedex".
+- Captura (capturado), evolução (evolui) e cerimônia do lendário: grito escrito e som.
+- Fases: o balão do companheiro mostra o grito escrito, e o grito toca uma vez no começo.
+- As falas não são lidas em voz alta.
+- A 8ª geração (810 a 905), que não tem arquivo de falas, usa as falas de reserva; o grito escrito é o nome do Pokémon.
+
+**Arquivos**
+- Novo:
+  - `js/ui/sons.js`
+- Alterados:
+  - `js/legado/jogo.js` (bip, render, ir, Cuidar, captura e evolução)
+  - `js/pokemon/falas.js`
+  - `js/ui/ficha.js`
+  - `js/ui/lendario.js`
+  - `js/motor/trilha.js`
+  - `css/trilha.css`
+  - `index.html`
+  - `sw.js` (v56)
+  - `tests/teste_lote1.js`
+  - `tests/teste_nuvem.js`
+  - este LEIA-ME
+
+**Testes**
+- teste_lote1: 981 (19 testes novos). Contra a v55, 46 falhavam.
+- nuvem 199, funções 106, regras 34 e jogo antigo 81.
+- Todas com FALHARAM: 0.
+- Sabotagens: 25 de 25 pegas.
+  - Na primeira rodada escaparam 2: "Ouvir também para quem falta" e "desligar não para o som". Reforcei os testes: o primeiro agora confere o Pyrelis em breve, e o segundo, que o grito tocando para ao desligar. Repetidas, as duas foram pegas.
+  - A sabotagem "comer não fala" tinha sido escrita errado na primeira rodada; refeita, foi pega.

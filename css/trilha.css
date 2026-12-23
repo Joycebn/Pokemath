@@ -340,3 +340,15 @@ body.reduzir .cena.comFome img,body.reduzir .cena.comSono img{animation:none}
 .dexBusca input{flex:2 1 0;min-width:0;width:auto}
 .dexBusca select{flex:1 1 0;min-width:0;width:auto}
 body:has(.fichaOv) #pyri-ajuda{display:none}   /* o botão do Pyri não cobre o botão de escolher da ficha */
+
+/* v56 — sons e balões */
+.somBtn{position:fixed;left:10px;bottom:70px;z-index:30;width:44px;height:44px;border-radius:50%;border:0;background:rgba(255,255,255,.92);font-size:1.3rem;box-shadow:0 2px 8px rgba(0,0,0,.3);cursor:pointer}
+.onoma{font-weight:900;color:#ff7a1a;font-size:1.15em;letter-spacing:.02em}
+.balaoPk{position:absolute;left:50%;top:4px;transform:translateX(-50%);z-index:5;width:max-content;max-width:85%;background:#fff;color:#2a2340;border-radius:16px;padding:6px 12px;font-weight:700;font-size:.95rem;box-shadow:0 3px 10px rgba(0,0,0,.25);text-align:center;animation:balaoEntra .25s ease-out}
+.balaoPk::after{content:"";position:absolute;left:50%;bottom:-8px;transform:translateX(-50%);border:8px solid transparent;border-top-color:#fff;border-bottom:0}
+.ficha .fichaBalao{position:relative;left:auto;top:auto;transform:none;margin:6px auto;max-width:100%;background:#fff3dc}
+.ficha .fichaBalao::after{display:none}
+.ouvirBtn{display:block;margin:4px auto;border:0;border-radius:999px;background:#ffe08a;color:#4a3300;font-weight:900;padding:6px 14px;cursor:pointer}
+@keyframes balaoEntra{from{opacity:0;transform:translate(-50%,6px)}to{opacity:1;transform:translateX(-50%)}}
+body.reduzir .balaoPk{animation:none}
+@media (prefers-reduced-motion:reduce){.balaoPk{animation:none}}

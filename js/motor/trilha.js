@@ -353,7 +353,7 @@ function visEstatico(v){
 }
 function carregarFalaSessao(){
   const s=FS.ses;if(!s||s.fala||s.falaPedida)return;s.falaPedida=true;
-  falaPokemon(S.comp,"desafio").then(t=>{s.fala=t;const e=$("#fala-pk");if(e&&t){e.textContent=t;e.parentElement.style.display="flex"}});
+  Promise.all([falaPokemon(S.comp,"desafio"),typeof gritoDe==="function"?gritoDe(S.comp):""]).then(([t,g])=>{s.fala=t;s.grito=g;const e=$("#fala-pk");if(e&&t){e.innerHTML=htmlFalaPk(g,t);e.parentElement.style.display="flex"}if(t&&typeof tocarGrito==="function")tocarGrito(S.comp)});   // v56: grito escrito e som no começo
 }
 function htmlRelacionar(ex){
   const L=ex.lig||(ex.lig={sel:null,map:{}}),n=ex.pares.length,tudo=Object.keys(L.map).length===n;
@@ -439,7 +439,7 @@ function htmlExerc(){
   return `<div class="faseTop"><button class="lin" onclick="voltarTrilha()">✕ Sair</button><b>${s.fase.icone} ${s.fase.titulo} · ${ICN[s.nivel]} ${NOME_N[s.nivel]}</b>${vidas}</div>
   ${s.nivel!=="ouro"?`<button class="lin pm-expl" onclick="voltarExplicacao()">📖 Explicação</button>`:""}
   <div class="barra"><i style="width:${pct}%"></i></div>
-  <div class="pkFala" style="display:${s.fala?"flex":"none"}"><img src="${IMG(S.comp)}" alt=""><div class="balao" id="fala-pk">${s.fala||""}</div></div>
+  <div class="pkFala" style="display:${s.fala?"flex":"none"}"><img src="${IMG(S.comp)}" alt=""><div class="balao" id="fala-pk">${s.fala?(typeof htmlFalaPk==="function"?htmlFalaPk(s.grito,s.fala):s.fala):""}</div></div>
   <div class="tela q"><div class="tipoQ">${ROTULO_Q[ex.tipo]}</div><div class="enun${(ex.enunciado.length>30&&/\d{5}/.test(ex.enunciado))||(ex.enunciado.length>60&&s.fase&&s.fase.ano===4)?" longo":""}">${enun}</div>${visEstatico(ex.visual)}${dica}${resp}${fb}</div>`;
 }
 function responderFase(v){

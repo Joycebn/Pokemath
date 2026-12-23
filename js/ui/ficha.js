@@ -52,7 +52,7 @@ function htmlFicha(id,d,evo){
      <div class="confirmaBox"><p>Trocar o companheiro para <b>${c.nome}</b>?</p><button class="grande" data-acao="sim" onclick="escolherCompFicha(${id})">Sim</button><button class="grande sec" data-acao="nao" onclick="this.closest('.fichaEscolha').classList.remove('confirma')">Agora não</button></div></div>`;
   return `<div class="ficha" style="--tipo:${COR_TIPO[d.tipos[0]]||"#777"}">${fechar}
   <img class="fichaImg${emBreve?" escura":""}" src="${IMG(id)}" alt="${d.nome}">
-  <div class="fichaNum">${numDex(id)}${ger?` · Geração ${ger}`:""}</div><h2>${d.nome}${emBreve?" <small>(em breve)</small>":""}</h2>
+  <div class="fichaNum">${numDex(id)}${ger?` · Geração ${ger}`:""}</div><h2>${d.nome}${emBreve?" <small>(em breve)</small>":""}</h2>${c?`<button class="ouvirBtn" data-acao="ouvir" onclick="ouvirFicha(${id})">🔊 Ouvir</button>`:""}
   <div class="fichaTipos">${d.tipos.map(chipTipo).join("")}</div><div class="fichaSelos">${selos}</div>
   <p class="fichaDesc">${d.descricao}</p>
   <dl class="fichaDados"><dt>Altura</dt><dd>${fmtNum(d.altura_m)} m</dd><dt>Peso</dt><dd>${fmtNum(d.peso_kg)} kg</dd><dt>Habitat</dt><dd>${d.habitat}</dd><dt>Jeito</dt><dd>${d.personalidade}</dd></dl>

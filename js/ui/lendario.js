@@ -68,9 +68,9 @@ async function cerimoniaLendario(a,d,dup){
   bip([523,659,784,1046,1318]);
   await esp(400);
   if(!ov.isConnected)return;
-  const fala=`Você completou o ${a}º ano! ${L.nome} agora é seu!`;
+  const fala=`Você completou o ${a}º ano! ${L.nome} agora é seu!`,grito=typeof gritoDe==="function"?await gritoDe(L.id):"";if(typeof tocarGrito==="function")tocarGrito(L.id);   // v56
   ov.innerHTML=`<div class="reveal lendReveal"><div class="seloLend">🏆 Lendário do ${a}º ano</div>
-  <img src="${IMG(L.id)}" alt="${L.nome}"><div class="nome">${L.nome}</div>
+  <img src="${IMG(L.id)}" alt="${L.nome}"><div class="nome">${L.nome}</div>${grito?`<div class="onoma">${grito}</div>`:""}
   <div class="falaCap lendFala">🔥 Pyri: “${fala}”</div>
   <div>${(d.tipos||[]).map(t=>`<span class="tipo">${t}</span>`).join("")}</div>
   <p class="lendMsg">${dup?`Você já tinha ${L.nome}! Agora ele tem o selo de lendário do ${a}º ano, e você ganhou 🪙 ${BONUS_LEND_REPETIDO}.`:"Novo na sua Pokédex, com o selo de lendário!"}</p>
