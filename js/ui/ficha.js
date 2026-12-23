@@ -106,6 +106,12 @@ async function abrirFicha(id,aba){
   evo.corr=d?await correnteEvo(id,d):null;
   if(FICHA_ID!==id||!ov.isConnected)return;
   ov.innerHTML=htmlFicha(id,d,evo,px);
+  ligarDex(ov);
+}
+/* v62 — a Pokédex "liga": o aparelho sobe e a tela verde acende com a varredura e "POKÉDEX" */
+function ligarDex(ov){
+  const t=ov.querySelector(".dexTela");if(!t||(typeof semMov==="function"&&semMov()))return false;
+  ov.classList.add("liga");t.classList.add("boot");setTimeout(()=>{t.classList.remove("boot");ov.classList.remove("liga")},1100);return true;
 }
 function fecharFicha(){document.querySelectorAll(".ov.fichaOv").forEach(o=>o.remove())}
 /* troca de aba (clicável na tela verde) */
@@ -113,6 +119,7 @@ function abaDex(aba){
   FICHA_ABA=aba;const f=document.querySelector(".ov.fichaOv .ficha");if(!f)return;
   f.querySelectorAll(".dexAba").forEach(b=>{const on=b.dataset.aba===aba;b.classList.toggle("on",on);b.setAttribute("aria-selected",on?"true":"false")});
   f.querySelectorAll(".dexPag").forEach(p=>p.hidden=p.dataset.pag!==aba);
+  const t=f.querySelector(".dexTela");if(t&&!(typeof semMov==="function"&&semMov())){t.classList.remove("pisca");void t.offsetWidth;t.classList.add("pisca");setTimeout(()=>t.classList.remove("pisca"),300)}   // v62: a tela pisca
   if(typeof bip==="function")bip([988]);
 }
 const topoDex=()=>`<div class="dexTopo"><span class="dexLente"></span><span class="dexLed r"></span><span class="dexLed a"></span><span class="dexLed v"></span></div>`;

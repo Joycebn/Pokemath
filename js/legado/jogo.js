@@ -44,7 +44,7 @@ function inicio(){
   <div class="tela"><button class="pet" id="pet" onclick="carinho()"><img src="${IMG(S.comp)}" alt="Seu companheiro"></button>
   <div class="nome">${S.caught[S.comp]?.nome||""}</div>${S.comp!==PYRI_ID?`<button class="mini" onclick="comp(PYRI_ID)">Voltar a ter o Pyri como companheiro</button>`:""}<div id="fala">${aceso?"Foguinho aceso! Você está arrasando.":"Seu companheiro está pronto para mais uma aventura de tabuada!"}</div></div>
   <div class="info"><p><b>Meta de hoje:</b> ${n} de ${S.cfg.meta} contas</p><div class="barra"><i style="width:${n/S.cfg.meta*100}%"></i></div></div>${typeof htmlOfensivaBaus==="function"?htmlOfensivaBaus():""}
-  <div class="info">${painelXP()}</div>${S.diario===hoje()?`<p class="aviso">Desafio diário concluído hoje ✔ Volte amanhã!</p>`:`<button class="grande" onclick="iniciar('diario',0)">Desafio diário (XP extra)</button>`}<button class="grande" onclick="ir('fases')">Estudar agora</button><p style="opacity:.7;font-size:.8rem;text-align:center">💾 O progresso fica salvo neste aparelho.</p>`;
+  <div class="info">${painelXP()}</div>${S.diario===hoje()?`<p class="aviso">⚔️ Batalha do dia vencida ✔ Volte amanhã para enfrentar um novo rival!</p>`:`<button class="grande batalhaBtn" onclick="iniciar('diario',0)">⚔️ Batalha do dia <small>(desafio diário · XP extra)</small></button>`}<button class="grande" onclick="ir('fases')">Estudar agora</button><p style="opacity:.7;font-size:.8rem;text-align:center">💾 O progresso fica salvo neste aparelho.</p>`;
 }
 async function escolher(id){const d=await dados(id);S.caught[id]={nome:d.nome,n:1,nivel:1,xp:0,rar:"raro"};S.comp=id;save();render()}
 function comp(id){S.comp=id;save();ir("inicio")}
@@ -153,18 +153,31 @@ async function capturar(tit,rar){
   save();await revelar(id,d,tit,dup,rar);
 }
 const esp=ms=>new Promise(r=>setTimeout(r,(S.cfg.reduzir||sysReduz)?150:ms));
+/* v62 — sorteio com pokébolas: a criança toca na pokébola que quiser (se ficar parada, uma é escolhida sozinha);
+   a escolhida é lançada, balança 3 vezes ("1… 2… 3… clique!"), solta estrelinhas e abre com um feixe de luz. */
+const ESCOLHA_AUTO=()=>(S.cfg.reduzir||sysReduz)?1200:15000;
+function escolherPokebola(ov){
+  return new Promise(ok=>{const bs=[...ov.querySelectorAll(".ball")];let feito=false;
+    const vai=i=>{if(feito)return;feito=true;clearTimeout(t);ok(i)};
+    bs.forEach((b,i)=>b.addEventListener("click",()=>vai(i)));
+    const t=setTimeout(()=>vai(Math.floor(Math.random()*bs.length)),ESCOLHA_AUTO());});
+}
+function estrelinhas(ov,n=8){if(S.cfg.reduzir||sysReduz)return 0;for(let k=0;k<n;k++){const e=document.createElement("i");e.className="estrela";const a=Math.PI*2*k/n;e.style.cssText=`--dx:${Math.cos(a)*70}px;--dy:${Math.sin(a)*70}px`;ov.querySelector(".palcoBola").append(e);setTimeout(()=>e.remove(),900)}return n}
 async function revelar(id,d,tit,dup,rar){
-  const ov=document.createElement("div");ov.className="ov";
-  ov.innerHTML=`<h2>${tit}</h2><div class="balls">${"<div class='ball'><i class='t'></i><i class='b'></i></div>".repeat(5)}</div><p>Sorteando...</p>`;
+  const ov=document.createElement("div");ov.className="ov sorteioOv";
+  ov.innerHTML=`<h2>${tit}</h2><p class="contaBola" aria-live="polite">Escolha uma pokébola!</p><div class="palcoBola"><div class="balls">${Array.from({length:5},(_,i)=>`<button class="ball" aria-label="Pokébola ${i+1}"><i class="t"></i><i class="b"></i></button>`).join("")}</div></div>`;
   document.body.append(ov);
   const falaP=typeof falaCaptura==="function"?falaCaptura(id,d.nome):Promise.resolve("");
-  const bs=[...ov.querySelectorAll(".ball")],e=Math.floor(Math.random()*5);
-  await esp(1300);bs.forEach((b,i)=>{if(i!==e)b.classList.add("fora")});
-  await esp(700);bs[e].classList.add("bal");
-  await esp(1600);bs[e].classList.remove("bal");bs[e].classList.add("abre");bip([523,659,784,1046]);await esp(800);ov.insertAdjacentHTML("beforeend","<div class='flash'></div>");
+  const bs=[...ov.querySelectorAll(".ball")],e=await escolherPokebola(ov),txt=ov.querySelector(".contaBola");
+  ov.classList.add("escolhida");bs.forEach((b,i)=>{b.disabled=true;if(i!==e)b.classList.add("fora")});bs[e].classList.add("lanca");bip([523,784]);
+  await esp(900);bs[e].classList.remove("lanca");
+  for(const n of ["1…","2…","3…"]){txt.textContent=n;bs[e].classList.remove("bal1");void bs[e].offsetWidth;bs[e].classList.add("bal1");bip([392]);await esp(650)}
+  txt.textContent="Clique! ✨";estrelinhas(ov);bip([784,1046]);await esp(500);
+  bs[e].classList.add("abre");ov.querySelector(".palcoBola").insertAdjacentHTML("beforeend","<div class='feixe'></div>");bip([523,659,784,1046]);await esp(700);ov.insertAdjacentHTML("beforeend","<div class='flash'></div>");
   await esp(350);
   const fala=await falaP,grito=typeof gritoDe==="function"?await gritoDe(id):"";if(typeof tocarGrito==="function")tocarGrito(id);
   ov.innerHTML=`<div class="reveal"><img src="${IMG(id)}" alt="${d.nome}"><div class="nome">${d.nome}</div>${grito?`<div class="onoma">${grito}</div>`:""}${fala?`<div class="falaCap">“${fala}”</div>`:""}<div>${d.tipos.map(t=>`<span class="tipo">${t}</span>`).join("")}</div>
+  ${dup?"":`<div class="carimbo" role="status">📖 Registrado na Pokédex!</div>`}
   <p>${dup?"Você já tinha este Pokémon! Ganhou 🪙 "+S.cfg.bonusRepet+" de bônus.":"Novo na sua Pokédex! Parabéns, treinadora!"} (${rar})</p>
   <button class="grande" onclick="this.closest('.ov').remove();render()">Continuar</button></div>`;
 }
@@ -200,16 +213,24 @@ function painelXP(){
   const c=ent(S.comp);if(!c)return "";const p=precisa(c),r=regra(S.comp);
   return `<p><b>Nível ${c.nivel}</b> · ${c.xp} de ${p} XP · faltam ${p-c.xp} XP para o nível ${c.nivel+1}</p><div class="barra"><i style="width:${c.xp/p*100}%"></i></div><p>❤ Amizade: ${c.amizade} de 100</p><p>${requisito(S.comp)}</p>${r&&r.ok?`<button class="grande" onclick="evoluir()">✨ Evoluir!</button>`:""}`;
 }
+const TROCAS_EVO=[520,440,360,290,230,180,140,110,90,75,65,55];
+async function trocarFormas(ov){
+  const p=ov.querySelector(".evoPalco");if(!p)return 0;let n=0;
+  if(S.cfg.reduzir||sysReduz){p.classList.add("nova");await esp(600);return 0}
+  for(const ms of TROCAS_EVO){p.classList.toggle("nova");n++;await esp(ms)}
+  p.classList.add("nova");p.classList.add("fim");await esp(500);return n;
+}
 async function evoluir(){
   const id=S.comp,r=regra(id),c=ent(id);if(!r||!r.ok)return;
   const d=await dados(r.alvo),antes=c.nome,ja=S.caught[r.alvo];
   if(r.item)S.inv[r.item]--;
   S.caught[r.alvo]={nome:d.nome,n:ja?ja.n:1,nivel:c.nivel,xp:c.xp,amizade:c.amizade,rar:c.rar};
   S.comp=r.alvo;save();bip([392,523,659,784]);
-  const ov=document.createElement("div");ov.className="ov";
-  ov.innerHTML=`<h2>${antes} está evoluindo!</h2><div class="reveal"><img src="${IMG(id)}" alt="" style="filter:brightness(0) invert(1);animation:brilho 1.2s ease-in-out 3"></div>`;
+  /* v62 — evolução como no anime: a silhueta troca entre a forma antiga e a nova, cada vez mais rápido, com raios de luz; depois o clarão */
+  const ov=document.createElement("div");ov.className="ov evoOv";
+  ov.innerHTML=`<h2>${antes} está evoluindo!</h2><div class="evoPalco"><div class="raios"></div><img class="evoA" src="${IMG(id)}" alt=""><img class="evoB" src="${IMG(r.alvo)}" alt=""></div>`;
   document.body.append(ov);
-  await esp(3700);ov.insertAdjacentHTML("beforeend","<div class='flash'></div>");await esp(350);
+  await trocarFormas(ov);ov.insertAdjacentHTML("beforeend","<div class='flash'></div>");await esp(350);
   const gEv=typeof gritoDe==="function"?await gritoDe(r.alvo):"",fEv=typeof falaPokemon==="function"?await falaPokemon(r.alvo,"evolui",d.nome):"";if(typeof tocarGrito==="function")tocarGrito(r.alvo);
   ov.innerHTML=`<div class="reveal"><img src="${IMG(r.alvo)}" alt="${d.nome}"><div class="nome">${d.nome}</div>${gEv?`<div class="onoma">${gEv}</div>`:""}${fEv?`<div class="falaCap">“${fEv}”</div>`:""}<div>${d.tipos.map(t=>`<span class="tipo">${t}</span>`).join("")}</div><p>${antes} evoluiu para ${d.nome}! 🎉</p><button class="grande" onclick="this.closest('.ov').remove();render()">Continuar</button></div>`;
 }
