@@ -241,3 +241,12 @@ body.reduzir .carregando3d::after{animation:none}
 body.reduzir .cena.pyriVivo img.pyriQ{animation:none}
 @media (prefers-reduced-motion:reduce){.cena.pyriVivo img.pyriQ{animation:none}}
 .cena.pyriVivo .balaoPk{top:-64px}
+
+/* v66 — o Pyri fala e gesticula (explicação, tutorial, macetes, trilha) e o rostinho nas falas "🔥 Pyri:" */
+img.pyriFala{object-fit:contain;transform-origin:50% 100%}
+img.pyriFala.falando{animation:pyriFalaBalanco .32s ease-in-out infinite alternate}
+@keyframes pyriFalaBalanco{from{rotate:-2.5deg;scale:1 1}to{rotate:2.5deg;scale:1.03 .97}}
+body.reduzir img.pyriFala.falando{animation:none}
+@media (prefers-reduced-motion:reduce){img.pyriFala.falando{animation:none}}
+.rostoFala{display:inline}.rostoFala .fogoTxt{display:none}
+img.rostoPyri{width:1.9em;height:1.9em;object-fit:contain;vertical-align:-.55em;margin-right:.25em;filter:drop-shadow(0 1px 1px rgba(0,0,0,.3))}

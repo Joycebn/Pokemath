@@ -39,6 +39,7 @@ function fecharTutorial(){
 function tutFim(){S.tutorialVisto=true;save();fecharTutorial();render()}
 function escreverFala(el,texto,pyri){
   clearInterval(TUT.dig);el.textContent="";
+  if(typeof pyriFalar==="function")pyriFalar(pyri.querySelector("img"),texto,{fim:TUT.i===TUT_PASSOS.length-1});   // v66: o Pyri gesticula no tutorial
   if(semMov()||velTut()===0){el.textContent=texto;pyri.classList.remove("falando");return}
   pyri.classList.add("falando");let i=0;
   TUT.dig=setInterval(()=>{i++;el.textContent=texto.slice(0,i);if(i>=texto.length){clearInterval(TUT.dig);pyri.classList.remove("falando")}},30*velTut());

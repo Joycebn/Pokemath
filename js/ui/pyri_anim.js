@@ -133,3 +133,97 @@ function pyriComer(fase){
   if(fase==="nham"){pyriLimpar();const l=[];for(let i=0;i<6;i++)l.push([i%2?"maroto":"giro1",170]);pyriSeq(l,()=>pyriQuadro("maroto"));return}
   if(fase==="festa"){pyriLimpar();if(semMov()){pyriQuadro("bracos_abertos");pyriDepois(1500,pyriRotina);return}pyriSeq([["bracos_abertos",450],["comemorando",450],["pulando",350],["giro1",800]],pyriRotina)}
 }
+
+/* ===== v66 — Lote P2: o Pyri fala e gesticula =====
+   Pedido da Joyce: "na explicação ele ainda fica parado, deveria gesticular enquanto explica".
+   pyriFalar(img, texto, opções): enquanto a fala aparece, o Pyri troca de gesto (aponta, acena, abre os braços, sorri)
+   e balança como quem fala; no fim volta a ficar de frente, respirando. No último passo da explicação ele comemora.
+   O tempo da fala depende do tamanho do texto. Pausar a explicação para o Pyri junto (decisão da Joyce).
+   Os Pyris pequenos dentro do palco da explicação (material dourado) gesticulam junto.
+   Falas escritas "🔥 Pyri: …" (avisos, vitrine, baú, lendário) ganham o rostinho do Pyri com a expressão da fala. */
+const PYRI_ROSTOS={feliz:[358,360],determinado:[302,360],chorando:[321,360],surpreso:[356,360],bocejo:[246,360],fofo:[237,360],rindo:[349,360],preocupado:[269,360]};
+const PYRI_GESTOS={
+  normal:["acenando","giro1","apontando","maroto","bracos_abertos","giro2"],
+  atencao:["apontando","giro1","apontando","maroto"],
+  festa:["bracos_abertos","comemorando","pulando","bracos_abertos"]
+};
+const PYRI_GESTO_MS=850;
+let PF=null;   // a fala atual: {img, texto, opts, timers, pausado}
+function pyriTempoFala(t){return Math.max(1600,Math.min(7000,String(t||"").length*55))}
+function pyriHumor(texto,opts){
+  if(opts&&opts.fim)return "festa";
+  const t=String(texto||"");
+  if(/parab[ée]ns|muito bem|mandou bem|conseguiu|isso a[íi]|uhu|🎉/i.test(t))return "festa";
+  if(/aten[çc][ãa]o|cuidado|lembre|n[ãa]o esque[çc]a|importante|olhe bem|veja bem|repare/i.test(t))return "atencao";
+  return "normal";
+}
+function pyriGesto(n){
+  if(!PF)return;const img=PF.img;if(!img.isConnected)return pyriPararFala();
+  img.src=PYRI_DIR+n+".webp";img.dataset.quadro=n;
+  const palco=PF.opts.palco;
+  if(palco)palco.querySelectorAll(".pm-pyri img").forEach(m=>{const g=n==="comemorando"||n==="pulando"?n:(n==="giro2"||n==="maroto"?"giro1":n);m.src=PYRI_DIR+g+".webp";m.dataset.quadro=g});
+}
+function pyriPararFala(){
+  if(!PF)return;PF.timers.forEach(clearTimeout);PF.timers=[];
+  if(PF.img.isConnected)PF.img.classList.remove("falando");
+}
+function pyriFalar(img,texto,opts){
+  if(!img)return null;opts=opts||{};
+  if(PF&&PF.img!==img)pyriPararFala();else if(PF)pyriPararFala();
+  img.classList.add("pyriFala");img.alt=img.alt||"Pyri";
+  PF={img,texto,opts,timers:[],pausado:false};
+  const humor=pyriHumor(texto,opts);
+  if(semMov()){pyriGesto(humor==="festa"?"bracos_abertos":"apontando");return humor}
+  const g=PYRI_GESTOS[humor],dur=pyriTempoFala(texto);
+  img.classList.add("falando");
+  for(let t=0,k=0;t<dur;t+=PYRI_GESTO_MS,k++){const n=g[k%g.length];PF.timers.push(setTimeout(()=>pyriGesto(n),t))}
+  PF.timers.push(setTimeout(()=>{if(!PF)return;PF.img.classList.remove("falando");pyriGesto(humor==="festa"?"comemorando":"giro1")},dur));
+  return humor;
+}
+/* ⏸ Pausar: o Pyri para de frente, respirando; ▶ Continuar: volta a falar a mesma fala */
+function pyriPausarFala(pausado){
+  if(!PF)return;
+  if(pausado){pyriPararFala();PF.pausado=true;pyriGesto("giro1")}
+  else if(PF.pausado){const {img,texto,opts}=PF;pyriFalar(img,texto,opts)}
+}
+/* Pyri das telas de macete e da trilha: fala uma vez quando a tela aparece */
+function pyriFalarAuto(raiz){
+  (raiz||document).querySelectorAll(".macPyri img:not(.pyriFala),.pyriBox .pyriAv img:not(.pyriFala)").forEach(img=>{
+    if(img.closest(".expLado"))return;
+    const box=img.closest(".info,.lampCorpo,.pyriBox")||img.parentNode;
+    const txt=(box.querySelector(".balao,.macFrase")||box).textContent;
+    pyriFalar(img,txt,{});
+  });
+}
+/* rostinho do Pyri nas falas escritas "🔥 Pyri: …" */
+function rostoPyri(texto){
+  const t=String(texto||"");
+  if(/sono|soninho|dormi|cansad|bocej/i.test(t))return "bocejo";
+  if(/primeiro|parab[ée]ns|muito bem|incr[íi]vel|uhu|🎉|veio morar|dias seguidos/i.test(t))return "rindo";
+  if(/cuidado|aten[çc][ãa]o|ops|quase|faltam|n[ãa]o est[áa] [àa] venda/i.test(t))return "preocupado";
+  if(/uau|nossa|olha|sabia|lend[áa]rio/i.test(t))return "surpreso";
+  if(/vamos|consegue|for[çc]a|continue/i.test(t))return "determinado";
+  if(/carinho|obrigad|amigo|cuide/i.test(t))return "fofo";
+  return "feliz";
+}
+function decorarFalasPyri(raiz){
+  if(!raiz||!raiz.ownerDocument&&raiz!==document)return 0;
+  const doc=raiz.ownerDocument||document,w=doc.createTreeWalker(raiz,4);let n=0;const nos=[];
+  while(w.nextNode())if(w.currentNode.data.includes("🔥 Pyri:"))nos.push(w.currentNode);
+  for(const tn of nos){
+    const el=tn.parentNode;if(!el||el.closest&&el.closest(".rostoFala"))continue;
+    const i=tn.data.indexOf("🔥 Pyri:"),antes=tn.data.slice(0,i),depois=tn.data.slice(i+2);   // o 🔥 continua no texto (escondido), para leitores de tela e buscas
+    const r=rostoPyri(el.textContent),img=doc.createElement("img");
+    img.className="rostoPyri";img.src=PYRI_DIR+"rosto_"+r+".webp";img.alt="";img.dataset.rosto=r;
+    const sp=doc.createElement("span");sp.className="rostoFala";const fg=doc.createElement("span");fg.className="fogoTxt";fg.textContent="🔥";sp.append(img,fg,doc.createTextNode(depois));
+    if(antes)el.insertBefore(doc.createTextNode(antes),tn);el.replaceChild(sp,tn);n++;
+  }
+  return n;
+}
+/* fica de olho no que aparece na tela: falas "🔥 Pyri:" e o Pyri dos macetes e da trilha */
+if(typeof MutationObserver!=="undefined"&&typeof document!=="undefined"&&document.body){
+  new MutationObserver(ms=>{for(const m of ms)for(const nd of m.addedNodes){
+    if(nd.nodeType===1){decorarFalasPyri(nd);if(nd.querySelector&&(nd.matches(".macPyri,.pyriBox,.info,.lampCorpo")||nd.querySelector(".macPyri img,.pyriBox .pyriAv img")))pyriFalarAuto(nd.parentNode||nd)}
+    else if(nd.nodeType===3&&nd.data.includes("🔥 Pyri:")&&nd.parentNode)decorarFalasPyri(nd.parentNode);
+  }}).observe(document.body,{childList:true,subtree:true});
+}

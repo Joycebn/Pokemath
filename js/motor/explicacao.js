@@ -799,6 +799,7 @@ async function mostrarPasso(){
   FS.anims.forEach(a=>{try{a.cancel()}catch(_){}});FS.anims=[];FS.tok++;const tok=FS.tok;
   const rot=FS.rot||(FS.rot=roteiroDaFase(f)),i=FS.passo,n=rot.passos.length,p=rot.passos[i];
   $("#exp-fala").textContent=p.fala;{const bl=$("#exp-fala");bl.classList.remove("fala-nova");void bl.offsetWidth;bl.classList.add("fala-nova")}
+  if(typeof pyriFalar==="function")pyriFalar(document.querySelector(".expLado .pyriAv img"),p.fala,{fim:i===n-1,palco:$("#exp-stage")});   // v66: o Pyri gesticula enquanto explica
   $("#exp-termos").innerHTML=Object.entries(p.termos||{}).map(([k,v])=>`<span>📘 <b>${k}</b>: ${v}</span>`).join("");
   $("#exp-dots").innerHTML=rot.passos.map((_,k)=>`<i class="${k<=i?"on":""}"></i>`).join("");
   $("#exp-passo").textContent=`Passo ${i+1} de ${n}`;
@@ -825,4 +826,5 @@ const trocarRepr=r=>{FS.repr=r;mostrarPasso()};
 function pausar(){
   FS.pausado=!FS.pausado;FS.anims.forEach(a=>{try{FS.pausado?a.pause():a.play()}catch(_){}});
   const b=$("#exp-pausa");if(b)b.textContent=FS.pausado?"▶ Continuar":"⏸ Pausar";
+  if(typeof pyriPausarFala==="function")pyriPausarFala(FS.pausado);   // v66: o Pyri para junto
 }
