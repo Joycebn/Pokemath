@@ -161,6 +161,10 @@ function digitar(w,{codigo,avatar,pin}){
   await W.Nuvem._config();
   t("configuração aplicada ao abrir/ao ficar online",ev("S.cfg.tempo")===45&&ev("cfgF('questoesPorFase')")===10&&ev("cfgF('anoEscolar')")===4&&ev("cfgF('tentativasFaseDia')")===2&&ev("S.cfg.meta")===5&&ev("S.cfg.dificuldade")==="facil"&&ev("S.cfg.moedaAcerto")===3);
   t("só campos conhecidos e dentro dos limites entram",ev("S.cfg.hack")===undefined&&ev("S.cfg.teto")===1000);
+  /* v64: preço dos premium definido pelo responsável chega ao app */
+  srv.conf[ID_A].extras.precos_premium={25:1234,249:0};await W.Nuvem._config();
+  t("v64: preço dos premium do responsável chega ao app (Pikachu 1234; Lugia 0 = não vende; Lucario sem preço = padrão 3000)",ev("S.cfg.precosPremium&&S.cfg.precosPremium['25']")===1234&&ev("precoPremium(25)")===1234&&ev("precoPremium(249)")===0&&ev("precoPremium(448)")===3000&&ev("precoPremium(150)")===8000);
+  delete srv.conf[ID_A].extras.precos_premium;
   ev("setc('tempo',999)");t("a criança não consegue mudar o que o responsável definiu",ev("S.cfg.tempo")===45);
   await W.Nuvem._empurrar();salvar(d,arm);
   t("a última configuração fica guardada no aparelho",JSON.parse(arm["pm-config-"+ID_A]).sobre.tempo===45);
@@ -286,7 +290,7 @@ function digitar(w,{codigo,avatar,pin}){
   const HASHT=require("crypto").createHash("sha256").update(TXT).digest("hex");
   t("o texto final (v3): começa pelos termos da versão 2026-11-v3, UTF-8 sem BOM, em LF, título e dois ☐, sem asteriscos nem colchetes pendentes, hash esperado",TXT.startsWith("TERMOS DE USO E AVISO DE PRIVACIDADE DO POKEMATH — versão 2026-11-v3")&&TXT.charCodeAt(0)!==0xFEFF&&TXT.includes("\n"+TIT+"\n")&&ITENS.length===2&&!TXT.includes("*")&&!TXT.includes("\r")&&!/\[|\]/.test(TXT)&&!/TEXTO DE TESTE/.test(TXT)&&HASHT==="e053d23ad238368f1cf450d7e1bffca5b28ef3c0f455be41fbe4bc61c078f2a9",HASHT);
   t("config.js: chave autorizacao_estudante (v3 final) e a chave termos agora também é a v3 (mesmo arquivo da criança)",/autorizacao_estudante:\{versao:"2026-11-v3",arquivo:"dados\/consentimento_v3\.txt"\}/.test(lerArq("js/nuvem/config.js"))&&/termos:\{versao:"2026-11-v3",arquivo:"dados\/consentimento_v3\.txt"\}/.test(lerArq("js/nuvem/config.js")));
-  t("sw.js: lista o texto v3, cache pokemath-v63 e cada arquivo falha sozinho",/dados\/consentimento_v3\.txt/.test(lerArq("sw.js"))&&/const V="pokemath-v63"/.test(lerArq("sw.js"))&&/Promise\.allSettled\(BASE\.map/.test(lerArq("sw.js"))&&!/addAll/.test(lerArq("sw.js")));
+  t("sw.js: lista o texto v3, cache pokemath-v64 e cada arquivo falha sozinho",/dados\/consentimento_v3\.txt/.test(lerArq("sw.js"))&&/const V="pokemath-v64"/.test(lerArq("sw.js"))&&/Promise\.allSettled\(BASE\.map/.test(lerArq("sw.js"))&&!/addAll/.test(lerArq("sw.js")));
   srv.resp.RESP1.status="aprovado";srv.fnResp=null;srv.fnRede=false;srv.online=true;srv.fnLog=[];
   const aberturaResp=async(antes)=>{const logs=[];const dd=abrir("responsavel.html",srv,{},{antes:w=>{w.console.log=(...a)=>logs.push(a.join(" "));w.console.error=()=>{};w.console.warn=()=>{};if(antes)antes(w)}});await sleep(100);await entrarResp(dd,"mae@x.com","senha-forte-1");return{dd,w:dd.window,logs}};
   const passo1=(w,pin="1234",pin2=pin)=>{const nc=w.document.getElementById("nc");nc.elements.apelido.value="Teste";nc.elements.pin.value=pin;nc.elements.pin2.value=pin2;nc.dispatchEvent(new w.Event("submit",{cancelable:true,bubbles:true}))};
@@ -600,6 +604,14 @@ function digitar(w,{codigo,avatar,pin}){
    const sJ=novo18(),dJ=await abre18(sJ),wJ=dJ.window;sJ.resp.R1.cons=JSON.parse(JSON.stringify(V1));sJ.log.length=0;
    const ver=wJ.document.querySelector('[data-a="ajustes"],[data-a="dados"],[data-a="editar"]');if(ver)ver.click();await sleep(400);
    t("termo trocado no meio da sessão: a próxima ação volta para a tela de aceite e não lê dados da criança",!!wJ.document.getElementById("ac-ok")&&!lidas18(sJ).some(x=>["progresso","configuracoes","consentimentos_estudante"].includes(x)),lidas18(sJ).join(","));dJ.window.close();
+   /* v64: página do responsável: preço de cada premium nos Ajustes */
+   {const sK=novo18(),dK=await abre18(sK),wK=dK.window;const bt=wK.document.querySelector('[data-a="ajustes"]');if(bt)bt.click();await sleep(400);
+    const f=wK.document.getElementById("aj"),camp=f?[...f.querySelectorAll('input[name^="pp_"]')]:[];
+    t("v64: Ajustes do responsável têm o preço dos 9 premium (vazio = padrão, 0 = não vende)",camp.length===9&&camp.map(c=>c.name).join()==="pp_25,pp_448,pp_612,pp_249,pp_250,pp_150,pp_484,pp_384,pp_493"&&camp[0].placeholder==="3000"&&camp[3].placeholder==="8000"&&/0 = não está à venda/.test(f.textContent),camp.length);
+    if(f){f.elements.pp_25.value="2500";f.elements.pp_249.value="0";sK.log.length=0;f.dispatchEvent(new wK.Event("submit",{cancelable:true,bubbles:true}));await sleep(500)}
+    const pt=sK.log.find(x=>x.metodo==="PATCH"&&/\/rest\/v1\/configuracoes/.test(x.url));
+    t("v64: salvar envia extras.precos_premium só com os preenchidos (sem SQL novo: mesma coluna extras)",!!pt&&JSON.stringify(pt.corpo.extras.precos_premium)===JSON.stringify({25:2500,249:0}),pt&&pt.corpo);
+    dK.window.close();}
    t("(18) responsavel.js: grava o aceite SÓ com POST em consentimentos (sem PATCH/DELETE) e usa a versão da config",/consentimentos/.test(lerArq("js/nuvem/responsavel.js"))&&!/PATCH|DELETE/.test((lerArq("js/nuvem/responsavel.js").match(/[^\n]*(aceite|Aceite)[^\n]*/g)||[]).join("\n")));
   }catch(e){t("seção 18 abortou: "+String(e.message).slice(0,120),false)}
 

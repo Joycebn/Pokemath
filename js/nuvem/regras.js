@@ -110,6 +110,8 @@
       for(const [k,[mi,ma]] of Object.entries(EXTRAS)){const v=l.extras[k];if(typeof v==="number"&&isFinite(v))c[k]=Math.min(ma,Math.max(mi,Math.round(v)))}
       if(["facil","medio","dificil"].includes(l.extras.dificuldade))c.dificuldade=l.extras.dificuldade;
       if(c.max!==undefined&&c.max!==10&&c.max!==12)delete c.max;                 // o app só tem tabuadas até 10 ou até 12
+      /* v64: preço de cada premium na vitrine (número do Pokémon → moedas; 0 = não vende) */
+      if(ehObj(l.extras.precos_premium)){const p={};for(const [k,v] of Object.entries(l.extras.precos_premium))if(/^\d{1,6}$/.test(k)&&typeof v==="number"&&isFinite(v))p[k]=Math.min(99999,Math.max(0,Math.round(v)));c.precosPremium=p}
     }
     return c;
   }
@@ -117,7 +119,7 @@
   function aplicarConfig(estado,sobre){
     if(!ehObj(estado)||!ehObj(sobre))return false;
     estado.cfg=ehObj(estado.cfg)?estado.cfg:{};let mudou=false;
-    for(const [k,v] of Object.entries(sobre))if(estado.cfg[k]!==v){estado.cfg[k]=v;mudou=true}
+    for(const [k,v] of Object.entries(sobre))if(ehObj(v)?!igual(estado.cfg[k],v):estado.cfg[k]!==v){estado.cfg[k]=ehObj(v)?clone(v):v;mudou=true}   // v64: preços (objeto) comparados pelo conteúdo
     return mudou;
   }
   /* comparação que ignora a ordem das chaves */

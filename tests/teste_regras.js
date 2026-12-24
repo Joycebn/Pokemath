@@ -50,4 +50,10 @@ const M2=R.mesclar({_ts:1,caught:{},fases:{},baus:{"i:7:madeira":{tipo:"madeira"
 t("baús: aberto nos dois, vale a abertura mais antiga",M2.baus["i:7:madeira"].aberto==="2026-12-03");
 t("baús: ninguém tem baú → o campo não aparece",!("baus" in R.mesclar({_ts:1,caught:{},fases:{}},{_ts:2,caught:{},fases:{}})));
 t("baús: juntar de novo não muda nada",R.igual(R.mesclar(M,M),M));}
+/* v64: preço dos premium na vitrine (extras.precos_premium) */
+{const c=R.configDaLinha({extras:{precos_premium:{25:2500,249:0,448:120000,612:-5,"abc":10,150:"9",384:1234.6}}});
+ t("v64: preços dos premium: só número do Pokémon com valor numérico, de 0 a 99 999, arredondado",JSON.stringify(c.precosPremium)===JSON.stringify({25:2500,249:0,384:1235,448:99999,612:0}),c.precosPremium);
+ t("v64: sem precos_premium, nada de preço na configuração",!("precosPremium" in R.configDaLinha({extras:{meta:5}})));
+ const e={cfg:{precosPremium:{25:2500}}};t("v64: preço igual ao que já está não conta como mudança; preço novo conta",R.aplicarConfig(e,{precosPremium:{25:2500}})===false&&R.aplicarConfig(e,{precosPremium:{25:2600}})===true&&e.cfg.precosPremium[25]===2600);
+ const o={25:1};const e2={cfg:{}};R.aplicarConfig(e2,{precosPremium:o});o[25]=9;t("v64: a configuração guarda uma cópia dos preços",e2.cfg.precosPremium[25]===1);}
 console.log(`PASSARAM: ${ok}   FALHARAM: ${bad.length}`);if(bad.length)console.log(bad.map(x=>" ✗ "+x).join("\n"));process.exit(bad.length?1:0);

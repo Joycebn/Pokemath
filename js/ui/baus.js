@@ -110,6 +110,7 @@ function escolherPremium(id,pid){
     <div class="falaCap">🔥 Pyri: “${b.dia} dias seguidos! ${P.nome} veio morar com você!”</div>
     <button class="grande" data-acao="ok" onclick="fecharBau(this,false)">Que legal!</button></div>`;
   if(typeof ativar3DGanhar==="function")ativar3DGanhar(ov,pid);   // v63
+  if(typeof comentarPrimeiroPremium==="function"&&typeof VITRINE!=="undefined"&&VITRINE.filter(x=>S.caught[x.id]).length===1)comentarPrimeiroPremium(P.nome);   // v64
 }
 
 /* tela inicial: barrinha até o próximo baú e a prateleira "Meus baús" */

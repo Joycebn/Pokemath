@@ -215,3 +215,16 @@ body.reduzir .raios,body.reduzir .estrela,body.reduzir .feixe,body.reduzir .cari
 .vis3d>img{width:100%;height:100%;object-fit:contain}
 .dexVisor.com3d,.dexVisor.carregando3d{min-height:170px}
 body.reduzir .carregando3d::after{animation:none}
+
+/* v64 — vitrine premium (fora da lista comum da loja) */
+.vitrine{position:relative;margin:10px 0 16px;padding:12px 12px 14px;border-radius:16px;text-align:center;background:radial-gradient(circle at 50% 30%,#5b3a8c,#241544 70%);border:3px solid #ffd23f;box-shadow:0 0 0 3px #241544,0 8px 24px rgba(0,0,0,.4);color:#fff}
+.vitrine h2{margin:0 0 6px;color:#ffd23f;text-shadow:0 2px 0 #241544}
+.vitPalco{display:flex;align-items:center;justify-content:center;gap:6px}
+.vitVisor{width:220px;height:220px;display:flex;align-items:center;justify-content:center;border-radius:50%;background:radial-gradient(circle,rgba(255,236,150,.35),transparent 65%)}
+.vitVisor>img{width:180px;height:180px;object-fit:contain}
+.vitSeta{width:42px;height:42px;border-radius:50%;border:none;background:#ffd23f;color:#241544;font-size:1.1rem;font-weight:800;cursor:pointer;flex:none}
+.vitNome{font-size:1.4rem;font-weight:800;margin-top:4px}.vitNome small{font-size:.75rem;opacity:.75;font-weight:600}
+.vitTipos{margin:4px 0}.vitTipos .tipoCor{margin:0 3px}
+.vitFala{background:rgba(255,255,255,.12);border-radius:12px;padding:8px 10px;font-size:.9rem;margin:8px 0}
+.vitCompra{background:linear-gradient(#ffd23f,#f2a900);color:#241544}.vitCompra:disabled{opacity:.55}
+.vitTem{font-weight:800;color:#7dffa1;margin:6px 0}.vitFora,.vitFalta{font-size:.85rem;opacity:.9;margin:6px 0}

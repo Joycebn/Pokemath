@@ -207,6 +207,8 @@
     return `<div class="caixa"><h2 style="margin-top:0">Novo PIN de ${esc(c.apelido)}</h2><p>Digite a nova senha de 4 números. As tentativas erradas serão zeradas.</p>
     <form id="np">${campoPin("np-pin","pin","Nova senha de 4 números")}<button class="grande" ${V.ocupado?"disabled":""}>Salvar novo PIN</button> <button type="button" class="sec" id="np-x">Fechar</button></form></div>`;
   }
+  /* v64: os 9 premium da vitrine (número, nome, preço padrão) */
+  const PREMIUM_RESP=[[25,"Pikachu",3000],[448,"Lucario",3000],[612,"Haxorus",3000],[249,"Lugia",8000],[250,"Ho-Oh",8000],[150,"Mewtwo",8000],[484,"Palkia",8000],[384,"Rayquaza",8000],[493,"Arceus",8000]];
   function telaAjustes(){
     const c=V.criancas.find(x=>x.id===V.ajustando),k=V.config[V.ajustando]||{},x=k.extras||{};
     const n=(nome,rot,val,mi,ma)=>`<label>${rot}<input name="${nome}" type="number" min="${mi}" max="${ma}" value="${val??""}"></label>`;
@@ -216,6 +218,7 @@
     ${n("tentativas_dia","Tentativas por dia (cada nível)",k.tentativas_dia,1,20)}
     ${n("meta","Meta diária (contas)",x.meta,1,100)}${n("moedaAcerto","Moedas por acerto",x.moedaAcerto,0,100)}${n("bonusMeta","Bônus da meta",x.bonusMeta,0,1000)}${n("bonusDiario","Bônus do desafio diário",x.bonusDiario,0,1000)}${n("teto","Limite de moedas por dia",x.teto,0,1000)}${n("tetoXP","Limite de XP por dia",x.tetoXP,0,1000)}</div>
     <label>Dificuldade<select name="dificuldade">${[["","(não definir)"],["facil","Fácil"],["medio","Médio"],["dificil","Difícil"]].map(([v,t])=>`<option value="${v}" ${x.dificuldade===v?"selected":""}>${t}</option>`).join("")}</select></label>
+    <fieldset class="precosPremium"><legend>Preço dos Pokémon premium na vitrine (moedas)</legend><p>Vazio = preço padrão. 0 = não está à venda.</p><div class="grade2">${PREMIUM_RESP.map(([id,nome,pad])=>`<label>${nome} <small>(padrão ${pad})</small><input name="pp_${id}" type="number" min="0" max="99999" value="${(x.precos_premium||{})[id]??""}" placeholder="${pad}"></label>`).join("")}</div></fieldset>
     <button class="grande">Salvar ajustes</button> <button type="button" class="sec" id="aj-x">Fechar</button></form></div>`;
   }
   function ligarPainel(){
@@ -401,6 +404,9 @@
     const num=k=>{const v=f.get(k);return v===null||v===""?undefined:+v};
     const extras={...antigo};for(const k of ["meta","moedaAcerto","bonusMeta","bonusDiario","teto","tetoXP"]){const v=num(k);if(v===undefined)delete extras[k];else extras[k]=v}
     const d=String(f.get("dificuldade")||"");if(d)extras.dificuldade=d;else delete extras.dificuldade;
+    /* v64: preços dos premium (vazio = padrão, então sai da lista) */
+    const pp={};for(const [id] of PREMIUM_RESP){const v=num("pp_"+id);if(v!==undefined&&isFinite(v))pp[id]=Math.min(99999,Math.max(0,Math.round(v)))}
+    if(Object.keys(pp).length)extras.precos_premium=pp;else delete extras.precos_premium;
     const corpo={tempo_desafio:num("tempo_desafio"),questoes_por_fase:num("questoes_por_fase"),ano_escolar_liberado:num("ano_escolar_liberado"),tentativas_dia:num("tentativas_dia"),extras};
     for(const k of Object.keys(corpo))if(corpo[k]===undefined)delete corpo[k];
     const r=await PM.http("/rest/v1/configuracoes?crianca_id=eq."+id,{metodo:"PATCH",corpo,token:t,cabecalhos:{Prefer:"return=representation"}});

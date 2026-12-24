@@ -30,7 +30,8 @@ function render(){
   document.body.classList.toggle("reduzir",!!S.cfg.reduzir||sysReduz);
   if(tela==="estudar")aprender();if(tela==="fases")posFases();
   if(tela==="inicio"){entregas();garantirEvo()}
-  if(tela==="cuidar"&&typeof ativar3DCuidar==="function")ativar3DCuidar();   // v63: companheiro premium/bestiário em 3D
+  if(tela==="cuidar"&&typeof ativar3DCuidar==="function")ativar3DCuidar();
+  if(tela==="loja"&&typeof ativar3DVitrine==="function")ativar3DVitrine();   // v64: vitrine premium   // v63: companheiro premium/bestiário em 3D
   if(typeof atualizarSomBtn==="function")atualizarSomBtn();
   if(tela==="dex"&&typeof guardarGritos==="function")guardarGritos();   // v56: guarda os gritos da Pokédex no aparelho
 }
@@ -310,7 +311,7 @@ function cuidar(){
 }
 function loja(){
   const cats=["Comida","Brinquedo","Acessório","Decoração","Cenário","Evolução"];
-  return `<div class="topo"><h2 style="margin:0">Loja</h2><div class="moedas">🪙 ${S.coins}</div></div>`+cats.map(cat=>`<h2>${cat==="Cenário"?"Habitats":cat}</h2>`+LOJA.map((i,x)=>({i,x})).filter(o=>o.i.cat===cat&&!o.i.so).map(({i,x})=>{
+  return `<div class="topo"><h2 style="margin:0">Loja</h2><div class="moedas">🪙 ${S.coins}</div></div>`+(typeof htmlVitrine==="function"?htmlVitrine():"")+cats.map(cat=>`<h2>${cat==="Cenário"?"Habitats":cat}</h2>`+LOJA.map((i,x)=>({i,x})).filter(o=>o.i.cat===cat&&!o.i.so).map(({i,x})=>{
     const tem=S.inv[i.id]||0,unico=cat==="Acessório"||cat==="Decoração"||cat==="Cenário";
     return `<div class="item"><span style="font-size:2rem">${typeof iconeItem==="function"?iconeItem(i):i.emoji}</span><b>${i.nome}<br><small>${i.desc}${tem?" · você tem "+tem:""}</small></b>${unico&&tem?"✔":`<button onclick="comprar(${x})" ${S.coins<i.preco?"disabled":""}>🪙 ${i.preco}</button>`}</div>`}).join("")).join("");
 }
