@@ -228,3 +228,16 @@ body.reduzir .carregando3d::after{animation:none}
 .vitFala{background:rgba(255,255,255,.12);border-radius:12px;padding:8px 10px;font-size:.9rem;margin:8px 0}
 .vitCompra{background:linear-gradient(#ffd23f,#f2a900);color:#241544}.vitCompra:disabled{opacity:.55}
 .vitTem{font-weight:800;color:#7dffa1;margin:6px 0}.vitFora,.vitFalta{font-size:.85rem;opacity:.9;margin:6px 0}
+
+/* v65 — Pyri animado no Cuidar e no habitat */
+.cena.pyriVivo{width:200px;height:190px}
+.pyriPasso{position:absolute;left:50%;bottom:4px;width:0;height:0;will-change:transform}
+.cena2 .cena.pyriVivo img.pyriQ,.cena.pyriVivo img.pyriQ{position:absolute;bottom:0;max-width:none;object-fit:fill;transform-origin:50% 100%;animation:pyriRespira 2.8s ease-in-out infinite;filter:drop-shadow(0 6px 4px rgba(0,0,0,.25))}
+.cena.pyriVivo img.pyriQ.virado{transform:scaleX(-1)}
+.cena.pyriVivo img.pyriQ[data-quadro="dormindo"]{animation:pyriDorme 3.6s ease-in-out infinite}
+.cena.pyriVivo.comFome img.pyriQ,.cena.pyriVivo.comSono img.pyriQ{animation:pyriRespira 2.8s ease-in-out infinite}
+@keyframes pyriRespira{0%,100%{scale:1 1}50%{scale:1.015 .985}}
+@keyframes pyriDorme{0%,100%{scale:1 1}50%{scale:1.03 .96}}
+body.reduzir .cena.pyriVivo img.pyriQ{animation:none}
+@media (prefers-reduced-motion:reduce){.cena.pyriVivo img.pyriQ{animation:none}}
+.cena.pyriVivo .balaoPk{top:-64px}

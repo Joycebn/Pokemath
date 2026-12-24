@@ -113,6 +113,7 @@ function animarReacao3D(est,dt){
 /* Cuidar: o companheiro premium ou do bestiário vira 3D (a imagem 2D fica invisível, mas no lugar: comer continua funcionando) */
 function ativar3DCuidar(){
   const c=document.getElementById("cena");if(!c||!tem3D(S.comp))return Promise.resolve("2d");
+  if(typeof ativarPyriCuidar==="function"&&typeof PYRI_ID!=="undefined"&&S.comp===PYRI_ID)return Promise.resolve("2d");   // v65: no Cuidar o Pyri é 2D animado (o 3D dele fica na Pokédex)
   return mostrar3D(c,S.comp,{aoTocar:()=>{if(typeof tocarGrito==="function")tocarGrito(S.comp);if(typeof expressao==="function")expressao("🥰");
     const r=c.getBoundingClientRect();if(typeof particula==="function"){particula("💕",r.left+r.width/2,r.top+r.height*.3);particula("✨",r.left+r.width*.7,r.top+r.height*.2)}}});
 }
