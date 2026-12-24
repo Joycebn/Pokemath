@@ -1,0 +1,3 @@
+Decodificador Draco (Google), versão "gltf" que vem com o three.js (examples/jsm/libs/draco/gltf).
+Licença: Apache License 2.0 — https://github.com/google/draco/blob/main/LICENSE
+Usado pelo DRACOLoader para abrir os modelos .glb comprimidos (KHR_draco_mesh_compression).

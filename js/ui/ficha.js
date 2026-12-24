@@ -107,13 +107,14 @@ async function abrirFicha(id,aba){
   if(FICHA_ID!==id||!ov.isConnected)return;
   ov.innerHTML=htmlFicha(id,d,evo,px);
   ligarDex(ov);
+  if(typeof ativar3DFicha==="function")ativar3DFicha(ov,id);   // v63: premium e bestiário em 3D no visor
 }
 /* v62 — a Pokédex "liga": o aparelho sobe e a tela verde acende com a varredura e "POKÉDEX" */
 function ligarDex(ov){
   const t=ov.querySelector(".dexTela");if(!t||(typeof semMov==="function"&&semMov()))return false;
   ov.classList.add("liga");t.classList.add("boot");setTimeout(()=>{t.classList.remove("boot");ov.classList.remove("liga")},1100);return true;
 }
-function fecharFicha(){document.querySelectorAll(".ov.fichaOv").forEach(o=>o.remove())}
+function fecharFicha(){document.querySelectorAll(".ov.fichaOv").forEach(o=>o.remove());if(typeof tela!=="undefined"&&tela==="cuidar"&&typeof ativar3DCuidar==="function"&&!document.querySelector("#cena.com3d"))setTimeout(()=>{if(!document.querySelector(".ov.fichaOv"))ativar3DCuidar()},0)}   // v63: o 3D do Cuidar volta
 /* troca de aba (clicável na tela verde) */
 function abaDex(aba){
   FICHA_ABA=aba;const f=document.querySelector(".ov.fichaOv .ficha");if(!f)return;

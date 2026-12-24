@@ -30,6 +30,7 @@ function render(){
   document.body.classList.toggle("reduzir",!!S.cfg.reduzir||sysReduz);
   if(tela==="estudar")aprender();if(tela==="fases")posFases();
   if(tela==="inicio"){entregas();garantirEvo()}
+  if(tela==="cuidar"&&typeof ativar3DCuidar==="function")ativar3DCuidar();   // v63: companheiro premium/bestiário em 3D
   if(typeof atualizarSomBtn==="function")atualizarSomBtn();
   if(tela==="dex"&&typeof guardarGritos==="function")guardarGritos();   // v56: guarda os gritos da Pokédex no aparelho
 }
@@ -180,6 +181,7 @@ async function revelar(id,d,tit,dup,rar){
   ${dup?"":`<div class="carimbo" role="status">📖 Registrado na Pokédex!</div>`}
   <p>${dup?"Você já tinha este Pokémon! Ganhou 🪙 "+S.cfg.bonusRepet+" de bônus.":"Novo na sua Pokédex! Parabéns, treinadora!"} (${rar})</p>
   <button class="grande" onclick="this.closest('.ov').remove();render()">Continuar</button></div>`;
+  if(typeof ativar3DGanhar==="function")ativar3DGanhar(ov,id);   // v63
 }
 
 /* ---------- XP, nível e evolução ---------- */

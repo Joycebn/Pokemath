@@ -76,6 +76,7 @@ async function cerimoniaLendario(a,d,dup){
   <p class="lendMsg">${dup?`Você já tinha ${L.nome}! Agora ele tem o selo de lendário do ${a}º ano, e você ganhou 🪙 ${BONUS_LEND_REPETIDO}.`:"Novo na sua Pokédex, com o selo de lendário!"}</p>
   <button class="grande" data-acao="dex" onclick="fecharLendario(this,'dex')">📖 Ver na Pokédex</button>
   <button class="grande sec" data-acao="continuar" onclick="fecharLendario(this)">Continuar</button></div>`;
+  if(typeof ativar3DGanhar==="function")ativar3DGanhar(ov,L.id);   // v63
 }
 function fecharLendario(b,para){
   const o=b&&b.closest(".ov");if(o)o.remove();

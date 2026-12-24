@@ -203,3 +203,15 @@ button.ball:focus-visible{outline:3px solid #ffd23f;outline-offset:4px}
 @keyframes dexPiscaTela{50%{filter:brightness(1.35) contrast(.8)}}
 body.reduzir .raios,body.reduzir .estrela,body.reduzir .feixe,body.reduzir .carimbo,body.reduzir .ball{animation:none!important}
 @media (prefers-reduced-motion:reduce){.raios,.estrela,.feixe,.carimbo,.ball,.fichaOv.liga .ficha.dexAnime,.dexTela.boot::after,.dexTela.pisca{animation:none!important}}
+
+/* v63 — premium e bestiário em 3D (a imagem 2D fica no lugar, invisível, e é a reserva se o 3D falhar) */
+.com3d,.carregando3d,.vis3d{position:relative}
+.tela3d{position:absolute;inset:0;width:100%!important;height:100%!important;touch-action:none;cursor:grab;z-index:2}
+.tela3d:active{cursor:grabbing}
+.com3d>img{opacity:0}
+.carregando3d::after{content:"";position:absolute;left:50%;top:50%;width:26px;height:26px;margin:-13px 0 0 -13px;border-radius:50%;border:4px solid rgba(255,255,255,.35);border-top-color:#ffd23f;animation:gira3d .8s linear infinite;z-index:3}
+@keyframes gira3d{to{transform:rotate(360deg)}}
+.vis3d{width:260px;height:260px;margin:0 auto}
+.vis3d>img{width:100%;height:100%;object-fit:contain}
+.dexVisor.com3d,.dexVisor.carregando3d{min-height:170px}
+body.reduzir .carregando3d::after{animation:none}

@@ -109,6 +109,7 @@ function escolherPremium(id,pid){
   ov.innerHTML=`<div class="reveal bauReveal"><div class="seloLend">🌟 Pokémon premium</div><img src="${IMG(pid)}" alt="${P.nome}"><div class="nome">${P.nome}</div>
     <div class="falaCap">🔥 Pyri: “${b.dia} dias seguidos! ${P.nome} veio morar com você!”</div>
     <button class="grande" data-acao="ok" onclick="fecharBau(this,false)">Que legal!</button></div>`;
+  if(typeof ativar3DGanhar==="function")ativar3DGanhar(ov,pid);   // v63
 }
 
 /* tela inicial: barrinha até o próximo baú e a prateleira "Meus baús" */
