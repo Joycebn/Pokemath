@@ -49,10 +49,11 @@
   async function carregarTermos(){try{V.termos=await (await fetch(C.termos.arquivo)).text()}catch{V.termos="Não consegui carregar o texto agora. Verifique a internet e tente de novo."}}
 
   /* Para onde o link de confirmação do e-mail leva: a ÁREA DO RESPONSÁVEL (responsavel.html), com o endereço completo
-     (a raiz joycebn.github.io dá 404). Em teste local usa o responsavel.html da pasta atual. */
-  const URL_APP="https://joycebn.github.io/Pokemath/responsavel.html";
+     (a raiz joycebn.github.io dá 404). Em teste local usa o responsavel.html da pasta atual.
+     v68: o app mudou para o domínio da Joyce (pokemath.novielly.com.br); o endereço antigo leva para o novo. */
+  const URL_APP="https://pokemath.novielly.com.br/responsavel.html",SITES_APP=["pokemath.novielly.com.br","joycebn.github.io"];
   function emailRedirectTo(){
-    try{return location.hostname==="joycebn.github.io"?URL_APP:new URL("responsavel.html",location.href).href}catch{return URL_APP}
+    try{return SITES_APP.includes(location.hostname)?URL_APP:new URL("responsavel.html",location.href).href}catch{return URL_APP}
   }
   async function cadastrar(f){
     if(!V.termos||V.termos.startsWith("Não consegui"))return dizer("Preciso mostrar o texto do consentimento antes. Verifique a internet.");

@@ -10,7 +10,8 @@
 //   • Segredo PM_SEGREDO_SENHA = um texto longo e aleatório (veja o passo a passo).
 //   • SUPABASE_URL, SUPABASE_ANON_KEY e SUPABASE_SERVICE_ROLE_KEY já existem automaticamente.
 
-const ORIGENS_PADRAO = ["https://joycebn.github.io", "http://localhost:8080", "http://127.0.0.1:8080"];
+// v68: endereço novo do app (domínio da Joyce) vem primeiro; o antigo continua aceito durante a troca.
+const ORIGENS_PADRAO = ["https://pokemath.novielly.com.br", "https://joycebn.github.io", "http://localhost:8080", "http://127.0.0.1:8080"];
 
 export function cors(req, env) {
   const lista = (env.PM_ORIGENS ? env.PM_ORIGENS.split(",") : ORIGENS_PADRAO).map((s) => s.trim());

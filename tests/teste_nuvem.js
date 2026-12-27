@@ -228,7 +228,7 @@ function digitar(w,{codigo,avatar,pin}){
 
   /* ===== 10) área do responsável: cadastro com consentimento ===== */
   const cap=[];srv.fetchOrig=srv.fetch.bind(srv);
-  srv.fetch=async(u,o)=>{if(u.includes("/auth/v1/signup")){cap.push(JSON.parse(o.body));return{ok:true,status:200,json:async()=>({id:"x",email:"m@x.com"}),text:async()=>"{}"}}return srv.fetchOrig(u,o)};
+  srv.fetch=async(u,o)=>{if(u.includes("/auth/v1/signup")){cap.push(JSON.parse(o.body));cap.url=u;return{ok:true,status:200,json:async()=>({id:"x",email:"m@x.com"}),text:async()=>"{}"}}return srv.fetchOrig(u,o)};
   d=abrir("responsavel.html",srv,{});await sleep(100);W=d.window;
   clicar(W,"#m2");await sleep(150);
   t("cadastro mostra o texto do consentimento e pede as duas confirmações",/TERMOS DE USO/.test(W.document.getElementById("termos").textContent)&&!!W.document.querySelector('[name="aceito"]')&&!!W.document.querySelector('[name="resp"]'));
@@ -237,6 +237,7 @@ function digitar(w,{codigo,avatar,pin}){
   const c0=cap[0];
   t("o cadastro envia aceite, versão do texto e hash do texto",c0&&c0.data.consentimento_aceito===true&&c0.data.consentimento_versao==="2026-11-v3"&&c0.data.consentimento_hash===H3&&/^[0-9a-f]{64}$/.test(c0.data.consentimento_hash)&&c0.data.nome==="Mãe da Ana");
   t("o e-mail e a senha vão ao serviço de contas, e a chave é só a publicável",c0.email==="m@x.com"&&srv.log.filter(x=>x.url.includes("signup")).every(x=>x.h.apikey===CHAVE));
+  t("v68: o link de confirmação do e-mail leva para a área do responsável no endereço novo (pokemath.novielly.com.br)",decodeURIComponent(cap.url||"").includes("redirect_to=https://pokemath.novielly.com.br/responsavel.html"),cap.url);
   t("com confirmação por e-mail, avisa para confirmar",/confirmar|mensagem/i.test(W.document.getElementById("app").textContent));
   d.window.close();
 
@@ -290,7 +291,7 @@ function digitar(w,{codigo,avatar,pin}){
   const HASHT=require("crypto").createHash("sha256").update(TXT).digest("hex");
   t("o texto final (v3): começa pelos termos da versão 2026-11-v3, UTF-8 sem BOM, em LF, título e dois ☐, sem asteriscos nem colchetes pendentes, hash esperado",TXT.startsWith("TERMOS DE USO E AVISO DE PRIVACIDADE DO POKEMATH — versão 2026-11-v3")&&TXT.charCodeAt(0)!==0xFEFF&&TXT.includes("\n"+TIT+"\n")&&ITENS.length===2&&!TXT.includes("*")&&!TXT.includes("\r")&&!/\[|\]/.test(TXT)&&!/TEXTO DE TESTE/.test(TXT)&&HASHT==="e053d23ad238368f1cf450d7e1bffca5b28ef3c0f455be41fbe4bc61c078f2a9",HASHT);
   t("config.js: chave autorizacao_estudante (v3 final) e a chave termos agora também é a v3 (mesmo arquivo da criança)",/autorizacao_estudante:\{versao:"2026-11-v3",arquivo:"dados\/consentimento_v3\.txt"\}/.test(lerArq("js/nuvem/config.js"))&&/termos:\{versao:"2026-11-v3",arquivo:"dados\/consentimento_v3\.txt"\}/.test(lerArq("js/nuvem/config.js")));
-  t("sw.js: lista o texto v3, cache pokemath-v66 e cada arquivo falha sozinho",/dados\/consentimento_v3\.txt/.test(lerArq("sw.js"))&&/const V="pokemath-v66"/.test(lerArq("sw.js"))&&/Promise\.allSettled\(BASE\.map/.test(lerArq("sw.js"))&&!/addAll/.test(lerArq("sw.js")));
+  t("sw.js: lista o texto v3, cache pokemath-v68 e cada arquivo falha sozinho",/dados\/consentimento_v3\.txt/.test(lerArq("sw.js"))&&/const V="pokemath-v68"/.test(lerArq("sw.js"))&&/Promise\.allSettled\(BASE\.map/.test(lerArq("sw.js"))&&!/addAll/.test(lerArq("sw.js")));
   srv.resp.RESP1.status="aprovado";srv.fnResp=null;srv.fnRede=false;srv.online=true;srv.fnLog=[];
   const aberturaResp=async(antes)=>{const logs=[];const dd=abrir("responsavel.html",srv,{},{antes:w=>{w.console.log=(...a)=>logs.push(a.join(" "));w.console.error=()=>{};w.console.warn=()=>{};if(antes)antes(w)}});await sleep(100);await entrarResp(dd,"mae@x.com","senha-forte-1");return{dd,w:dd.window,logs}};
   const passo1=(w,pin="1234",pin2=pin)=>{const nc=w.document.getElementById("nc");nc.elements.apelido.value="Teste";nc.elements.pin.value=pin;nc.elements.pin2.value=pin2;nc.dispatchEvent(new w.Event("submit",{cancelable:true,bubbles:true}))};

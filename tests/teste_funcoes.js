@@ -37,12 +37,16 @@ const R=(o,s=200)=>new Response(JSON.stringify(o),{status:s,headers:{"content-ty
   r=await L.tratar(req({codigo:"ABC234",avatar:"a3",pin:"1234"}),{...ENV,PM_SEGREDO_SENHA:undefined},mk(()=>BOM));t("sem segredo configurado → 500 claro",r.status===500);
   r=await L.tratar(req(null,{},"OPTIONS"),ENV,mk(()=>BOM));t("preflight CORS ok para o site do app",r.status===204&&r.headers.get("access-control-allow-origin")==="https://joycebn.github.io");
   r=await L.tratar(req({codigo:"ABC234",avatar:"a3",pin:"1234"},{origin:"https://site-malvado.com"}),ENV,mk(()=>BOM));
-  t("origem desconhecida não recebe permissão CORS",r.headers.get("access-control-allow-origin")==="https://joycebn.github.io");
+  t("origem desconhecida não recebe permissão CORS (v68: devolve o endereço novo do app)",r.headers.get("access-control-allow-origin")==="https://pokemath.novielly.com.br");
+  r=await L.tratar(req(null,{origin:"https://pokemath.novielly.com.br"},"OPTIONS"),ENV,mk(()=>BOM));t("v68: o endereço novo (pokemath.novielly.com.br) é aceito",r.status===204&&r.headers.get("access-control-allow-origin")==="https://pokemath.novielly.com.br");
+  r=await L.tratar(req(null,{origin:"https://joycebn.github.io"},"OPTIONS"),ENV,mk(()=>BOM));t("v68: o endereço antigo continua aceito durante a troca",r.headers.get("access-control-allow-origin")==="https://joycebn.github.io");
   r=await L.tratar(req({codigo:"ABC234",avatar:"a3",pin:"1234"}),ENV,async(u)=>u.includes("grant_type")?R({},400):R(BOM));t("falha ao abrir sessão → 502 (sem vazar detalhes)",r.status===502);
   const cab=L.cabecalhosChave("sb_secret_abc");t("chave nova (sb_secret_) vai só em apikey, sem Bearer",cab.apikey==="sb_secret_abc"&&!cab.Authorization);
 
   /* ============ gerenciar-crianca ============ */
   const G=await carregar("gerenciar-crianca");
+  {const c1=G.cors(req(null,{origin:"https://pokemath.novielly.com.br"},"OPTIONS"),ENV),c2=G.cors(req(null,{origin:"https://site-malvado.com"},"OPTIONS"),ENV),c3=G.cors(req(null,{origin:"https://joycebn.github.io"},"OPTIONS"),ENV);
+   t("v68 gerenciar-crianca: aceita o endereço novo e o antigo; origem desconhecida recebe o endereço novo",c1["Access-Control-Allow-Origin"]==="https://pokemath.novielly.com.br"&&c3["Access-Control-Allow-Origin"]==="https://joycebn.github.io"&&c2["Access-Control-Allow-Origin"]==="https://pokemath.novielly.com.br");}
   const RESP="aaaaaaaa-aaaa-aaaa-aaaa-aaaaaaaaaaaa";
   let log;const mg=(o={})=>async(url,opt={})=>{log.push({url,m:opt.method||"GET",b:opt.body,h:opt.headers});
     if(url.endsWith("/auth/v1/user"))return o.semUsuario?R({},401):R({id:RESP,app_metadata:o.papel?{papel:o.papel}:{}});

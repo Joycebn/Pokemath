@@ -31,7 +31,10 @@ function temWebGL(){
   try{const c=document.createElement("canvas");TEM_WEBGL=!!(window.WebGLRenderingContext&&(c.getContext("webgl2")||c.getContext("webgl")))}catch(_){TEM_WEBGL=false}
   return TEM_WEBGL;
 }
-let LIB3=null;const carregarLib3D=()=>LIB3||(LIB3=import(LIB_3D).catch(e=>{LIB3=null;throw e}));
+/* v67: o endereço do Three.js é montado a partir da PÁGINA (document.baseURI). Um import() escrito num script comum
+   procura o arquivo a partir da pasta do próprio script (js/ui/), e o site buscava js/ui/vendor/three_glb.js (não existe). */
+const urlLib3D=()=>new URL(LIB_3D,(typeof document!=="undefined"&&document.baseURI)||location.href).href;
+let LIB3=null;const carregarLib3D=()=>LIB3||(LIB3=import(urlLib3D()).catch(e=>{LIB3=null;throw e}));
 const GLB_MEM=new Map();   // arquivo → promessa do gltf (fica na memória: reabrir o Cuidar não baixa de novo)
 function abrirGLB(L,arq){
   if(GLB_MEM.has(arq))return GLB_MEM.get(arq);

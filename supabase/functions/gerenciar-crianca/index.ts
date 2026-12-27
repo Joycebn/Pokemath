@@ -19,7 +19,8 @@
 //     do próprio responsável (não com a chave secreta). Se gravar falhar, a criança é desfeita (nada fica sem autorização).
 //     ATENÇÃO: não publique esta versão antes do formulário novo (etapa 3): o formulário antigo não envia o consentimento.
 
-const ORIGENS_PADRAO = ["https://joycebn.github.io", "http://localhost:8080", "http://127.0.0.1:8080"];
+// v68: endereço novo do app (domínio da Joyce) vem primeiro; o antigo continua aceito durante a troca.
+const ORIGENS_PADRAO = ["https://pokemath.novielly.com.br", "https://joycebn.github.io", "http://localhost:8080", "http://127.0.0.1:8080"];
 const DOMINIO_TECNICO = "pokemath.example.com";   // e-mails técnicos das crianças (nunca recebem mensagens)
 
 export function cors(req, env) {
