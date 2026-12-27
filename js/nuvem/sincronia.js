@@ -116,19 +116,21 @@
   function antes(est){est._ts=Date.now();ultimoSalvar=Date.now();PMR.aplicarConfig(est,sobre)}
   function depois(){meta.sujo=true;if(!parado)estado="pendente";salvarMeta();agendar(3000)}
 
-  /* ---- tela: cartão na aba Prof. ---- */
+  /* ---- tela: cartão "Conta e nuvem" (v69: no fim da tela Início; a aba Prof. saiu do app da criança) ---- */
   const TXT={ok:"Tudo salvo na nuvem ☁️",pendente:"Salvando…",offline:"Sem internet: o progresso está salvo neste aparelho e será enviado quando a conexão voltar.",erro:"Não consegui salvar agora; vou tentar de novo.",expirada:"A sessão acabou. Entre de novo para continuar salvando.",suspensa:"O salvamento na nuvem está suspenso para esta conta. O progresso continua guardado neste aparelho. Fale com o responsável.",trocada:TEXTO_TROCA};
   function cartao(){
     const s=window.PM_SESSAO,q=meta.ultima?new Date(meta.ultima).toLocaleString("pt-BR"):"ainda não";
-    return `<h2>Conta e nuvem</h2><div class="info"><p><b>${(s.apelido||"").replace(/</g,"&lt;")}</b> · ${TXT[estado]||""} ${msg?"("+msg+")":""}</p>
+    return `<h2>Conta e nuvem</h2><div class="info contaNuvem"><p><b>${(s.apelido||"").replace(/</g,"&lt;")}</b> · ${TXT[estado]||""} ${msg?"("+msg+")":""}</p>
     <p>Último envio: ${q}${meta.sujo?" · há alterações para enviar":""}</p>
-    <p class="aviso">Os ajustes de tempo, questões, anos liberados e tentativas são definidos pelo responsável e atualizados automaticamente.</p>
+    <p class="aviso">Os ajustes do jogo são definidos pelo responsável, na página do responsável, e chegam aqui sozinhos.</p>
     <button class="sec" onclick="Nuvem.sincronizarAgora()">Sincronizar agora</button> <button class="sec" onclick="Nuvem.sair()">Sair desta conta</button></div>`;
   }
   const profOriginal=prof;
   window.prof=function(){const h=profOriginal();return(S.cfg.pin&&typeof profOk!=="undefined"&&!profOk)?h:h+cartao()};
+  const inicioOriginal=inicio;
+  window.inicio=function(){return inicioOriginal()+cartao()};   // v69
 
-  async function sincronizarAgora(){if(conferirTroca()){if(typeof toast==="function")toast(TEXTO_TROCA);return}try{estado="pendente";if(typeof toast==="function")toast("Sincronizando…");await tudo();if(typeof toast==="function")toast(estado==="ok"?"Tudo salvo na nuvem!":(TXT[estado]||"Pronto."));if(tela==="prof"&&ocioso())render()}catch{}}
+  async function sincronizarAgora(){if(conferirTroca()){if(typeof toast==="function")toast(TEXTO_TROCA);return}try{estado="pendente";if(typeof toast==="function")toast("Sincronizando…");await tudo();if(typeof toast==="function")toast(estado==="ok"?"Tudo salvo na nuvem!":(TXT[estado]||"Pronto."));if((tela==="prof"||tela==="inicio")&&ocioso())render()}catch{}}
   async function sair(){
     if(conferirTroca()){location.replace("entrar.html");return}          // outra criança está conectada: só vai para a entrada, sem desconectá-la
     if(!confirm("Sair desta conta? O progresso fica salvo na nuvem."))return;

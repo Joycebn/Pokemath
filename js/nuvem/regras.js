@@ -109,7 +109,12 @@
     if(ehObj(l.extras)){
       for(const [k,[mi,ma]] of Object.entries(EXTRAS)){const v=l.extras[k];if(typeof v==="number"&&isFinite(v))c[k]=Math.min(ma,Math.max(mi,Math.round(v)))}
       if(["facil","medio","dificil"].includes(l.extras.dificuldade))c.dificuldade=l.extras.dificuldade;
-      if(c.max!==undefined&&c.max!==10&&c.max!==12)delete c.max;                 // o app só tem tabuadas até 10 ou até 12
+      if(c.max!==undefined&&c.max!==10&&c.max!==12)delete c.max;
+      /* v69: ajustes que antes ficavam na aba "Prof." do app (agora só na página do responsável) */
+      if(typeof l.extras.tz==="string"&&/^[A-Za-z]+(\/[A-Za-z_]+){1,2}$/.test(l.extras.tz)&&l.extras.tz.length<=40)c.tz=l.extras.tz;
+      if(typeof l.extras.reduzir==="boolean")c.reduzir=l.extras.reduzir;
+      if(typeof l.extras.lembrete==="boolean")c.lembrete=l.extras.lembrete;
+      if(typeof l.extras.hora==="string"&&/^([01]\d|2[0-3]):[0-5]\d$/.test(l.extras.hora))c.hora=l.extras.hora;                 // o app só tem tabuadas até 10 ou até 12
       /* v64: preço de cada premium na vitrine (número do Pokémon → moedas; 0 = não vende) */
       if(ehObj(l.extras.precos_premium)){const p={};for(const [k,v] of Object.entries(l.extras.precos_premium))if(/^\d{1,6}$/.test(k)&&typeof v==="number"&&isFinite(v))p[k]=Math.min(99999,Math.max(0,Math.round(v)));c.precosPremium=p}
     }

@@ -37,6 +37,7 @@ class Servidor{
       const r=this.resp[rid],ap=r.status==="aprovado",minhas=Object.values(this.cri).filter(c=>c.resp===rid);
       if(u.startsWith("/rest/v1/responsaveis"))return R([{id:r.id,nome:r.nome,email:r.email,status:r.status,criado_em:r.criado_em}]);
       if(u.startsWith("/rest/v1/criancas"))return R(ap?minhas.map(c=>({id:c.id,apelido:c.apelido,ano_escolar:c.ano_escolar,idade:c.idade||11,avatar:c.avatar,codigo:c.codigo,ativo:true,ultimo_acesso:null})):[]);
+      if(u.startsWith("/rest/v1/progresso")&&/select=estado&/.test(u)){this.acompLog=(this.acompLog||[]).concat(u);if(this.falhaAcomp)return R({message:"erro"},500);const m=/crianca_id=eq\.([^&]+)/.exec(u);return R(ap?minhas.filter(c=>this.prog[c.id]&&m&&c.id===m[1]).map(c=>({estado:this.prog[c.id].estado})):[])}   // v69: acompanhamento
       if(u.startsWith("/rest/v1/progresso"))return R(ap?minhas.filter(c=>this.prog[c.id]).map(c=>({crianca_id:c.id,moedas:9,pokemon_total:1,ofensiva_atual:2})):[]);
       if(u.startsWith("/rest/v1/configuracoes"))return R(ap?minhas.map(c=>this.conf[c.id]):[]);
       if(u.startsWith("/rest/v1/consentimentos_estudante")){if(this.falhaCE)return R({message:"erro"},500);return R(ap?[{tipo:"perfil",versao_texto:"2026-11-v3",texto_hash:"e053d23ad238368f1cf450d7e1bffca5b28ef3c0f455be41fbe4bc61c078f2a9",aceito_em:"2026-11-24T10:00:00Z",retirado_em:null}]:[])}
@@ -132,7 +133,8 @@ function digitar(w,{codigo,avatar,pin}){
   t("só a chave publicável foi usada, em todas as chamadas",srv.log.every(x=>x.h.apikey===CHAVE)&&!JSON.stringify(srv.log).includes("service_role")&&!JSON.stringify(srv.log).includes("sb_secret"));
   t("leitura sempre filtrada pela própria criança",srv.log.filter(x=>x.url.includes("/rest/v1/progresso")).every(x=>x.url.includes("crianca_id=eq."+ID_A)));
   t("o PIN nunca vai para a nuvem junto do jogo",!JSON.stringify(srv.prog).includes("7391"));
-  ev("ir('prof')");t("aba Prof. mostra o cartão da conta e não oferece apagar tudo",/Conta e nuvem/.test(W.document.getElementById("app").textContent)&&!/Apagar progresso/.test(W.document.getElementById("app").textContent));
+  ev("ir('inicio')");t("v69: o cartão da conta (salvo na nuvem, sincronizar, sair) fica no fim da tela Início, sem apagar tudo",/Conta e nuvem/.test(W.document.getElementById("app").textContent)&&/Sair desta conta/.test(W.document.getElementById("app").textContent)&&/Sincronizar agora/.test(W.document.getElementById("app").textContent)&&!/Apagar progresso/.test(W.document.getElementById("app").textContent));
+  ev("ir('prof')");t("v69: ir('prof') leva para o Início (sem ajustes, senha nem backup no app da criança)",ev("tela")==="inicio"&&!/Ajustes|Backup do progresso|Senha da área do professor/.test(W.document.getElementById("app").textContent)&&!W.document.querySelector('nav [data-t="prof"]'));
   ev("ir('inicio')");
 
   /* jogar de verdade (fase 1, Bronze) dentro do modo nuvem */
@@ -165,6 +167,10 @@ function digitar(w,{codigo,avatar,pin}){
   srv.conf[ID_A].extras.precos_premium={25:1234,249:0};await W.Nuvem._config();
   t("v64: preço dos premium do responsável chega ao app (Pikachu 1234; Lugia 0 = não vende; Lucario sem preço = padrão 3000)",ev("S.cfg.precosPremium&&S.cfg.precosPremium['25']")===1234&&ev("precoPremium(25)")===1234&&ev("precoPremium(249)")===0&&ev("precoPremium(448)")===3000&&ev("precoPremium(150)")===8000);
   delete srv.conf[ID_A].extras.precos_premium;
+  /* v69: o app da criança recebe os ajustes que saíram da aba Prof. */
+  srv.conf[ID_A].extras={...srv.conf[ID_A].extras,tz:"America/Manaus",hora:"18:30",lembrete:true,reduzir:true,capDia:3};await W.Nuvem._config();
+  t("v69: o app da criança recebe fuso, lembrete, horário, reduzir movimento e capturas por dia",ev("S.cfg.tz")==="America/Manaus"&&ev("S.cfg.hora")==="18:30"&&ev("S.cfg.lembrete")===true&&ev("S.cfg.reduzir")===true&&ev("S.cfg.capDia")===3);
+  for(const k of ["tz","hora","lembrete","reduzir","capDia"])delete srv.conf[ID_A].extras[k];ev("S.cfg.reduzir=false;S.cfg.lembrete=false;S.cfg.tz='America/Fortaleza';S.cfg.hora='17:00'");
   ev("setc('tempo',999)");t("a criança não consegue mudar o que o responsável definiu",ev("S.cfg.tempo")===45);
   await W.Nuvem._empurrar();salvar(d,arm);
   t("a última configuração fica guardada no aparelho",JSON.parse(arm["pm-config-"+ID_A]).sobre.tempo===45);
@@ -291,7 +297,7 @@ function digitar(w,{codigo,avatar,pin}){
   const HASHT=require("crypto").createHash("sha256").update(TXT).digest("hex");
   t("o texto final (v3): começa pelos termos da versão 2026-11-v3, UTF-8 sem BOM, em LF, título e dois ☐, sem asteriscos nem colchetes pendentes, hash esperado",TXT.startsWith("TERMOS DE USO E AVISO DE PRIVACIDADE DO POKEMATH — versão 2026-11-v3")&&TXT.charCodeAt(0)!==0xFEFF&&TXT.includes("\n"+TIT+"\n")&&ITENS.length===2&&!TXT.includes("*")&&!TXT.includes("\r")&&!/\[|\]/.test(TXT)&&!/TEXTO DE TESTE/.test(TXT)&&HASHT==="e053d23ad238368f1cf450d7e1bffca5b28ef3c0f455be41fbe4bc61c078f2a9",HASHT);
   t("config.js: chave autorizacao_estudante (v3 final) e a chave termos agora também é a v3 (mesmo arquivo da criança)",/autorizacao_estudante:\{versao:"2026-11-v3",arquivo:"dados\/consentimento_v3\.txt"\}/.test(lerArq("js/nuvem/config.js"))&&/termos:\{versao:"2026-11-v3",arquivo:"dados\/consentimento_v3\.txt"\}/.test(lerArq("js/nuvem/config.js")));
-  t("sw.js: lista o texto v3, cache pokemath-v68 e cada arquivo falha sozinho",/dados\/consentimento_v3\.txt/.test(lerArq("sw.js"))&&/const V="pokemath-v68"/.test(lerArq("sw.js"))&&/Promise\.allSettled\(BASE\.map/.test(lerArq("sw.js"))&&!/addAll/.test(lerArq("sw.js")));
+  t("sw.js: lista o texto v3, cache pokemath-v69 e cada arquivo falha sozinho",/dados\/consentimento_v3\.txt/.test(lerArq("sw.js"))&&/const V="pokemath-v69"/.test(lerArq("sw.js"))&&/Promise\.allSettled\(BASE\.map/.test(lerArq("sw.js"))&&!/addAll/.test(lerArq("sw.js")));
   srv.resp.RESP1.status="aprovado";srv.fnResp=null;srv.fnRede=false;srv.online=true;srv.fnLog=[];
   const aberturaResp=async(antes)=>{const logs=[];const dd=abrir("responsavel.html",srv,{},{antes:w=>{w.console.log=(...a)=>logs.push(a.join(" "));w.console.error=()=>{};w.console.warn=()=>{};if(antes)antes(w)}});await sleep(100);await entrarResp(dd,"mae@x.com","senha-forte-1");return{dd,w:dd.window,logs}};
   const passo1=(w,pin="1234",pin2=pin)=>{const nc=w.document.getElementById("nc");nc.elements.apelido.value="Teste";nc.elements.pin.value=pin;nc.elements.pin2.value=pin2;nc.dispatchEvent(new w.Event("submit",{cancelable:true,bubbles:true}))};
@@ -605,6 +611,27 @@ function digitar(w,{codigo,avatar,pin}){
    const sJ=novo18(),dJ=await abre18(sJ),wJ=dJ.window;sJ.resp.R1.cons=JSON.parse(JSON.stringify(V1));sJ.log.length=0;
    const ver=wJ.document.querySelector('[data-a="ajustes"],[data-a="dados"],[data-a="editar"]');if(ver)ver.click();await sleep(400);
    t("termo trocado no meio da sessão: a próxima ação volta para a tela de aceite e não lê dados da criança",!!wJ.document.getElementById("ac-ok")&&!lidas18(sJ).some(x=>["progresso","configuracoes","consentimentos_estudante"].includes(x)),lidas18(sJ).join(","));dJ.window.close();
+   /* v69: Acompanhamento (antes na aba Prof. do app) e ajustes do aparelho na página do responsável */
+   {const sK=novo18();const hj=new Date().toLocaleDateString("sv-SE",{timeZone:"America/Fortaleza"});
+    sK.prog[ID_A]={estado:{stats:{"3x4":{ok:5,err:2},"7x8":{ok:1,err:4},"6x9":{ok:3,err:0}},hist:{[hj]:6},hist2:{[hj]:{ok:4,err:2}},fases:{f1:{ok:true},f2:{niveis:{ouro:{ok:true}}},f3:{niveis:{bronze:{ok:true}}}},cfg:{tz:"America/Fortaleza"}}};
+    const dK=await abre18(sK),wK=dK.window,D=wK.document;const bt=D.querySelector('[data-a="acomp"]');
+    t("v69: cada criança tem o botão 📊 Acompanhamento na página do responsável",!!bt&&/Acompanhamento/.test(bt.textContent));
+    if(bt)bt.click();await sleep(400);const cx=D.querySelector(".caixa.acomp"),tx=cx?cx.textContent:"";
+    t("v69: o acompanhamento lê só o estado salvo daquela criança",(sK.acompLog||[]).length===1&&sK.acompLog[0].includes("select=estado&crianca_id=eq."+ID_A),sK.acompLog);
+    t("v69: mostra acertos, erros, fases concluídas e as contas com mais erros (7 × 8 primeiro)",/Acertos de primeira: 9 · Erros: 6 · Fases concluídas: 2/.test(tx)&&/Contas com mais erros: 7 × 8 \(4\), 3 × 4 \(2\)/.test(tx),tx.slice(0,200));
+    t("v69: gráficos dos últimos 14 dias e acerto por tabuada",cx&&cx.querySelectorAll("svg.graf").length===2&&cx.querySelectorAll("svg.graf")[0].querySelectorAll("rect").length===14&&/67%/.test(cx.querySelectorAll("svg.graf")[0].textContent)&&/Tabuada do 7/.test(tx)&&/Tabuada do 4/.test(tx));
+    const fx=D.getElementById("ac-x");if(fx)fx.click();await sleep(50);t("v69: Fechar esconde o acompanhamento",!D.querySelector(".caixa.acomp"));
+    sK.falhaAcomp=true;(D.querySelector('[data-a="acomp"]')||{click(){}}).click();await sleep(400);t("v69: sem conseguir ler, avisa (sem travar)",/Não consegui ler o progresso agora/.test((D.querySelector(".caixa.acomp")||{}).textContent||""));sK.falhaAcomp=false;
+    delete sK.prog[ID_A];(D.getElementById("ac-x")||{click(){}}).click();await sleep(30);(D.querySelector('[data-a="acomp"]')||{click(){}}).click();await sleep(400);t("v69: criança sem progresso salvo: explica que aparece depois que ela jogar",/Ainda não há progresso salvo/.test((D.querySelector(".caixa.acomp")||{}).textContent||""));
+    (D.getElementById("ac-x")||{click(){}}).click();await sleep(30);
+    /* ajustes que vieram da aba Prof. */
+    D.querySelector('[data-a="ajustes"]').click();await sleep(400);const f=D.getElementById("aj");
+    t("v69: Ajustes ganharam o que ficava na aba Prof. (capturas, repetido, tabuadas até, fuso, lembrete, reduzir movimento)",!!f&&["bonusRepet","capDia","capSemana","max","tz","hora","lembrete","reduzir"].every(k=>f.elements[k])&&f.elements.tz.options.length===11,f&&[...f.elements].map(e=>e.name).join());
+    if(f&&f.elements.capDia&&f.elements.tz){f.elements.capDia.value="3";f.elements.bonusRepet.value="30";f.elements.max.value="12";f.elements.tz.value="America/Manaus";f.elements.hora.value="18:30";f.elements.lembrete.checked=true;f.elements.reduzir.checked=true;sK.log.length=0;f.dispatchEvent(new wK.Event("submit",{cancelable:true,bubbles:true}));await sleep(500)}
+    const pt=sK.log.find(x=>x.metodo==="PATCH"&&/\/rest\/v1\/configuracoes/.test(x.url)),ex=pt&&pt.corpo.extras||{};
+    t("v69: salvar grava esses ajustes em extras (mesma coluna, sem SQL novo)",ex.capDia===3&&ex.bonusRepet===30&&ex.max===12&&ex.tz==="America/Manaus"&&ex.hora==="18:30"&&ex.lembrete===true&&ex.reduzir===true,ex);
+    dK.window.close();
+}
    /* v64: página do responsável: preço de cada premium nos Ajustes */
    {const sK=novo18(),dK=await abre18(sK),wK=dK.window;const bt=wK.document.querySelector('[data-a="ajustes"]');if(bt)bt.click();await sleep(400);
     const f=wK.document.getElementById("aj"),camp=f?[...f.querySelectorAll('input[name^="pp_"]')]:[];

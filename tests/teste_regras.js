@@ -56,4 +56,10 @@ t("baús: juntar de novo não muda nada",R.igual(R.mesclar(M,M),M));}
  t("v64: sem precos_premium, nada de preço na configuração",!("precosPremium" in R.configDaLinha({extras:{meta:5}})));
  const e={cfg:{precosPremium:{25:2500}}};t("v64: preço igual ao que já está não conta como mudança; preço novo conta",R.aplicarConfig(e,{precosPremium:{25:2500}})===false&&R.aplicarConfig(e,{precosPremium:{25:2600}})===true&&e.cfg.precosPremium[25]===2600);
  const o={25:1};const e2={cfg:{}};R.aplicarConfig(e2,{precosPremium:o});o[25]=9;t("v64: a configuração guarda uma cópia dos preços",e2.cfg.precosPremium[25]===1);}
+/* v69: ajustes que vieram da aba Prof. */
+{const c=R.configDaLinha({extras:{tz:"America/Manaus",reduzir:true,lembrete:false,hora:"07:05",max:12,capDia:3,bonusRepet:30,capSemana:5}});
+ t("v69: fuso, reduzir movimento, lembrete, horário e capturas vêm do responsável",c.tz==="America/Manaus"&&c.reduzir===true&&c.lembrete===false&&c.hora==="07:05"&&c.max===12&&c.capDia===3&&c.bonusRepet===30&&c.capSemana===5,c);
+ const m=R.configDaLinha({extras:{tz:"<script>",reduzir:"sim",lembrete:1,hora:"25:00"}});
+ t("v69: valores estranhos são ignorados (fuso inválido, texto no lugar de sim/não, hora 25:00)",!("tz" in m)&&!("reduzir" in m)&&!("lembrete" in m)&&!("hora" in m),m);
+ t("v69: hora 23:59 vale, 9:00 sem zero não",R.configDaLinha({extras:{hora:"23:59"}}).hora==="23:59"&&!("hora" in R.configDaLinha({extras:{hora:"9:00"}})));}
 console.log(`PASSARAM: ${ok}   FALHARAM: ${bad.length}`);if(bad.length)console.log(bad.map(x=>" ✗ "+x).join("\n"));process.exit(bad.length?1:0);

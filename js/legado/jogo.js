@@ -23,7 +23,8 @@ async function dados(id){try{const j=await(await fetch(`https://pokeapi.co/api/v
 const embaralhar=a=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
 
 /* ---------- navegação ---------- */
-function ir(v){if(typeof fecharFolha==="function")fecharFolha();if(v!=="fases"&&typeof sairFases==="function")sairFases();if(Q){clearInterval(Q.timer);Q=null}if(v!=="prof")profOk=false;const veio=tela;tela=v;render();if(v==="cuidar"&&veio!=="cuidar"&&typeof falarComp==="function")setTimeout(()=>falarComp(typeof estadoVital==="function"&&estadoVital()==="fome"?"fome":"companheiro"),300)}
+function ir(v){if(v==="prof")v="inicio";   // v69: a área do professor saiu do app da criança (fica na página do responsável)
+  if(typeof fecharFolha==="function")fecharFolha();if(v!=="fases"&&typeof sairFases==="function")sairFases();if(Q){clearInterval(Q.timer);Q=null}if(v!=="prof")profOk=false;const veio=tela;tela=v;render();if(v==="cuidar"&&veio!=="cuidar"&&typeof falarComp==="function")setTimeout(()=>falarComp(typeof estadoVital==="function"&&estadoVital()==="fome"?"fome":"companheiro"),300)}
 function render(){
   app.innerHTML=({inicio,fases,estudar,cuidar,loja,dex,prof}[tela])();
   document.querySelectorAll("nav button").forEach(b=>b.classList.toggle("on",b.dataset.t===tela));
@@ -329,6 +330,11 @@ function checarLembrete(){
 }
 function pedirNotif(){try{Notification.requestPermission().then(r=>toast(r==="granted"?"Notificações ativadas!":"Sem permissão para notificações."))}catch{toast("Este navegador não permite notificações.")}}
 setInterval(checarLembrete,30000);
+/* v69: o lembrete agora é ligado pelo responsável. Se estiver ligado e o celular ainda não deu permissão, o app pede
+   uma vez, no primeiro toque (o navegador só deixa pedir depois de um toque). */
+let pediuNotif=false;
+function pedirNotifSePreciso(){try{if(pediuNotif||!S.cfg.lembrete||typeof Notification==="undefined"||Notification.permission!=="default")return false;pediuNotif=true;Notification.requestPermission().catch(()=>{});return true}catch{return false}}
+try{document.addEventListener("pointerdown",pedirNotifSePreciso,{capture:true})}catch{}
 
 /* ---------- catálogo, sorteio e evolução de todas as gerações ---------- */
 const LEND=[144,145,146,150,243,244,245,249,250,377,378,379,380,381,382,383,384,480,481,482,483,484,485,486,487,488,638,639,640,641,642,643,644,646,716,717,718,785,786,787,788,791,792,800,888,889,890,891,892,894,895,896,897,898,1001,1002,1003,1004,1007,1008];

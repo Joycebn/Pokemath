@@ -2,7 +2,7 @@
 (function(){
   const app=document.getElementById("app"),C=PM_CONFIG,KR="pm-resp";
   const esc=s=>String(s??"").replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
-  const V={modo:"entrar",msg:"",ok:"",criancas:[],progresso:{},config:{},ajustando:null,editando:null,pinPara:null,novo:{avatar:"a1"},codigoNovo:null,termos:"",consents:[],ocupado:false,status:null,eu:null,aceite:null,
+  const V={modo:"entrar",msg:"",ok:"",criancas:[],progresso:{},config:{},ajustando:null,acompanhando:null,acomp:null,editando:null,pinPara:null,novo:{avatar:"a1"},codigoNovo:null,termos:"",consents:[],ocupado:false,status:null,eu:null,aceite:null,
     passo:1,rasc:null,aut:null,chk:{perfil:false,acomp:false},verDoc:false};   // cadastro de criança em 2 passos: rasc = dados do passo 1 (só na memória), aut = texto das autorizações
   const sessao=()=>PM.ler(KR);
 
@@ -141,7 +141,7 @@
     const e=document.getElementById("exc-conta");if(e)e.onclick=excluirConta;
   }
   async function sairConta(){const t=await token();if(t)PM.auth.sair(t);PM.apagar(KR);limpar();V.status=null;V.eu=null;V.aceite=null;V.msg=V.ok="";desenhar()}
-  const limpar=()=>{V.passo=1;V.rasc=null;V.aut=null;V.chk={perfil:false,acomp:false};V.verDoc=false;V.criancas=[];V.progresso={};V.config={};V.consents=[];V.ajustando=null;V.editando=null;V.pinPara=null;V.codigoNovo=null};
+  const limpar=()=>{V.passo=1;V.rasc=null;V.aut=null;V.chk={perfil:false,acomp:false};V.verDoc=false;V.criancas=[];V.progresso={};V.config={};V.consents=[];V.ajustando=null;V.acompanhando=null;V.acomp=null;V.editando=null;V.pinPara=null;V.codigoNovo=null};
   /* lê SÓ a própria linha (nome, status, data). Devolve o status, ou null se a chamada falhou (o motivo fica em V.falha). */
   async function carregarStatus(t){
     const r=await PM.rest("responsaveis","select=nome,status,criado_em",t);
@@ -178,12 +178,12 @@
     const cards=V.criancas.map(c=>{const p=V.progresso[c.id]||{},a=PM_AVATARES.find(x=>x.k===c.avatar)||PM_AVATARES[0];
       return `<div class="crianca"><div class="av">${PM_avatarHtml(a)}</div><div class="dados"><b>${esc(c.apelido)}</b> · ${c.ano_escolar}º ano · ${c.idade} anos<br>
       Código: <b class="codigo">${esc(c.codigo)}</b><br><small>🪙 ${p.moedas??0} · 🎒 ${p.pokemon_total??0} Pokémon · 🔥 ${p.ofensiva_atual??0} dia(s) · último acesso: ${c.ultimo_acesso?new Date(c.ultimo_acesso).toLocaleDateString("pt-BR"):"nunca"}</small>
-      <div class="acoes"><button data-a="editar" data-id="${c.id}">✏ Editar</button><button data-a="ajustes" data-id="${c.id}">⚙ Ajustes</button><button data-a="pin" data-id="${c.id}">🔑 Novo PIN</button><button data-a="dados" data-id="${c.id}">⬇ Dados</button><button class="perigo" data-a="excluir" data-id="${c.id}">Excluir</button></div></div></div>`}).join("");
+      <div class="acoes"><button data-a="editar" data-id="${c.id}">✏ Editar</button><button data-a="acomp" data-id="${c.id}">📊 Acompanhamento</button><button data-a="ajustes" data-id="${c.id}">⚙ Ajustes</button><button data-a="pin" data-id="${c.id}">🔑 Novo PIN</button><button data-a="dados" data-id="${c.id}">⬇ Dados</button><button class="perigo" data-a="excluir" data-id="${c.id}">Excluir</button></div></div></div>`}).join("");
     const av=PM_AVATARES.map(a=>`<button type="button" aria-pressed="${V.novo.avatar===a.k}" aria-label="${a.nome}" data-av="${a.k}">${PM_avatarHtml(a)}</button>`).join("");
     return `<div class="caixa"><h1>Olá, ${esc(s.nome||s.email||"")}</h1><button class="sec" id="sair">Sair</button> <a class="link" href="entrar.html" style="color:#cfe3ff">Entrada da criança</a></div>${V.passo===2?"":aviso}
     ${V.codigoNovo?`<div class="bom"><b>Criança cadastrada!</b> Anote e guarde:<br>Código: <b class="codigo" style="font-size:1.6rem;letter-spacing:.2em">${esc(V.codigoNovo.codigo)}</b><br>Figura: ${esc((PM_AVATARES.find(x=>x.k===V.codigoNovo.avatar)||{}).nome||"")} · Senha: a que você digitou (não aparece de novo).</div>`:""}
     <h2>Minhas crianças</h2>${cards||"<p>Nenhuma criança ainda. Cadastre abaixo.</p>"}
-    ${V.ajustando?telaAjustes():""}${V.editando?telaEditar():""}${V.pinPara?telaNovoPin():""}
+    ${V.acompanhando?telaAcomp():""}${V.ajustando?telaAjustes():""}${V.editando?telaEditar():""}${V.pinPara?telaNovoPin():""}
     ${V.passo===2?telaAutorizacoes(aviso):`<div class="caixa"><h2 style="margin-top:0">Cadastrar criança</h2><form id="nc">
       <label>Apelido (use um nome inventado, sem sobrenome)<input name="apelido" required maxlength="30"></label>
       <div class="grade2"><label>Ano escolar<select name="ano">${[3,4,5,6,7,8,9].map(a=>`<option value="${a}" ${a===6?"selected":""}>${a}º ano</option>`).join("")}</select></label>
@@ -210,6 +210,37 @@
   }
   /* v64: os 9 premium da vitrine (número, nome, preço padrão) */
   const PREMIUM_RESP=[[25,"Pikachu",3000],[448,"Lucario",3000],[612,"Haxorus",3000],[249,"Lugia",8000],[250,"Ho-Oh",8000],[150,"Mewtwo",8000],[484,"Palkia",8000],[384,"Rayquaza",8000],[493,"Arceus",8000]];
+  /* ---------- v69: acompanhamento (antes na aba "Prof." do app da criança) ---------- */
+  const TZS_RESP=["America/Fortaleza","America/Sao_Paulo","America/Manaus","America/Belem","America/Recife","America/Bahia","America/Cuiaba","America/Campo_Grande","America/Rio_Branco","America/Noronha"];
+  function diasAcomp(n,tz){return [...Array(n)].map((_,i)=>{const t=new Date(Date.now()-(n-1-i)*864e5);try{return t.toLocaleDateString("sv-SE",{timeZone:tz||undefined})}catch{return t.toLocaleDateString("sv-SE")}})}
+  function barrasAcomp(vals,rot,max,cor,suf){
+    const w=300/vals.length;
+    return `<svg viewBox="0 0 300 120" role="img" class="graf">${vals.map((v,i)=>{const h=v==null?0:Math.max(2,v/max*75);
+      return `<rect x="${i*w+3}" y="${95-h}" width="${w-6}" height="${h}" rx="3" fill="${cor}"/><text x="${i*w+w/2}" y="${v==null?92:91-h}" font-size="8" fill="#fff" text-anchor="middle">${v==null?"":Math.round(v)+suf}</text>${i%2===0?`<text x="${i*w+w/2}" y="112" font-size="8" fill="#fff" text-anchor="middle">${rot[i]}</text>`:""}`}).join("")}</svg>`;
+  }
+  function resumoAcomp(e){
+    const st=e&&typeof e.stats==="object"&&e.stats?e.stats:{},hist=e&&e.hist||{},hist2=e&&e.hist2||{};
+    const tot=Object.values(st).reduce((s,v)=>({ok:s.ok+(+v.ok||0),err:s.err+(+v.err||0)}),{ok:0,err:0});
+    const erros=Object.entries(st).filter(([,v])=>v&&v.err).sort((a,b)=>b[1].err-a[1].err).slice(0,6).map(([k,v])=>[k.replace("x"," × "),v.err]);
+    const pt={};for(const [k,v] of Object.entries(st)){const [a,b]=k.split("x").map(Number);if(!isFinite(a)||!isFinite(b))continue;for(const n of new Set([a,b])){const x=pt[n]||(pt[n]={ok:0,err:0});x.ok+=+v.ok||0;x.err+=+v.err||0}}
+    const ds=diasAcomp(14,e&&e.cfg&&e.cfg.tz);
+    return {tot,erros,porTab:pt,dias:ds,pct:ds.map(d=>{const x=hist2[d];return x&&(x.ok+x.err)?x.ok/(x.ok+x.err)*100:null}),qtd:ds.map(d=>+hist[d]||0),
+      fases:e&&e.fases?Object.values(e.fases).filter(f=>f&&(f.ok||(f.niveis&&f.niveis.ouro&&f.niveis.ouro.ok))).length:0};
+  }
+  function telaAcomp(){
+    const c=V.criancas.find(x=>x.id===V.acompanhando),A=V.acomp&&V.acomp.id===V.acompanhando?V.acomp:null;
+    const topo=`<div class="caixa acomp"><h2 style="margin-top:0">📊 Acompanhamento de ${esc(c?c.apelido:"")}</h2>`,fim=`<button type="button" class="sec" id="ac-x">Fechar</button></div>`;
+    if(!A)return topo+"<p>Carregando…</p>"+fim;
+    if(A.erro)return topo+"<p>Não consegui ler o progresso agora. Verifique a internet e tente de novo.</p>"+fim;
+    if(!A.estado)return topo+"<p>Ainda não há progresso salvo. Ele aparece aqui depois que a criança jogar com internet.</p>"+fim;
+    const r=resumoAcomp(A.estado),rot=r.dias.map(d=>d.slice(8)+"/"+d.slice(5,7)),mx=Math.max(10,...r.qtd);
+    const linhas=Object.keys(r.porTab).map(Number).sort((a,b)=>a-b).map(n=>{const x=r.porTab[n],t=x.ok+x.err,p=t?Math.round(x.ok/t*100):0;return `<div class="stat"><span>Tabuada do ${n}</span><div class="barra"><i style="width:${p}%"></i></div><b>${p}% (${t})</b></div>`}).join("");
+    return topo+`<p>Acertos de primeira: <b>${r.tot.ok}</b> · Erros: <b>${r.tot.err}</b> · Fases concluídas: <b>${r.fases}</b></p>
+    <p><b>Contas com mais erros:</b> ${r.erros.length?r.erros.map(([k,n])=>`${esc(k)} (${n})`).join(", "):"nenhuma ainda"}</p>
+    <p><b>Acertos de primeira por dia (últimos 14 dias)</b></p>${barrasAcomp(r.pct,rot,100,"#ffcb05","%")}
+    <p><b>Contas respondidas por dia</b></p>${barrasAcomp(r.qtd,rot,mx,"#7fb8ff","")}
+    <p><b>Acerto de primeira por tabuada</b> (entre parênteses, as contas tentadas)</p>${linhas||"<p>Nenhuma conta da tabuada ainda.</p>"}`+fim;
+  }
   function telaAjustes(){
     const c=V.criancas.find(x=>x.id===V.ajustando),k=V.config[V.ajustando]||{},x=k.extras||{};
     const n=(nome,rot,val,mi,ma)=>`<label>${rot}<input name="${nome}" type="number" min="${mi}" max="${ma}" value="${val??""}"></label>`;
@@ -217,7 +248,14 @@
     <form id="aj"><div class="grade2">${n("tempo_desafio","Tempo do desafio (segundos)",k.tempo_desafio,10,600)}${n("questoes_por_fase","Questões por fase (Prata)",k.questoes_por_fase,4,20)}
     <label>Anos liberados (até)<select name="ano_escolar_liberado">${[3,4,5,6,7,8,9].map(a=>`<option value="${a}" ${k.ano_escolar_liberado===a?"selected":""}>${a}º ano</option>`).join("")}</select></label>
     ${n("tentativas_dia","Tentativas por dia (cada nível)",k.tentativas_dia,1,20)}
-    ${n("meta","Meta diária (contas)",x.meta,1,100)}${n("moedaAcerto","Moedas por acerto",x.moedaAcerto,0,100)}${n("bonusMeta","Bônus da meta",x.bonusMeta,0,1000)}${n("bonusDiario","Bônus do desafio diário",x.bonusDiario,0,1000)}${n("teto","Limite de moedas por dia",x.teto,0,1000)}${n("tetoXP","Limite de XP por dia",x.tetoXP,0,1000)}</div>
+    ${n("meta","Meta diária (contas)",x.meta,1,100)}${n("moedaAcerto","Moedas por acerto",x.moedaAcerto,0,100)}${n("bonusMeta","Bônus da meta",x.bonusMeta,0,1000)}${n("bonusDiario","Bônus do desafio diário",x.bonusDiario,0,1000)}${n("teto","Limite de moedas por dia",x.teto,0,1000)}${n("tetoXP","Limite de XP por dia",x.tetoXP,0,1000)}
+    ${n("bonusRepet","Moedas por Pokémon repetido",x.bonusRepet,0,1000)}${n("capDia","Capturas por dia (máximo)",x.capDia,1,20)}${n("capSemana","Dias para a mesma tabuada capturar de novo",x.capSemana,1,60)}
+    <label>Tabuadas até<select name="max">${[["","(não definir)"],["10","10"],["12","12"]].map(([v,t])=>`<option value="${v}" ${String(x.max??"")===v?"selected":""}>${t}</option>`).join("")}</select></label></div>
+    <fieldset class="ajApp"><legend>No aparelho da criança</legend><div class="grade2">
+    <label>Fuso horário<select name="tz">${[["","(o do celular)"],...TZS_RESP.map(z=>[z,z.replace("America/","").replace("_"," ")])].map(([v,t])=>`<option value="${v}" ${(x.tz||"")===v?"selected":""}>${t}</option>`).join("")}</select></label>
+    <label>Horário do lembrete<input name="hora" type="time" value="${esc(x.hora||"17:00")}"></label></div>
+    <label class="chk"><input type="checkbox" name="lembrete" ${x.lembrete?"checked":""}> Lembrete diário (o celular pede permissão no primeiro toque)</label>
+    <label class="chk"><input type="checkbox" name="reduzir" ${x.reduzir?"checked":""}> Reduzir movimento (menos animações; o app também segue a configuração do celular)</label></fieldset>
     <label>Dificuldade<select name="dificuldade">${[["","(não definir)"],["facil","Fácil"],["medio","Médio"],["dificil","Difícil"]].map(([v,t])=>`<option value="${v}" ${x.dificuldade===v?"selected":""}>${t}</option>`).join("")}</select></label>
     <fieldset class="precosPremium"><legend>Preço dos Pokémon premium na vitrine (moedas)</legend><p>Vazio = preço padrão. 0 = não está à venda.</p><div class="grade2">${PREMIUM_RESP.map(([id,nome,pad])=>`<label>${nome} <small>(padrão ${pad})</small><input name="pp_${id}" type="number" min="0" max="99999" value="${(x.precos_premium||{})[id]??""}" placeholder="${pad}"></label>`).join("")}</div></fieldset>
     <button class="grande">Salvar ajustes</button> <button type="button" class="sec" id="aj-x">Fechar</button></form></div>`;
@@ -232,6 +270,7 @@
     ligarOlhos();
     const ed=document.getElementById("ed");if(ed){ed.onsubmit=e=>{e.preventDefault();salvarEdicao(new FormData(e.target))};document.getElementById("ed-x").onclick=()=>{V.editando=null;desenhar()}}
     const np=document.getElementById("np");if(np){np.onsubmit=e=>{e.preventDefault();salvarNovoPin(new FormData(e.target))};document.getElementById("np-x").onclick=()=>{V.pinPara=null;desenhar()}}
+    const ax=document.getElementById("ac-x");if(ax)ax.onclick=()=>{V.acompanhando=null;V.acomp=null;desenhar()};
     const aj=document.getElementById("aj");if(aj){aj.onsubmit=e=>{e.preventDefault();salvarAjustes(new FormData(e.target))};document.getElementById("aj-x").onclick=()=>{V.ajustando=null;desenhar()}}
   }
   function restaurarRascunho(){const r=V.novo.rascunho;if(!r)return;const f=document.getElementById("nc");for(const [k,v] of Object.entries(r)){if(f.elements[k]&&k!=="avatar")f.elements[k].value=v}}
@@ -352,9 +391,17 @@
   }
   async function acao(a,id){
     const c=V.criancas.find(x=>x.id===id);if(!c)return;const t=await liberado();if(!t)return;
-    if(a==="ajustes"){V.ajustando=id;V.editando=V.pinPara=null;return desenhar()}
-    if(a==="editar"){V.editando=id;V.ajustando=V.pinPara=null;return desenhar()}
-    if(a==="pin"){V.pinPara=id;V.ajustando=V.editando=null;return desenhar()}
+    if(a==="ajustes"){V.ajustando=id;V.editando=V.pinPara=V.acompanhando=null;return desenhar()}
+    if(a==="acomp"){
+      /* v69: o acompanhamento que ficava na aba "Prof." do app: lê só o estado salvo do progresso desta criança */
+      V.acompanhando=id;V.editando=V.pinPara=V.ajustando=null;V.acomp=null;desenhar();
+      const r=await PM.rest("progresso","select=estado&crianca_id=eq."+id,t);
+      if(V.acompanhando!==id)return;
+      let e=r.ok&&Array.isArray(r.dados)&&r.dados[0]?r.dados[0].estado:null;if(typeof e==="string")try{e=JSON.parse(e)}catch{e=null}
+      V.acomp={id,estado:e&&typeof e==="object"?e:null,erro:!r.ok};return desenhar();
+    }
+    if(a==="editar"){V.editando=id;V.ajustando=V.pinPara=V.acompanhando=null;return desenhar()}
+    if(a==="pin"){V.pinPara=id;V.ajustando=V.editando=V.acompanhando=null;return desenhar()}
     if(a==="dados"){
       /* cópia dos dados: ficha, progresso e ajustes da criança + dados do responsável e histórico de autorizações
          (colunas listadas uma a uma: nunca pin_hash, auth_email, tokens nem segredos) */
@@ -405,6 +452,12 @@
     const num=k=>{const v=f.get(k);return v===null||v===""?undefined:+v};
     const extras={...antigo};for(const k of ["meta","moedaAcerto","bonusMeta","bonusDiario","teto","tetoXP"]){const v=num(k);if(v===undefined)delete extras[k];else extras[k]=v}
     const d=String(f.get("dificuldade")||"");if(d)extras.dificuldade=d;else delete extras.dificuldade;
+    /* v69: o que antes ficava na aba "Prof." do app */
+    for(const k of ["bonusRepet","capDia","capSemana"]){const v=num(k);if(v===undefined)delete extras[k];else extras[k]=v}
+    {const m=num("max");if(m===10||m===12)extras.max=m;else delete extras.max}
+    {const z=String(f.get("tz")||"");if(TZS_RESP.includes(z))extras.tz=z;else delete extras.tz}
+    {const h=String(f.get("hora")||"");if(/^([01]\d|2[0-3]):[0-5]\d$/.test(h))extras.hora=h;else delete extras.hora}
+    extras.lembrete=f.get("lembrete")!==null;extras.reduzir=f.get("reduzir")!==null;
     /* v64: preços dos premium (vazio = padrão, então sai da lista) */
     const pp={};for(const [id] of PREMIUM_RESP){const v=num("pp_"+id);if(v!==undefined&&isFinite(v))pp[id]=Math.min(99999,Math.max(0,Math.round(v)))}
     if(Object.keys(pp).length)extras.precos_premium=pp;else delete extras.precos_premium;
