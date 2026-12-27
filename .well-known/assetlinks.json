@@ -1,0 +1,8 @@
+[{
+      "relation": ["delegate_permission/common.handle_all_urls"],
+      "target": {
+        "namespace": "android_app",
+        "package_name": "br.com.novielly.pokemath",
+        "sha256_cert_fingerprints": ["3D:09:87:4F:D6:D4:2F:6C:FE:BF:29:03:6D:46:FC:B8:20:4E:E9:07:D8:FE:F9:78:E8:4C:F1:7C:28:B8:C0:23"]
+      }
+    }]
